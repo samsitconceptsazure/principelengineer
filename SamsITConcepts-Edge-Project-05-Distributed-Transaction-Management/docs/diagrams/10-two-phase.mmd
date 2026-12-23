@@ -1,0 +1,17 @@
+flowchart TD
+    C["Manual lab coordinator"]
+    A["Temp participant DB A"]
+    B["Temp participant DB B"]
+    P["Both PREPARE / in-doubt locks"]
+    D["Decision"]
+    E["COMMIT PREPARED A+B"]
+    F["ROLLBACK PREPARED on failed vote"]
+    G["90 / 110 after commit"]
+    C -->|begin/update| A
+    C -->|begin/update| B
+    A -->|prepare| P
+    B -->|prepare| P
+    P -->|observe pg_prepared_xacts| D
+    D -->|commit decision| E
+    D -->|abort decision| F
+    E -->|visible balances| G

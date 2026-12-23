@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Crash window and lease fencing",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+A [label="Claim charge_pending / lease token",fillcolor="#FFFFFF"];
+B [label="Payment local commit",fillcolor="#FFFFFF"];
+C [label="Worker crash before checkpoint",fillcolor="#FFFFFF"];
+D [label="Lease expires",fillcolor="#FFFFFF"];
+E [label="New worker claims",fillcolor="#FFFFFF"];
+F [label="Repeat exact charge / existing ledger",fillcolor="#DAEAE2"];
+G [label="Conditional checkpoint",fillcolor="#FFFFFF"];
+H [label="Confirm inventory / completed",fillcolor="#DAEAE2"];
+X [label="Stale worker state write denied",fillcolor="#FFFFFF"];
+A -> B [label="RPC"];
+B -> C [label="SIGKILL"];
+C -> D [label="8s max lease"];
+D -> E [label="SKIP LOCKED"];
+E -> F [label="same key"];
+F -> G [label="one charge"];
+G -> H [label="continue"];
+D -> X [label="expired or replaced token"];
+}

@@ -1,0 +1,18 @@
+flowchart TD
+    A["Claim charge_pending / lease token"]
+    B["Payment local commit"]
+    C["Worker crash before checkpoint"]
+    D["Lease expires"]
+    E["New worker claims"]
+    F["Repeat exact charge / existing ledger"]
+    G["Conditional checkpoint"]
+    H["Confirm inventory / completed"]
+    X["Stale worker state write denied"]
+    A -->|RPC| B
+    B -->|SIGKILL| C
+    C -->|8s max lease| D
+    D -->|SKIP LOCKED| E
+    E -->|same key| F
+    F -->|one charge| G
+    G -->|continue| H
+    D -->|expired or replaced token| X

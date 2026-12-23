@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Local ACID boundaries",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+O [label="Orders DB",fillcolor="#FFFFFF"];
+A [label="Insert intent + history",fillcolor="#FFFFFF"];
+B [label="Claim lease + history",fillcolor="#FFFFFF"];
+C [label="Conditional checkpoint + history",fillcolor="#FFFFFF"];
+I [label="Inventory DB",fillcolor="#FFFFFF"];
+R [label="Reserve unique key + row lock + decrement",fillcolor="#FFFFFF"];
+F [label="Confirm OR release once",fillcolor="#FFFFFF"];
+P [label="Payments DB",fillcolor="#FFFFFF"];
+G [label="Charge + ledger",fillcolor="#DAEAE2"];
+H [label="Refund + ledger",fillcolor="#DAEAE2"];
+O -> A [label="transaction"];
+O -> B [label="transaction"];
+O -> C [label="transaction"];
+I -> R [label="transaction"];
+I -> F [label="transaction"];
+P -> G [label="transaction"];
+P -> H [label="transaction"];
+B -> R [label="HTTP outside TX"];
+B -> G [label="HTTP outside TX"];
+R -> C [label="response"];
+G -> C [label="response"];
+}

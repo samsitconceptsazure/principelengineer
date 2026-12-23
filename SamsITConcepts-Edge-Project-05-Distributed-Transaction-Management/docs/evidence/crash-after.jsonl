@@ -1,0 +1,4 @@
+{"time":"2026-12-23T13:12:46.881854467Z","level":"INFO","msg":"step_claimed","order_key":"crash-59ae7fafe61446dcbb71ed3003f4e0d1","request_id":"ee5db84cba03b86013ec5e6e38f509e2","state":"charge_pending","attempt":2}
+{"time":"2026-12-23T13:12:46.88961717Z","level":"INFO","msg":"step_result","order_key":"crash-59ae7fafe61446dcbb71ed3003f4e0d1","request_id":"ee5db84cba03b86013ec5e6e38f509e2","from":"charge_pending","to":"confirm_pending","action":"payment_charged","persisted":true}
+{"time":"2026-12-23T13:12:46.890996549Z","level":"INFO","msg":"step_claimed","order_key":"crash-59ae7fafe61446dcbb71ed3003f4e0d1","request_id":"ee5db84cba03b86013ec5e6e38f509e2","state":"confirm_pending","attempt":1}
+{"time":"2026-12-23T13:12:46.895987267Z","level":"INFO","msg":"step_result","order_key":"crash-59ae7fafe61446dcbb71ed3003f4e0d1","request_id":"ee5db84cba03b86013ec5e6e38f509e2","from":"confirm_pending","to":"completed","action":"inventory_confirmed","persisted":true}

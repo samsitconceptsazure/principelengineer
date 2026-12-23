@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Three independently owned logical databases",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+S [label="orders.sagas / PK order_key / state + lease",fillcolor="#FFFFFF"];
+H [label="orders.saga_history / FK order_key",fillcolor="#FFFFFF"];
+P [label="inventory.products / PK sku / available >= 0",fillcolor="#FFFFFF"];
+R [label="inventory.reservations / PK order_key",fillcolor="#FFFFFF"];
+M [label="payments.payments / PK order_key",fillcolor="#FFFFFF"];
+L [label="payments.ledger / PK order_key + operation",fillcolor="#DAEAE2"];
+S -> H [label="local FK"];
+P -> R [label="reserve / restore"];
+S -> R [label="logical key / HTTP"];
+S -> M [label="logical key / HTTP"];
+M -> L [label="local FK / unique operation"];
+}

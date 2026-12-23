@@ -1,0 +1,29 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> samsitconcepts-edge-saga@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/4a3803d2d9fd/SamsITConcepts-Edge-Project-05-Distributed-Transaction-Management/frontend
+
+ ✓ src/api.test.ts (5 tests) 55ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:11:38
+   Duration  1.34s (transform 136ms, setup 0ms, collect 108ms, tests 55ms, environment 1ms, prepare 278ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> samsitconcepts-edge-saga@1.0.0 build
+> tsc -b && vite build
+
+vite v6.3.5 building for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.28 kB
+dist/assets/index-BOUeSruH.css    4.99 kB │ gzip:  1.73 kB
+dist/assets/index-BhMaIyyh.js   155.41 kB │ gzip: 49.89 kB
+✓ built in 1.35s

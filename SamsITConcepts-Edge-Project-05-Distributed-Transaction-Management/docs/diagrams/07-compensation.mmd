@@ -1,0 +1,18 @@
+flowchart TD
+    A["Inventory reserved"]
+    B["Payment declined"]
+    C["Payment charged"]
+    D["Known fulfillment fault"]
+    E["Refund synthetic payment"]
+    F["Release inventory"]
+    G["Compensated"]
+    H["Uncertain network outcome"]
+    I["Retry same step/key"]
+    A -->|no charge| B
+    A -->|charge| C
+    C -->|known fault before confirm| D
+    D -->|refund_pending| E
+    E -->|release_pending| F
+    B -->|release_pending| F
+    F -->|stock restored| G
+    H -->|never blind compensate| I

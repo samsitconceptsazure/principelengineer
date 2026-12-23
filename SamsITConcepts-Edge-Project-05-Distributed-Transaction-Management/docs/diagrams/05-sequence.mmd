@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant B as Browser
+    participant A as API
+    participant D as Orders DB
+    participant W as Worker
+    participant I as Inventory
+    participant P as Payment
+    B->>A: POST stable order key
+    A->>D: Commit pending + history
+    A-->>B: HTTP 202
+    W->>D: Claim reserve_pending
+    W->>I: Reserve (local transaction)
+    I-->>W: Reserved and price
+    W->>D: Fenced charge_pending
+    W->>P: Charge (local ledger)
+    P-->>W: Charged
+    W->>D: Fenced confirm_pending
+    W->>I: Confirm (local transaction)
+    I-->>W: Confirmed
+    W->>D: Fenced completed
+    B->>A: GET order details
+    A-->>B: Completed and participant states

@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Isolated manual two-phase commit comparison",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+C [label="Manual lab coordinator",fillcolor="#FFFFFF"];
+A [label="Temp participant DB A",fillcolor="#FFFFFF"];
+B [label="Temp participant DB B",fillcolor="#FFFFFF"];
+P [label="Both PREPARE / in-doubt locks",fillcolor="#FFFFFF"];
+D [label="Decision",fillcolor="#FFFFFF"];
+E [label="COMMIT PREPARED A+B",fillcolor="#FFFFFF"];
+F [label="ROLLBACK PREPARED on failed vote",fillcolor="#FFFFFF"];
+G [label="90 / 110 after commit",fillcolor="#FFFFFF"];
+C -> A [label="begin/update"];
+C -> B [label="begin/update"];
+A -> P [label="prepare"];
+B -> P [label="prepare"];
+P -> D [label="observe pg_prepared_xacts"];
+D -> E [label="commit decision"];
+D -> F [label="abort decision"];
+E -> G [label="visible balances"];
+}

@@ -1,0 +1,22 @@
+flowchart TD
+    H["macOS localhost"]
+    W["web :8080"]
+    A["api :8085"]
+    I["inventory :8086"]
+    P["payment :8087"]
+    S["worker (no host port)"]
+    D["db :5432"]
+    V["pgdata volume"]
+    H -->|:3004| W
+    H -->|:8085| A
+    H -->|:8086| I
+    H -->|:8087| P
+    H -->|:54333| D
+    W -->|proxy| A
+    A -->|orders| D
+    S -->|orders| D
+    S -->|HTTP| I
+    S -->|HTTP| P
+    I -->|inventory| D
+    P -->|payments| D
+    D -->|persist| V

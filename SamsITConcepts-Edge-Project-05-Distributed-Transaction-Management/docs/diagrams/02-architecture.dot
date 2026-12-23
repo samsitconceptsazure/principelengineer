@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Saga-oriented retail platform",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+W [label="React / Nginx :3004",fillcolor="#FFFFFF"];
+A [label="Go Saga REST API :8085",fillcolor="#FFFFFF"];
+O [label="PostgreSQL orders DB",fillcolor="#DAEAE2"];
+S [label="Go durable saga worker",fillcolor="#FFFFFF"];
+I [label="Go Inventory service :8086",fillcolor="#FFFFFF"];
+P [label="Go Synthetic Payment :8087",fillcolor="#FFFFFF"];
+D [label="PostgreSQL inventory DB",fillcolor="#DAEAE2"];
+L [label="PostgreSQL payments DB",fillcolor="#DAEAE2"];
+W -> A [label="REST JSON"];
+A -> O [label="accept / query"];
+S -> O [label="claim / fenced checkpoint"];
+S -> I [label="reserve / confirm / release"];
+S -> P [label="charge / refund"];
+I -> D [label="local ACID"];
+P -> L [label="local ACID"];
+A -> I [label="read details / catalog"];
+A -> P [label="read details"];
+}

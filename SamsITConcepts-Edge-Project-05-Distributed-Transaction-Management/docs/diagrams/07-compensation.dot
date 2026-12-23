@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Known business failure paths",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+A [label="Inventory reserved",fillcolor="#FFFFFF"];
+B [label="Payment declined",fillcolor="#FFFFFF"];
+C [label="Payment charged",fillcolor="#FFFFFF"];
+D [label="Known fulfillment fault",fillcolor="#FFFFFF"];
+E [label="Refund synthetic payment",fillcolor="#FFFFFF"];
+F [label="Release inventory",fillcolor="#FFFFFF"];
+G [label="Compensated",fillcolor="#DAEAE2"];
+H [label="Uncertain network outcome",fillcolor="#FFFFFF"];
+I [label="Retry same step/key",fillcolor="#FFFFFF"];
+A -> B [label="no charge"];
+A -> C [label="charge"];
+C -> D [label="known fault before confirm"];
+D -> E [label="refund_pending"];
+E -> F [label="release_pending"];
+B -> F [label="release_pending"];
+F -> G [label="stock restored"];
+H -> I [label="never blind compensate"];
+}

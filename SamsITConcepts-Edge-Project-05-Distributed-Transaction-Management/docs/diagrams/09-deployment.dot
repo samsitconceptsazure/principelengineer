@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Docker Compose services and loopback ports",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+H [label="macOS localhost",fillcolor="#FFFFFF"];
+W [label="web :8080",fillcolor="#FFFFFF"];
+A [label="api :8085",fillcolor="#FFFFFF"];
+I [label="inventory :8086",fillcolor="#FFFFFF"];
+P [label="payment :8087",fillcolor="#FFFFFF"];
+S [label="worker (no host port)",fillcolor="#FFFFFF"];
+D [label="db :5432",fillcolor="#FFFFFF"];
+V [label="pgdata volume",fillcolor="#FFFFFF"];
+H -> W [label=":3004"];
+H -> A [label=":8085"];
+H -> I [label=":8086"];
+H -> P [label=":8087"];
+H -> D [label=":54333"];
+W -> A [label="proxy"];
+A -> D [label="orders"];
+S -> D [label="orders"];
+S -> I [label="HTTP"];
+S -> P [label="HTTP"];
+I -> D [label="inventory"];
+P -> D [label="payments"];
+D -> V [label="persist"];
+}

@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Durable saga state machine",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+A [label="reserve_pending",fillcolor="#FFFFFF"];
+B [label="charge_pending",fillcolor="#FFFFFF"];
+C [label="confirm_pending",fillcolor="#FFFFFF"];
+D [label="refund_pending",fillcolor="#FFFFFF"];
+E [label="release_pending",fillcolor="#FFFFFF"];
+F [label="completed",fillcolor="#DAEAE2"];
+G [label="compensated",fillcolor="#DAEAE2"];
+H [label="rejected",fillcolor="#FFFFFF"];
+A -> B [label="reserved"];
+A -> H [label="unknown / inactive / insufficient"];
+B -> C [label="charged, normal"];
+B -> D [label="charged, known fault"];
+B -> E [label="declined"];
+C -> F [label="confirmed"];
+D -> E [label="refunded"];
+E -> G [label="released"];
+A -> A [label="retry uncertainty"];
+B -> B [label="retry uncertainty"];
+C -> C [label="retry uncertainty"];
+D -> D [label="retry uncertainty"];
+E -> E [label="retry uncertainty"];
+}

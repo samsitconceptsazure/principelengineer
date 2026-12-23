@@ -1,0 +1,21 @@
+flowchart TD
+    A["POS / Browser"]
+    B["Submit stable order key"]
+    C["Reserve inventory"]
+    D["Synthetic charge"]
+    E["Confirm stock / completed"]
+    F["Payment declined"]
+    G["Fulfillment failed after charge"]
+    H["Refund synthetic payment"]
+    I["Release stock / compensated"]
+    J["Rejected / no payment"]
+    A -->|HTTP| B
+    B -->|async| C
+    C -->|reserved| D
+    C -->|business rejection| J
+    D -->|success| E
+    D -->|decline| F
+    F -->|release| I
+    D -->|known injected fault| G
+    G -->|refund| H
+    H -->|release| I

@@ -1,0 +1,22 @@
+flowchart TD
+    A["reserve_pending"]
+    B["charge_pending"]
+    C["confirm_pending"]
+    D["refund_pending"]
+    E["release_pending"]
+    F["completed"]
+    G["compensated"]
+    H["rejected"]
+    A -->|reserved| B
+    A -->|unknown / inactive / insufficient| H
+    B -->|charged, normal| C
+    B -->|charged, known fault| D
+    B -->|declined| E
+    C -->|confirmed| F
+    D -->|refunded| E
+    E -->|released| G
+    A -->|retry uncertainty| A
+    B -->|retry uncertainty| B
+    C -->|retry uncertainty| C
+    D -->|retry uncertainty| D
+    E -->|retry uncertainty| E

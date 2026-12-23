@@ -1,0 +1,6 @@
+BEGIN;
+CREATE TABLE products(sku varchar(32) PRIMARY KEY,name text NOT NULL,category text NOT NULL,price_minor bigint NOT NULL CHECK(price_minor BETWEEN 1 AND 100000000),available integer NOT NULL CHECK(available>=0),active boolean NOT NULL);
+CREATE TABLE reservations(order_key varchar(64) PRIMARY KEY,sku varchar(32) NOT NULL,quantity integer NOT NULL CHECK(quantity BETWEEN 1 AND 1000),unit_price_minor bigint NOT NULL DEFAULT 0 CHECK(unit_price_minor>=0),status text NOT NULL CHECK(status IN('reserved','confirmed','released','rejected')),reason text NOT NULL DEFAULT '',updated_at timestamptz NOT NULL DEFAULT now());
+INSERT INTO products VALUES
+('GRC-001','Premium basmati rice 5 kg','Grocery',64900,250,true),('GRC-002','Toor dal 1 kg','Grocery',15900,150,true),('GRC-003','Sesame oil 1 L','Grocery',32500,90,true),('BEV-001','Tea 250 g','Beverages',19500,130,true),('BEV-002','Filter coffee 200 g','Beverages',23900,100,true),('HOM-001','Dishwashing liquid 500 ml','Household',9900,140,true),('ELE-001','USB-C charging cable','Electronics',29900,70,true),('PER-002','Shampoo (inactive)','Personal care',17900,20,false),('QA-RACE','Scarce-stock test item','Lab',250,5,true),('QA-LOAD','High-volume test item','Lab',100,1000000,true),('QA-SAGA','Saga test product','Lab',450,1000,true);
+COMMIT;

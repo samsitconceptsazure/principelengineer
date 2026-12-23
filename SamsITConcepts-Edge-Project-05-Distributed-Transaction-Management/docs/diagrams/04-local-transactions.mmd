@@ -1,0 +1,22 @@
+flowchart TD
+    O["Orders DB"]
+    A["Insert intent + history"]
+    B["Claim lease + history"]
+    C["Conditional checkpoint + history"]
+    I["Inventory DB"]
+    R["Reserve unique key + row lock + decrement"]
+    F["Confirm OR release once"]
+    P["Payments DB"]
+    G["Charge + ledger"]
+    H["Refund + ledger"]
+    O -->|transaction| A
+    O -->|transaction| B
+    O -->|transaction| C
+    I -->|transaction| R
+    I -->|transaction| F
+    P -->|transaction| G
+    P -->|transaction| H
+    B -->|HTTP outside TX| R
+    B -->|HTTP outside TX| G
+    R -->|response| C
+    G -->|response| C

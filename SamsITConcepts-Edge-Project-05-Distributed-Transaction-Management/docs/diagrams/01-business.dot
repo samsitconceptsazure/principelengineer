@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB,bgcolor="#F2F4FA",pad="0.35",nodesep="0.43",ranksep="0.65",labelloc=t,label="Retail purchase journey",fontname="Arial",fontsize=22,fontcolor="#27365B"];
+node [shape=box,style="rounded,filled",color="#A3B1D1",fillcolor="#FFFFFF",fontname="Arial",fontsize=13,fontcolor="#27365B",margin="0.20,0.14"];
+edge [color="#50669B",fontname="Arial",fontsize=10,fontcolor="#4E6084",arrowsize=0.7];
+A [label="POS / Browser",fillcolor="#FFFFFF"];
+B [label="Submit stable order key",fillcolor="#FFFFFF"];
+C [label="Reserve inventory",fillcolor="#FFFFFF"];
+D [label="Synthetic charge",fillcolor="#FFFFFF"];
+E [label="Confirm stock / completed",fillcolor="#DAEAE2"];
+F [label="Payment declined",fillcolor="#FFFFFF"];
+G [label="Fulfillment failed after charge",fillcolor="#FFFFFF"];
+H [label="Refund synthetic payment",fillcolor="#FFFFFF"];
+I [label="Release stock / compensated",fillcolor="#DAEAE2"];
+J [label="Rejected / no payment",fillcolor="#FFFFFF"];
+A -> B [label="HTTP"];
+B -> C [label="async"];
+C -> D [label="reserved"];
+C -> J [label="business rejection"];
+D -> E [label="success"];
+D -> F [label="decline"];
+F -> I [label="release"];
+D -> G [label="known injected fault"];
+G -> H [label="refund"];
+H -> I [label="release"];
+}

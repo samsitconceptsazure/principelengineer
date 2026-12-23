@@ -1,0 +1,549 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Edge Project 05
+  version: 1.0.0
+  description: Local saga API; synthetic payment, not real financial processing. HTTP
+    202 accepted, not complete.
+servers:
+- url: http://127.0.0.1:8085
+security:
+- BearerAuth: []
+paths:
+  /api/v1/products:
+    get:
+      summary: List products
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '400':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/orders:
+    get:
+      summary: List latest sagas
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Saga'
+        '400':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: state
+        in: query
+        required: false
+        schema:
+          type: string
+          enum: &id006
+          - reserve_pending
+          - charge_pending
+          - confirm_pending
+          - refund_pending
+          - release_pending
+          - completed
+          - rejected
+          - compensated
+    post:
+      summary: Create or replay stable order intent
+      responses:
+        '202':
+          description: Accepted; processing pending
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Saga'
+        '400':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '200':
+          description: Existing order terminal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Saga'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Intent'
+            example:
+              order_key: demo-order-01
+              sku: QA-SAGA
+              quantity: 2
+              scenario: fulfillment_failure
+  /api/v1/orders/{key}:
+    get:
+      summary: Read durable saga
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Saga'
+        '400':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters: &id001
+      - name: key
+        in: path
+        required: true
+        schema: &id002
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$
+  /api/v1/orders/{key}/details:
+    get:
+      summary: History and live participant states, not atomic snapshot
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Details'
+        '400':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters: *id001
+  /api/v1/overview:
+    get:
+      summary: Aggregate saga counts
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+        '400':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or dependency error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /healthz:
+    get:
+      summary: Process liveness
+      security: []
+      responses:
+        '200':
+          description: Up
+  /readyz:
+    get:
+      summary: Orders database readiness
+      security: []
+      responses:
+        '200':
+          description: Ready
+        '503':
+          description: Not ready
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Intent:
+      type: object
+      properties:
+        order_key: *id002
+        sku: &id003
+          type: string
+          pattern: ^[A-Z0-9][A-Z0-9_-]{2,31}$
+        quantity: &id004
+          type: integer
+          minimum: 1
+          maximum: 1000
+        scenario: &id005
+          type: string
+          enum:
+          - normal
+          - payment_decline
+          - fulfillment_failure
+          default: normal
+      required:
+      - order_key
+      - sku
+      - quantity
+      additionalProperties: false
+    Product:
+      type: object
+      properties:
+        sku: *id003
+        name:
+          type: string
+        category:
+          type: string
+        price_minor: &id007
+          type: integer
+          format: int64
+          minimum: 0
+          description: Integer INR minor units, synthetic
+        available:
+          type: integer
+          minimum: 0
+        active:
+          type: boolean
+      required:
+      - sku
+      - name
+      - category
+      - price_minor
+      - available
+      - active
+    Saga:
+      type: object
+      properties:
+        order_key: *id002
+        sku: *id003
+        quantity: *id004
+        scenario: *id005
+        state:
+          type: string
+          enum: *id006
+        reason:
+          type: string
+        unit_price_minor: *id007
+        amount_minor: *id007
+        attempts:
+          type: integer
+          minimum: 0
+        step_attempts:
+          type: integer
+          minimum: 0
+        next_attempt_at: &id008
+          type: string
+          format: date-time
+        lease_until:
+          type: string
+          format: date-time
+          nullable: true
+        request_id:
+          type: string
+        last_error:
+          type: string
+        created_at: *id008
+        updated_at: *id008
+      required:
+      - order_key
+      - sku
+      - quantity
+      - scenario
+      - state
+      - reason
+      - unit_price_minor
+      - amount_minor
+      - attempts
+      - step_attempts
+      - next_attempt_at
+      - lease_until
+      - request_id
+      - last_error
+      - created_at
+      - updated_at
+    History:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        from_state:
+          type: string
+        to_state:
+          type: string
+        action:
+          type: string
+        detail:
+          type: string
+        created_at: *id008
+      required:
+      - id
+      - from_state
+      - to_state
+      - action
+      - detail
+      - created_at
+    Reservation:
+      type: object
+      properties:
+        order_key: *id002
+        sku: *id003
+        quantity: *id004
+        unit_price_minor: *id007
+        status:
+          type: string
+          enum:
+          - reserved
+          - confirmed
+          - released
+          - rejected
+        reason:
+          type: string
+      required:
+      - order_key
+      - sku
+      - quantity
+      - unit_price_minor
+      - status
+      - reason
+    Payment:
+      type: object
+      properties:
+        order_key: *id002
+        amount_minor: *id007
+        requested_decline:
+          type: boolean
+        status:
+          type: string
+          enum:
+          - charged
+          - declined
+          - refunded
+      required:
+      - order_key
+      - amount_minor
+      - requested_decline
+      - status
+    Overview:
+      type: object
+      properties:
+        pending:
+          type: integer
+          format: int64
+          minimum: 0
+        completed:
+          type: integer
+          format: int64
+          minimum: 0
+        rejected:
+          type: integer
+          format: int64
+          minimum: 0
+        compensated:
+          type: integer
+          format: int64
+          minimum: 0
+        retrying:
+          type: integer
+          format: int64
+          minimum: 0
+      required:
+      - pending
+      - completed
+      - rejected
+      - compensated
+      - retrying
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+      - error
+    Details:
+      type: object
+      properties:
+        order:
+          $ref: '#/components/schemas/Saga'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/History'
+        reservation:
+          allOf:
+          - $ref: '#/components/schemas/Reservation'
+          nullable: true
+        payment:
+          allOf:
+          - $ref: '#/components/schemas/Payment'
+          nullable: true
+        inventory_status:
+          type: string
+          enum:
+          - available
+          - absent
+          - unavailable
+        payment_status:
+          type: string
+          enum:
+          - available
+          - absent
+          - unavailable
+      required:
+      - order
+      - history
+      - reservation
+      - payment
+      - inventory_status
+      - payment_status

@@ -1,0 +1,12 @@
+flowchart TD
+    S["orders.sagas / PK order_key / state + lease"]
+    H["orders.saga_history / FK order_key"]
+    P["inventory.products / PK sku / available >= 0"]
+    R["inventory.reservations / PK order_key"]
+    M["payments.payments / PK order_key"]
+    L["payments.ledger / PK order_key + operation"]
+    S -->|local FK| H
+    P -->|reserve / restore| R
+    S -->|logical key / HTTP| R
+    S -->|logical key / HTTP| M
+    M -->|local FK / unique operation| L

@@ -1,0 +1,30 @@
+initialized inventory
+initialized inventory_test
+initialized payments
+initialized payments_test
+initialized orders
+initialized orders_test
+--- PASS: TestIntent (0.00s)
+--- PASS: TestTransitions (0.00s)
+--- PASS: TestHTTPAuth (0.00s)
+    saga_test.go:151: normal -> completed; inventory confirmed, payment charged, stock delta 1, ledger rows 1
+    saga_test.go:151: payment_decline -> compensated; inventory released, payment declined, stock delta 0, ledger rows 0
+    saga_test.go:151: fulfillment_failure -> compensated; inventory released, payment refunded, stock delta 0, ledger rows 2
+    saga_test.go:205: expired lease; stale fence rejected; repeated remote charge produced one ledger row
+    saga_test.go:250: 8 concurrent reservations: 5 reserved, 3 rejected; repeated compensation restored one unit only
+--- PASS: TestDistributedSaga (0.54s)
+PASS
+PASS: normal -> completed; inventory confirmed, payment charged, stock delta 2
+PASS: payment_decline -> compensated; inventory released, payment declined, stock delta 0
+PASS: fulfillment_failure -> compensated; inventory released, payment refunded, stock delta 0
+PASS: readiness, bearer auth, 11 products, stable-key replay/conflict, invalid input, unknown/inactive product rejection
+PASS: eight actual HTTP orders, five completed, three rejected, stock 0
+PASS: actual payment process stopped; inventory reserved, saga charge_pending, dependency retry recorded
+PASS: payment restarted; durable saga automatically resumed and completed
+PASS: payment committed while saga still charge_pending (crash window)
+{"time":"2026-12-23T13:12:38.72355937Z","level":"WARN","msg":"lab_pause_after_charge","order_key":"crash-59ae7fafe61446dcbb71ed3003f4e0d1","request_id":"ee5db84cba03b86013ec5e6e38f509e2"}
+/tmp/p05-native.sh: line 58:   422 Killed                  LAB_PAUSE_AFTER_CHARGE=true /tmp/p05-retail worker > /tmp/p05-worker-pause.log 2>&1
+PASS: worker SIGKILL after charge, lease expired, repeated charge, saga completed
+PASS: native payment database one charge ledger row after killed worker recovery
+PASS: two actual PostgreSQL prepared transactions visible in pg_prepared_xacts, before commit values 100/100; after commit 90/110; rollback prepared preserved 90/110
+PASS: Vite frontend HTML and authenticated proxy to actual inventory-backed Go API

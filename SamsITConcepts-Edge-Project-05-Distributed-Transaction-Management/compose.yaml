@@ -1,0 +1,92 @@
+x-go-service: &go-service
+  image: samsit-edge-p05:local
+  build: ./backend
+  restart: unless-stopped
+  stop_grace_period: 12s
+  environment: &internal
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:?copy .env.example to .env}
+services:
+  db:
+    image: postgres:16-alpine
+    # Enabled only for the isolated prepared-transaction comparison lab.
+    command: ["postgres", "-c", "max_prepared_transactions=8"]
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: postgres
+    ports: ["127.0.0.1:${DB_PORT:-54333}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/00-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./database:/retail-schema:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d orders"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  inventory:
+    <<: *go-service
+    command: ["inventory"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *internal
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/inventory?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8086
+      HEALTH_URL: http://127.0.0.1:8086/readyz
+    ports: ["127.0.0.1:${INVENTORY_PORT:-8086}:8086"]
+    healthcheck: &go-health
+      test: ["CMD", "retail", "check"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  payment:
+    <<: *go-service
+    command: ["payment"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *internal
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/payments?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8087
+      HEALTH_URL: http://127.0.0.1:8087/readyz
+    ports: ["127.0.0.1:${PAYMENT_PORT:-8087}:8087"]
+    healthcheck: *go-health
+  api:
+    <<: *go-service
+    command: ["api"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *internal
+      API_TOKEN: ${API_TOKEN:?copy .env.example to .env}
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/orders?sslmode=disable
+      INVENTORY_URL: http://inventory:8086
+      PAYMENT_URL: http://payment:8087
+      LISTEN_ADDR: 0.0.0.0:8085
+    ports: ["127.0.0.1:${API_PORT:-8085}:8085"]
+    healthcheck: *go-health
+  worker:
+    <<: *go-service
+    command: ["worker"]
+    # Only DB health is required: retry unavailable participants instead of blocking startup.
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *internal
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/orders?sslmode=disable
+      INVENTORY_URL: http://inventory:8086
+      PAYMENT_URL: http://payment:8087
+      LAB_PAUSE_AFTER_CHARGE: ${LAB_PAUSE_AFTER_CHARGE:-false}
+  web:
+    build: ./frontend
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:${WEB_PORT:-3004}:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:
