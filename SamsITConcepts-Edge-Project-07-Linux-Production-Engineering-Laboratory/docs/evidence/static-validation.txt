@@ -1,0 +1,1 @@
+PASS: YAML parsed; Python AST parsed; ten SVG XML files parsed; ten Mermaid and DOT sources present; bash -n for all scripts; all required project files.

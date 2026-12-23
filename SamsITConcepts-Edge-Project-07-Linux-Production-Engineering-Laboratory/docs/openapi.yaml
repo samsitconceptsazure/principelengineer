@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Linux Production Engineering Lab
+  version: 1.0.0
+servers:
+  - url: http://localhost:8087
+security:
+  - bearer: []
+paths:
+  /healthz:
+    get:
+      security: []
+      responses:
+        '200': {description: Process liveness, status UP}
+  /readyz:
+    get:
+      security: []
+      responses:
+        '200': {description: Database and schema reachable}
+        '503': {description: Database or schema unavailable}
+  /api/v1/catalog:
+    get:
+      responses:
+        '200':
+          description: Retail product list from PostgreSQL
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '401': {description: API token required}
+        '503': {description: Database read unavailable}
+  /api/v1/system:
+    get:
+      responses:
+        '200':
+          description: Actual runtime, Linux kernel, cgroup when available, filesystem, network, pool snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [pid, go_os, uptime_seconds, goroutines, go_heap_bytes, scope, db_pool]
+                properties:
+                  pid: {type: integer}
+                  go_os: {type: string}
+                  uptime_seconds: {type: integer}
+                  goroutines: {type: integer}
+                  go_heap_bytes: {type: integer}
+                  scope: {type: string}
+                  fd_count: {type: integer}
+                  loadavg: {type: string}
+                  db_pool: {type: object}
+                additionalProperties: true
+        '401': {description: API token required}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+  schemas:
+    Product:
+      type: object
+      required: [sku, name, category, price_minor, stock]
+      properties:
+        sku: {type: string}
+        name: {type: string}
+        category: {type: string}
+        price_minor: {type: integer, minimum: 1}
+        stock: {type: integer, minimum: 0}

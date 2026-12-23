@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="macOS, Linux VM and namespaces"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="macOS host"];
+N1 [label="Docker Desktop Linux VM"];
+N2 [label="API namespace"];
+N3 [label="DB namespace"];
+N4 [label="Web namespace"];
+N5 [label="API cgroup"];
+N6 [label="non-root UID 10001"];
+N0 -> N1 [label="virtualization"];
+N1 -> N2 [label="container"];
+N1 -> N3 [label="container"];
+N1 -> N4 [label="container"];
+N2 -> N5 [label="CPU / RAM / PIDs"];
+N2 -> N6 [label="permissions"];
+N4 -> N2 [label="Compose network"];
+N2 -> N3 [label="Compose network"];
+}

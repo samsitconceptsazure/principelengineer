@@ -1,0 +1,21 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Health semantics under dependency outage"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="GET healthz"];
+N1 [label="Process alive 200"];
+N2 [label="GET readyz"];
+N3 [label="Query products"];
+N4 [label="Ready 200"];
+N5 [label="503 unready"];
+N6 [label="GET catalog"];
+N7 [label="Real product rows"];
+N8 [label="503 catalog unavailable"];
+N0 -> N1 [label="own status"];
+N2 -> N3 [label="1s context"];
+N3 -> N4 [label="success"];
+N3 -> N5 [label="failure"];
+N6 -> N3 [label="2s context"];
+N3 -> N7 [label="success"];
+N3 -> N8 [label="failure"];
+}

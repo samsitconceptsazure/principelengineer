@@ -1,0 +1,19 @@
+flowchart TD
+N0["Go API"]
+N1["HeapAlloc"]
+N2["Process RSS"]
+N3["Memory CLI"]
+N4["64 MiB touched pages"]
+N5["Child RSS"]
+N6["Cgroup memory.current"]
+N7["memory.max"]
+N8["Linux VM"]
+N9["proc meminfo / free"]
+N0 -->|Go runtime| N1
+N0 -->|proc status| N2
+N3 -->|separate process| N4
+N4 -->|proc status| N5
+N2 -->|group accounting| N6
+N5 -->|group accounting| N6
+N6 -->|quota| N7
+N8 -->|VM scope| N9

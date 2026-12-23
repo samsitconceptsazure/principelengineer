@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Actual outage and restore lab"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Baseline 12 products"];
+N1 [label="Stop DB"];
+N2 [label="Liveness 200"];
+N3 [label="Readiness and catalog 503"];
+N4 [label="Start DB"];
+N5 [label="Poll readiness"];
+N6 [label="12 rows restored"];
+N7 [label="Stop API"];
+N8 [label="Start API / verify"];
+N0 -> N1 [label="fault"];
+N1 -> N2 [label="API alive"];
+N1 -> N3 [label="dependency failed"];
+N3 -> N4 [label="restore"];
+N4 -> N5 [label="recovery"];
+N5 -> N6 [label="verify"];
+N6 -> N7 [label="SIGTERM"];
+N7 -> N8 [label="graceful restart"];
+}

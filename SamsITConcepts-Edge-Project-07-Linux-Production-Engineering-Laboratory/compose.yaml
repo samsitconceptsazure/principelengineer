@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: retail_lab
+    ports: ["127.0.0.1:54335:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d retail_lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./backend
+    init: true
+    command: ["serve"]
+    environment:
+      API_TOKEN: ${API_TOKEN:?set API token}
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/retail_lab?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8087
+      HEALTH_URL: http://127.0.0.1:8087/readyz
+    ports: ["127.0.0.1:8087:8087"]
+    mem_limit: 384m
+    cpus: 1.0
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "retail", "check"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3006:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  pgdata:

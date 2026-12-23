@@ -1,0 +1,16 @@
+flowchart TD
+N0["macOS host"]
+N1["Docker Desktop Linux VM"]
+N2["API namespace"]
+N3["DB namespace"]
+N4["Web namespace"]
+N5["API cgroup"]
+N6["non-root UID 10001"]
+N0 -->|virtualization| N1
+N1 -->|container| N2
+N1 -->|container| N3
+N1 -->|container| N4
+N2 -->|CPU / RAM / PIDs| N5
+N2 -->|permissions| N6
+N4 -->|Compose network| N2
+N2 -->|Compose network| N3

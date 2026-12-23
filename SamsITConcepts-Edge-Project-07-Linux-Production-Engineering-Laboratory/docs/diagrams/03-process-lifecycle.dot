@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Owned process lifecycle and signals"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Start child"];
+N1 [label="Runnable or sleeping"];
+N2 [label="Stopped T"];
+N3 [label="Graceful termination"];
+N4 [label="Exited / reaped"];
+N5 [label="Go HTTP server"];
+N6 [label="Shutdown context 5s"];
+N7 [label="Clean exit"];
+N0 -> N1 [label="schedule"];
+N1 -> N2 [label="SIGSTOP"];
+N2 -> N1 [label="SIGCONT"];
+N1 -> N3 [label="SIGTERM"];
+N3 -> N4 [label="wait"];
+N5 -> N6 [label="SIGTERM"];
+N6 -> N7 [label="drain"];
+}

@@ -1,0 +1,17 @@
+flowchart TD
+N0["GET healthz"]
+N1["Process alive 200"]
+N2["GET readyz"]
+N3["Query products"]
+N4["Ready 200"]
+N5["503 unready"]
+N6["GET catalog"]
+N7["Real product rows"]
+N8["503 catalog unavailable"]
+N0 -->|own status| N1
+N2 -->|1s context| N3
+N3 -->|success| N4
+N3 -->|failure| N5
+N6 -->|2s context| N3
+N3 -->|success| N7
+N3 -->|failure| N8

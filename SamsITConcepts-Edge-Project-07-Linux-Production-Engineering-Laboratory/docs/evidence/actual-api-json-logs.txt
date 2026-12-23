@@ -1,0 +1,13 @@
+{"time":"2026-12-23T13:37:54.975687916Z","level":"INFO","msg":"started","pid":552,"listen":"127.0.0.1:8087"}
+{"time":"2026-12-23T13:37:56.054642928Z","level":"INFO","msg":"request","method":"GET","path":"/healthz","duration_ms":0}
+{"time":"2026-12-23T13:37:56.061760226Z","level":"INFO","msg":"request","method":"GET","path":"/readyz","duration_ms":6}
+{"time":"2026-12-23T13:37:56.066023932Z","level":"INFO","msg":"request","method":"GET","path":"/api/v1/catalog","duration_ms":1}
+{"time":"2026-12-23T13:37:56.06820363Z","level":"INFO","msg":"request","method":"GET","path":"/api/v1/system","duration_ms":0}
+{"time":"2026-12-23T13:38:06.558015686Z","level":"INFO","msg":"request","method":"GET","path":"/readyz","duration_ms":35}
+{"time":"2026-12-23T13:38:06.635006874Z","level":"INFO","msg":"request","method":"GET","path":"/api/v1/catalog","duration_ms":1}
+{"time":"2026-12-23T13:38:06.696653761Z","level":"INFO","msg":"request","method":"GET","path":"/healthz","duration_ms":0}
+{"time":"2026-12-23T13:38:08.852685758Z","level":"INFO","msg":"request","method":"GET","path":"/readyz","duration_ms":85}
+{"time":"2026-12-23T13:38:08.890907118Z","level":"INFO","msg":"request","method":"GET","path":"/readyz","duration_ms":0}
+{"time":"2026-12-23T13:38:08.908024937Z","level":"INFO","msg":"request","method":"GET","path":"/api/v1/catalog","duration_ms":2}
+{"time":"2026-12-23T13:38:10.617413985Z","level":"INFO","msg":"request","method":"GET","path":"/api/v1/catalog","duration_ms":2}
+{"time":"2026-12-23T13:38:10.644226684Z","level":"INFO","msg":"graceful_shutdown"}

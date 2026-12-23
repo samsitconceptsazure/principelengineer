@@ -1,0 +1,28 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Evidence and measurement scope"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Linux kernel"];
+N1 [label="procfs"];
+N2 [label="Cgroup v2"];
+N3 [label="CPU / memory counters"];
+N4 [label="Go runtime"];
+N5 [label="heap / goroutines / PID"];
+N6 [label="Filesystem"];
+N7 [label="statfs"];
+N8 [label="Network"];
+N9 [label="RX and TX"];
+N10 [label="Authenticated system API"];
+N11 [label="React dashboard"];
+N0 -> N1 [label="read"];
+N2 -> N3 [label="read or null"];
+N4 -> N5 [label="snapshot"];
+N6 -> N7 [label="measure"];
+N8 -> N9 [label="proc net dev"];
+N1 -> N10 [label="aggregate"];
+N3 -> N10 [label="aggregate"];
+N5 -> N10 [label="aggregate"];
+N7 -> N10 [label="aggregate"];
+N9 -> N10 [label="aggregate"];
+N10 -> N11 [label="display"];
+}

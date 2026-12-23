@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Retail Linux production engineering lab"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Browser on macOS"];
+N1 [label="React / Nginx :3006"];
+N2 [label="Go API Linux :8087"];
+N3 [label="PostgreSQL :54335"];
+N4 [label="procfs / cgroups / statfs"];
+N5 [label="JSON logs"];
+N6 [label="Named pgdata"];
+N0 -> N1 [label="HTTP"];
+N1 -> N2 [label="same-origin proxy"];
+N2 -> N3 [label="pgx SQL via :5432"];
+N2 -> N4 [label="read"];
+N2 -> N5 [label="stdout"];
+N3 -> N6 [label="persist"];
+}

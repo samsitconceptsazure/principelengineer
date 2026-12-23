@@ -1,0 +1,18 @@
+flowchart TD
+N0["Disk CLI"]
+N1["Unique temp directory"]
+N2["16 MiB file"]
+N3["fsync"]
+N4["Remove file and own directory"]
+N5["Go API"]
+N6["statfs temp filesystem"]
+N7["DB service"]
+N8["Named volume"]
+N9["products table"]
+N0 -->|mkdtemp| N1
+N1 -->|write| N2
+N2 -->|sync| N3
+N3 -->|exit| N4
+N5 -->|inspect| N6
+N7 -->|persistent data| N8
+N8 -->|seed SQL| N9

@@ -1,0 +1,16 @@
+flowchart TD
+N0["Browser :3006"]
+N1["Nginx"]
+N2["Go API :8087"]
+N3["Compose DNS db"]
+N4["DB TCP :5432"]
+N5["SQL query"]
+N6["12 rows"]
+N7["Timeout or refusal"]
+N0 -->|HTTP| N1
+N1 -->|proxy| N2
+N2 -->|getent| N3
+N3 -->|nc / socket| N4
+N4 -->|pgx| N5
+N5 -->|success| N6
+N4 -->|failure| N7

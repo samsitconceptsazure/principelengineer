@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Browser to PostgreSQL diagnosis"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Browser :3006"];
+N1 [label="Nginx"];
+N2 [label="Go API :8087"];
+N3 [label="Compose DNS db"];
+N4 [label="DB TCP :5432"];
+N5 [label="SQL query"];
+N6 [label="12 rows"];
+N7 [label="Timeout or refusal"];
+N0 -> N1 [label="HTTP"];
+N1 -> N2 [label="proxy"];
+N2 -> N3 [label="getent"];
+N3 -> N4 [label="nc / socket"];
+N4 -> N5 [label="pgx"];
+N5 -> N6 [label="success"];
+N4 -> N7 [label="failure"];
+}

@@ -1,0 +1,14 @@
+flowchart TD
+N0["Browser on macOS"]
+N1["React / Nginx :3006"]
+N2["Go API Linux :8087"]
+N3["PostgreSQL :54335"]
+N4["procfs / cgroups / statfs"]
+N5["JSON logs"]
+N6["Named pgdata"]
+N0 -->|HTTP| N1
+N1 -->|same-origin proxy| N2
+N2 -->|pgx SQL via :5432| N3
+N2 -->|read| N4
+N2 -->|stdout| N5
+N3 -->|persist| N6

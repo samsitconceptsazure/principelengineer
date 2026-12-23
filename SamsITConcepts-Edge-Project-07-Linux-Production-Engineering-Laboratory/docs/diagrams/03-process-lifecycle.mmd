@@ -1,0 +1,16 @@
+flowchart TD
+N0["Start child"]
+N1["Runnable or sleeping"]
+N2["Stopped T"]
+N3["Graceful termination"]
+N4["Exited / reaped"]
+N5["Go HTTP server"]
+N6["Shutdown context 5s"]
+N7["Clean exit"]
+N0 -->|schedule| N1
+N1 -->|SIGSTOP| N2
+N2 -->|SIGCONT| N1
+N1 -->|SIGTERM| N3
+N3 -->|wait| N4
+N5 -->|SIGTERM| N6
+N6 -->|drain| N7

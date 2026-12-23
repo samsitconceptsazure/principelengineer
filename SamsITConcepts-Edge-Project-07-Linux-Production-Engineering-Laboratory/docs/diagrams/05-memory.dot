@@ -1,0 +1,23 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Memory accounting boundaries"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Go API"];
+N1 [label="HeapAlloc"];
+N2 [label="Process RSS"];
+N3 [label="Memory CLI"];
+N4 [label="64 MiB touched pages"];
+N5 [label="Child RSS"];
+N6 [label="Cgroup memory.current"];
+N7 [label="memory.max"];
+N8 [label="Linux VM"];
+N9 [label="proc meminfo / free"];
+N0 -> N1 [label="Go runtime"];
+N0 -> N2 [label="proc status"];
+N3 -> N4 [label="separate process"];
+N4 -> N5 [label="proc status"];
+N2 -> N6 [label="group accounting"];
+N5 -> N6 [label="group accounting"];
+N6 -> N7 [label="quota"];
+N8 -> N9 [label="VM scope"];
+}

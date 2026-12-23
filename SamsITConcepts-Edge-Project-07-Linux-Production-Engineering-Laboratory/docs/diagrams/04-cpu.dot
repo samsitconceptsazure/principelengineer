@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="CPU and scheduling diagnosis"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="CPU workload CLI"];
+N1 [label="One busy goroutine"];
+N2 [label="Linux scheduler"];
+N3 [label="Cgroup CPU quota"];
+N4 [label="Throttle when quota exhausted"];
+N5 [label="cpu.stat"];
+N6 [label="ps / top / uptime"];
+N7 [label="UI cumulative CPU usage"];
+N0 -> N1 [label="hash loop"];
+N1 -> N2 [label="run"];
+N2 -> N3 [label="account"];
+N3 -> N4 [label="limit"];
+N3 -> N5 [label="measure"];
+N2 -> N6 [label="inspect"];
+N5 -> N7 [label="snapshot"];
+}

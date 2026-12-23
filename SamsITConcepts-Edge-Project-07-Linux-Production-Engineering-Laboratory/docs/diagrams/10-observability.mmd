@@ -1,0 +1,24 @@
+flowchart TD
+N0["Linux kernel"]
+N1["procfs"]
+N2["Cgroup v2"]
+N3["CPU / memory counters"]
+N4["Go runtime"]
+N5["heap / goroutines / PID"]
+N6["Filesystem"]
+N7["statfs"]
+N8["Network"]
+N9["RX and TX"]
+N10["Authenticated system API"]
+N11["React dashboard"]
+N0 -->|read| N1
+N2 -->|read or null| N3
+N4 -->|snapshot| N5
+N6 -->|measure| N7
+N8 -->|proc net dev| N9
+N1 -->|aggregate| N10
+N3 -->|aggregate| N10
+N5 -->|aggregate| N10
+N7 -->|aggregate| N10
+N9 -->|aggregate| N10
+N10 -->|display| N11

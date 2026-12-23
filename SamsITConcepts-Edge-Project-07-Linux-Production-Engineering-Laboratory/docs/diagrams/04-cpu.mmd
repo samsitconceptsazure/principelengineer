@@ -1,0 +1,16 @@
+flowchart TD
+N0["CPU workload CLI"]
+N1["One busy goroutine"]
+N2["Linux scheduler"]
+N3["Cgroup CPU quota"]
+N4["Throttle when quota exhausted"]
+N5["cpu.stat"]
+N6["ps / top / uptime"]
+N7["UI cumulative CPU usage"]
+N0 -->|hash loop| N1
+N1 -->|run| N2
+N2 -->|account| N3
+N3 -->|limit| N4
+N3 -->|measure| N5
+N2 -->|inspect| N6
+N5 -->|snapshot| N7

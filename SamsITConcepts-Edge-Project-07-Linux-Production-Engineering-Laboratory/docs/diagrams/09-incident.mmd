@@ -1,0 +1,18 @@
+flowchart TD
+N0["Baseline 12 products"]
+N1["Stop DB"]
+N2["Liveness 200"]
+N3["Readiness and catalog 503"]
+N4["Start DB"]
+N5["Poll readiness"]
+N6["12 rows restored"]
+N7["Stop API"]
+N8["Start API / verify"]
+N0 -->|fault| N1
+N1 -->|API alive| N2
+N1 -->|dependency failed| N3
+N3 -->|restore| N4
+N4 -->|recovery| N5
+N5 -->|verify| N6
+N6 -->|SIGTERM| N7
+N7 -->|graceful restart| N8

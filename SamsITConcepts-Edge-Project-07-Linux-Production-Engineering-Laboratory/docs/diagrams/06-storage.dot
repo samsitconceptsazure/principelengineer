@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="#F1F6FA",pad="0.4",labelloc=t,fontsize=23,fontname="Arial",fontcolor="#173950",label="Filesystem and data paths"];
+node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".18,.12"];
+edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];
+N0 [label="Disk CLI"];
+N1 [label="Unique temp directory"];
+N2 [label="16 MiB file"];
+N3 [label="fsync"];
+N4 [label="Remove file and own directory"];
+N5 [label="Go API"];
+N6 [label="statfs temp filesystem"];
+N7 [label="DB service"];
+N8 [label="Named volume"];
+N9 [label="products table"];
+N0 -> N1 [label="mkdtemp"];
+N1 -> N2 [label="write"];
+N2 -> N3 [label="sync"];
+N3 -> N4 [label="exit"];
+N5 -> N6 [label="inspect"];
+N7 -> N8 [label="persistent data"];
+N8 -> N9 [label="seed SQL"];
+}
