@@ -1,0 +1,15 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Domain-owned PostgreSQL logical databases", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+P [label="catalog.products / PK sku",fillcolor="#FFFFFF"];
+I [label="inventory.stock / PK sku / available >= 0",fillcolor="#FFFFFF"];
+R [label="inventory.reservations / PK order_key",fillcolor="#FFFFFF"];
+O [label="orders.orders / PK order_key / immutable intent",fillcolor="#FFFFFF"];
+Q [label="Quote snapshot / integer minor units",fillcolor="#FFFFFF"];
+P -> O [label="SKU reference (logical)"];
+P -> I [label="SKU reference (logical)"];
+I -> R [label="atomic transaction"];
+O -> R [label="stable key (logical)"];
+O -> Q [label="persisted quote"];
+}

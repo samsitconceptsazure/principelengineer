@@ -1,0 +1,19 @@
+initialized catalog
+initialized catalog_test
+initialized inventory
+initialized inventory_test
+initialized orders
+initialized orders_test
+--- PASS: TestHTTPContract (0.00s)
+PASS
+--- PASS: TestValidation (0.00s)
+--- PASS: TestTokenAndCorrelation (0.00s)
+PASS
+    integration_test.go:143: eight concurrent RPC orders: completed=5 rejected=3 remaining=0
+    integration_test.go:183: lost-response recovery: pending -> completed, stock delta=2, reservation rows=1
+--- PASS: TestDistributedOrders (0.24s)
+PASS
+PASS: health, authentication, 11 products, protobuf JSON, durable order, replay, conflict, exact stock decrement, three rejection reasons and validation
+PASS: old native protobuf client read all four original fields from live v1 service; new client read additional fields
+PASS: actual inventory process stopped; REST 503, durable pending order
+PASS: inventory process restarted; same-key retry completed and stock decremented once

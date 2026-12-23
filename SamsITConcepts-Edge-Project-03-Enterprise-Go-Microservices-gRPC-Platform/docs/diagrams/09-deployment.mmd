@@ -1,0 +1,16 @@
+flowchart TD
+    C["GitHub Actions / developer"]
+    B["Build Go and React images"]
+    D["Postgres init + named volume"]
+    P["Product + Inventory health"]
+    O["Order service health"]
+    G["Gateway readyz"]
+    W["Nginx / React"]
+    T["Smoke, integration, legacy contract"]
+    C --> B
+    B -->|compose up| D
+    D -->|schema ready| P
+    P -->|healthy| O
+    O -->|all healthy| G
+    G -->|ready| W
+    W -->|validate| T

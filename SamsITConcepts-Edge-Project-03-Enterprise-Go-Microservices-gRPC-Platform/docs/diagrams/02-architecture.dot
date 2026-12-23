@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Enterprise retail microservices", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+W [label="React / Nginx :3002",fillcolor="#FFFFFF"];
+G [label="Go REST gateway :8083",fillcolor="#FFFFFF"];
+P [label="Product gRPC :50051",fillcolor="#FFFFFF"];
+I [label="Inventory gRPC :50052",fillcolor="#FFFFFF"];
+O [label="Order gRPC :50053",fillcolor="#FFFFFF"];
+C [label="Postgres catalog DB",fillcolor="#D5EEE4"];
+S [label="Postgres inventory DB",fillcolor="#D5EEE4"];
+D [label="Postgres orders DB",fillcolor="#D5EEE4"];
+W -> G [label="REST / JSON"];
+G -> P [label="gRPC"];
+G -> I [label="gRPC"];
+G -> O [label="gRPC"];
+O -> P [label="quote"];
+O -> I [label="reserve"];
+P -> C [label="SQL"];
+I -> S [label="SQL + lock"];
+O -> D [label="SQL"];
+}

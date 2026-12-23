@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Retail purchase journey", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+A [label="Store operator / POS",fillcolor="#FFFFFF"];
+B [label="Browse catalog",fillcolor="#FFFFFF"];
+C [label="Check stock",fillcolor="#FFFFFF"];
+D [label="Submit stable order key",fillcolor="#FFFFFF"];
+E [label="Order completed or rejected",fillcolor="#FFFFFF"];
+F [label="Pending: check and retry",fillcolor="#FFFFFF"];
+A -> B [label=""];
+B -> C [label=""];
+C -> D [label=""];
+D -> E [label="terminal"];
+D -> F [label="transient failure"];
+F -> D [label="same key"];
+}

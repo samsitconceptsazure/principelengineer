@@ -1,0 +1,27 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Local network and port mapping", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+H [label="macOS localhost",fillcolor="#FFFFFF"];
+W [label="web :8080",fillcolor="#FFFFFF"];
+G [label="gateway :8083",fillcolor="#FFFFFF"];
+P [label="product :50051",fillcolor="#FFFFFF"];
+I [label="inventory :50052",fillcolor="#FFFFFF"];
+O [label="order :50053",fillcolor="#FFFFFF"];
+D [label="db :5432",fillcolor="#FFFFFF"];
+H -> W [label="127.0.0.1:3002"];
+H -> G [label="127.0.0.1:8083"];
+H -> D [label="127.0.0.1:54331"];
+H -> P [label="loopback :50051"];
+H -> I [label="loopback :50052"];
+H -> O [label="loopback :50053"];
+W -> G [label="compose DNS"];
+G -> P [label="gRPC"];
+G -> I [label="gRPC"];
+G -> O [label="gRPC"];
+O -> P [label=""];
+O -> I [label=""];
+P -> D [label="catalog"];
+I -> D [label="inventory"];
+O -> D [label="orders"];
+}

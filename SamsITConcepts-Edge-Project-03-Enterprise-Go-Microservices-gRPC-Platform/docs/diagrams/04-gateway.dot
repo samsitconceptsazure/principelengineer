@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="REST adaptation and error semantics", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+B [label="HTTP client",fillcolor="#FFFFFF"];
+A [label="API bearer + request ID",fillcolor="#FFFFFF"];
+G [label="Typed Go REST adapter",fillcolor="#FFFFFF"];
+R [label="Unary gRPC client",fillcolor="#FFFFFF"];
+S [label="Domain service",fillcolor="#FFFFFF"];
+J [label="protobuf JSON response",fillcolor="#FFFFFF"];
+E [label="HTTP error mapping",fillcolor="#FFFFFF"];
+B -> A [label="HTTP"];
+A -> G [label="authorized"];
+G -> R [label="validated JSON"];
+R -> S [label="protobuf"];
+S -> J [label="success / business rejection"];
+S -> E [label="gRPC status"];
+J -> B [label="HTTP 200"];
+E -> B [label="400/401/404/409/503/504"];
+}

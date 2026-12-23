@@ -1,0 +1,99 @@
+x-service: &service
+  build: ./backend
+  image: samsit-edge-p03:local
+  restart: unless-stopped
+  stop_grace_period: 12s
+  depends_on:
+    db:
+      condition: service_healthy
+  environment: &internal
+    INTERNAL_TOKEN: ${INTERNAL_TOKEN:?copy .env.example to .env}
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/00-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./database:/retail-schema:ro
+    ports: ["127.0.0.1:${DB_PORT:-54331}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d orders"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  product:
+    <<: *service
+    command: ["product"]
+    environment:
+      <<: *internal
+      LISTEN_ADDR: 0.0.0.0:50051
+      HEALTH_TARGET: 127.0.0.1:50051
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/catalog?sslmode=disable
+    ports: ["127.0.0.1:${PRODUCT_PORT:-50051}:50051"]
+    healthcheck: &grpc_health
+      test: ["CMD", "retail", "check"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  inventory:
+    <<: *service
+    command: ["inventory"]
+    environment:
+      <<: *internal
+      LISTEN_ADDR: 0.0.0.0:50052
+      HEALTH_TARGET: 127.0.0.1:50052
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/inventory?sslmode=disable
+    ports: ["127.0.0.1:${INVENTORY_PORT:-50052}:50052"]
+    healthcheck: *grpc_health
+  order:
+    <<: *service
+    command: ["order"]
+    depends_on:
+      db: {condition: service_healthy}
+      product: {condition: service_healthy}
+      inventory: {condition: service_healthy}
+    environment:
+      <<: *internal
+      LISTEN_ADDR: 0.0.0.0:50053
+      HEALTH_TARGET: 127.0.0.1:50053
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/orders?sslmode=disable
+      PRODUCT_TARGET: product:50051
+      INVENTORY_TARGET: inventory:50052
+    ports: ["127.0.0.1:${ORDER_PORT:-50053}:50053"]
+    healthcheck: *grpc_health
+  gateway:
+    <<: *service
+    command: ["gateway"]
+    depends_on:
+      product: {condition: service_healthy}
+      inventory: {condition: service_healthy}
+      order: {condition: service_healthy}
+    environment:
+      <<: *internal
+      API_TOKEN: ${API_TOKEN:?copy .env.example to .env}
+      LISTEN_ADDR: 0.0.0.0:8083
+      PRODUCT_TARGET: product:50051
+      INVENTORY_TARGET: inventory:50052
+      ORDER_TARGET: order:50053
+    ports: ["127.0.0.1:${API_PORT:-8083}:8083"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8083/readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  web:
+    build: ./frontend
+    depends_on:
+      gateway: {condition: service_healthy}
+    ports: ["127.0.0.1:${WEB_PORT:-3002}:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  pgdata:

@@ -1,0 +1,8 @@
+?   	github.com/samsitconcepts/edge-grpc/cmd/legacy-client	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/cmd/retail	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/cmd/rpc-client	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/gen/legacyv0	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/gen/retail/v1	[no test files]
+ok  	github.com/samsitconcepts/edge-grpc/internal/gateway	(cached)
+ok  	github.com/samsitconcepts/edge-grpc/internal/platform	(cached)
+ok  	github.com/samsitconcepts/edge-grpc/internal/services	(cached)

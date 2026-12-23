@@ -1,0 +1,13 @@
+flowchart TD
+    A["Store operator / POS"]
+    B["Browse catalog"]
+    C["Check stock"]
+    D["Submit stable order key"]
+    E["Order completed or rejected"]
+    F["Pending: check and retry"]
+    A --> B
+    B --> C
+    C --> D
+    D -->|terminal| E
+    D -->|transient failure| F
+    F -->|same key| D

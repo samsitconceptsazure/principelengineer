@@ -1,0 +1,16 @@
+flowchart TD
+    B["HTTP client"]
+    A["API bearer + request ID"]
+    G["Typed Go REST adapter"]
+    R["Unary gRPC client"]
+    S["Domain service"]
+    J["protobuf JSON response"]
+    E["HTTP error mapping"]
+    B -->|HTTP| A
+    A -->|authorized| G
+    G -->|validated JSON| R
+    R -->|protobuf| S
+    S -->|success / business rejection| J
+    S -->|gRPC status| E
+    J -->|HTTP 200| B
+    E -->|400/401/404/409/503/504| B

@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Durable order state and retry", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+A [label="New stable key / pending",fillcolor="#FFFFFF"];
+Q [label="Freeze quote",fillcolor="#FFFFFF"];
+R [label="Reserve atomically",fillcolor="#FFFFFF"];
+C [label="Completed",fillcolor="#D5EEE4"];
+J [label="Rejected",fillcolor="#FFFFFF"];
+U [label="RPC outcome uncertain / pending",fillcolor="#FFFFFF"];
+T [label="Retry same key and payload",fillcolor="#FFFFFF"];
+X [label="Existing terminal reservation",fillcolor="#FFFFFF"];
+A -> Q [label="valid product"];
+A -> J [label="unknown / inactive"];
+Q -> R [label="call inventory"];
+R -> C [label="reserved"];
+R -> J [label="insufficient / unknown stock"];
+R -> U [label="timeout / response loss"];
+U -> T [label="restore dependency"];
+T -> R [label="safe replay"];
+R -> X [label="key already committed"];
+X -> C [label="reserved"];
+X -> J [label="rejected"];
+}

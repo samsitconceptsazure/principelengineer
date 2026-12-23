@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Authentication and trust boundaries", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+B [label="Browser (token in memory)",fillcolor="#FFFFFF"];
+G [label="REST gateway / API_TOKEN",fillcolor="#FFFFFF"];
+A [label="Internal gRPC interceptor / INTERNAL_TOKEN",fillcolor="#FFFFFF"];
+S [label="Domain services",fillcolor="#FFFFFF"];
+D [label="PostgreSQL / local lab credential",fillcolor="#FFFFFF"];
+X [label="Invalid or missing token",fillcolor="#FFFFFF"];
+F [label="401 / Unauthenticated",fillcolor="#FFFFFF"];
+B -> G [label="API bearer"];
+G -> A [label="internal bearer + request ID"];
+A -> S [label="authorized"];
+S -> D [label="parameterized SQL"];
+X -> A [label="internal call"];
+X -> G [label="external call"];
+A -> F [label="invalid"];
+G -> F [label="invalid"];
+}

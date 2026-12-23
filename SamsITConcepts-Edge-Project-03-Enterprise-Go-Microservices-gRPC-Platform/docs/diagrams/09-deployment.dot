@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F2F7F6", pad="0.35", nodesep="0.42", ranksep="0.6", labelloc=t, label="Compose start and CI", fontname="Arial", fontsize=22, fontcolor="#163C42"];
+node [shape=box, style="rounded,filled", color="#87A9A2", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#163C42", margin="0.2,0.13"];
+edge [color="#38826F",fontname="Arial",fontsize=10,fontcolor="#2D5B53",arrowsize=0.7];
+C [label="GitHub Actions / developer",fillcolor="#FFFFFF"];
+B [label="Build Go and React images",fillcolor="#FFFFFF"];
+D [label="Postgres init + named volume",fillcolor="#D5EEE4"];
+P [label="Product + Inventory health",fillcolor="#D5EEE4"];
+O [label="Order service health",fillcolor="#D5EEE4"];
+G [label="Gateway readyz",fillcolor="#FFFFFF"];
+W [label="Nginx / React",fillcolor="#FFFFFF"];
+T [label="Smoke, integration, legacy contract",fillcolor="#FFFFFF"];
+C -> B [label=""];
+B -> D [label="compose up"];
+D -> P [label="schema ready"];
+P -> O [label="healthy"];
+O -> G [label="all healthy"];
+G -> W [label="ready"];
+W -> T [label="validate"];
+}

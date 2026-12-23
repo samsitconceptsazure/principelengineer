@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package retail.v1;
+option go_package = "github.com/samsitconcepts/edge-grpc/gen/retail/v1;retailv1";
+import "google/protobuf/timestamp.proto";
+
+message Product {
+  string sku = 1;
+  string name = 2;
+  int64 price_minor = 3;
+  bool active = 4;
+  // Additive v1 fields; the old client knows fields 1–4.
+  string category = 5;
+  string description = 6;
+}
+message GetProductRequest { string sku = 1; }
+message ListProductsRequest { int32 limit = 1; }
+message ListProductsResponse { repeated Product items = 1; }
+
+service ProductService {
+  rpc GetProduct(GetProductRequest) returns (Product);
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+}
+
+message Stock { string sku = 1; int32 available = 2; }
+message GetStockRequest { string sku = 1; }
+message ListStockRequest { int32 limit = 1; }
+message ListStockResponse { repeated Stock items = 1; }
+message ReserveRequest {
+  string order_key = 1;
+  string sku = 2;
+  int32 quantity = 3;
+}
+message Reservation {
+  string order_key = 1;
+  string sku = 2;
+  int32 quantity = 3;
+  string status = 4;
+  string reason = 5;
+}
+service InventoryService {
+  rpc GetStock(GetStockRequest) returns (Stock);
+  rpc ListStock(ListStockRequest) returns (ListStockResponse);
+  // Internal service contract. The gateway does not expose this mutation.
+  rpc Reserve(ReserveRequest) returns (Reservation);
+}
+
+message CreateOrderRequest {
+  string order_key = 1;
+  string sku = 2;
+  int32 quantity = 3;
+}
+message Order {
+  string order_key = 1;
+  string sku = 2;
+  int32 quantity = 3;
+  string status = 4;
+  string reason = 5;
+  int64 unit_price_minor = 6;
+  int64 total_minor = 7;
+  bool has_quote = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+}
+message GetOrderRequest { string order_key = 1; }
+message ListOrdersRequest { int32 limit = 1; string status = 2; }
+message ListOrdersResponse { repeated Order items = 1; }
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (Order);
+  rpc GetOrder(GetOrderRequest) returns (Order);
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse);
+}

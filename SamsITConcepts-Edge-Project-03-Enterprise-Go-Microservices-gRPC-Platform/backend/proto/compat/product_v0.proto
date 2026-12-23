@@ -1,0 +1,13 @@
+syntax = "proto3";
+package retail.v1;
+// Old client uses the SAME protobuf package, message names, field numbers
+// and RPC path. Separate Go package; never link both descriptor sets in one binary.
+option go_package = "github.com/samsitconcepts/edge-grpc/gen/legacyv0;legacyv0";
+message Product {
+ string sku = 1;
+ string name = 2;
+ int64 price_minor = 3;
+ bool active = 4;
+}
+message GetProductRequest { string sku = 1; }
+service ProductService { rpc GetProduct(GetProductRequest) returns (Product); }

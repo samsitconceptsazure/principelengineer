@@ -1,0 +1,14 @@
+flowchart TD
+    V["retail.v1 / protobuf"]
+    P["ProductService"]
+    I["InventoryService"]
+    O["OrderService"]
+    L["Legacy product client / fields 1–4"]
+    N["Current Go client / fields 1–6"]
+    S["Generated message + RPC stubs"]
+    V -->|Get / List| P
+    V -->|Get / List / Reserve| I
+    V -->|Create / Get / List| O
+    V -->|protoc + Go plugins| S
+    L -->|same RPC path| P
+    N -->|same RPC path| P

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant B as Browser
+    participant G as Gateway
+    participant O as Order
+    participant D as Orders DB
+    participant P as Product
+    participant I as Inventory
+    participant S as Inventory DB
+    B->>G: POST stable key + SKU + qty
+    G->>O: CreateOrder
+    O->>D: Insert pending
+    O->>P: GetProduct
+    P-->>O: Quote
+    O->>D: Freeze quote
+    O->>I: Reserve same key
+    I->>S: Unique key + lock stock + commit
+    S-->>I: Terminal reservation
+    I-->>O: Reserved / rejected
+    O->>D: Conditional terminal update
+    O-->>G: Order
+    G-->>B: HTTP 200 JSON

@@ -1,0 +1,23 @@
+flowchart TD
+    H["macOS localhost"]
+    W["web :8080"]
+    G["gateway :8083"]
+    P["product :50051"]
+    I["inventory :50052"]
+    O["order :50053"]
+    D["db :5432"]
+    H -->|127.0.0.1:3002| W
+    H -->|127.0.0.1:8083| G
+    H -->|127.0.0.1:54331| D
+    H -->|loopback :50051| P
+    H -->|loopback :50052| I
+    H -->|loopback :50053| O
+    W -->|compose DNS| G
+    G -->|gRPC| P
+    G -->|gRPC| I
+    G -->|gRPC| O
+    O --> P
+    O --> I
+    P -->|catalog| D
+    I -->|inventory| D
+    O -->|orders| D

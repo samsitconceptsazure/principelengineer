@@ -1,0 +1,20 @@
+flowchart TD
+    A["New stable key / pending"]
+    Q["Freeze quote"]
+    R["Reserve atomically"]
+    C["Completed"]
+    J["Rejected"]
+    U["RPC outcome uncertain / pending"]
+    T["Retry same key and payload"]
+    X["Existing terminal reservation"]
+    A -->|valid product| Q
+    A -->|unknown / inactive| J
+    Q -->|call inventory| R
+    R -->|reserved| C
+    R -->|insufficient / unknown stock| J
+    R -->|timeout / response loss| U
+    U -->|restore dependency| T
+    T -->|safe replay| R
+    R -->|key already committed| X
+    X -->|reserved| C
+    X -->|rejected| J

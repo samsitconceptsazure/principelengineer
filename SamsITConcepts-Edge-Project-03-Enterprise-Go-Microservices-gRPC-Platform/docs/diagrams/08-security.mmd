@@ -1,0 +1,16 @@
+flowchart TD
+    B["Browser (token in memory)"]
+    G["REST gateway / API_TOKEN"]
+    A["Internal gRPC interceptor / INTERNAL_TOKEN"]
+    S["Domain services"]
+    D["PostgreSQL / local lab credential"]
+    X["Invalid or missing token"]
+    F["401 / Unauthenticated"]
+    B -->|API bearer| G
+    G -->|internal bearer + request ID| A
+    A -->|authorized| S
+    S -->|parameterized SQL| D
+    X -->|internal call| A
+    X -->|external call| G
+    A -->|invalid| F
+    G -->|invalid| F

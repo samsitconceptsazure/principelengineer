@@ -1,0 +1,74 @@
+?   	github.com/samsitconcepts/edge-grpc/cmd/legacy-client	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/cmd/retail	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/cmd/rpc-client	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/gen/legacyv0	[no test files]
+?   	github.com/samsitconcepts/edge-grpc/gen/retail/v1	[no test files]
+=== RUN   TestHTTPContract
+2026/12/23 12:24:17 INFO http_request request_id=387695cb319632b3fcfee7a1 method=GET route="GET /healthz" status=200 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=4ccc3f6a9ae7c102e504060b method=GET route="" status=401 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=27d6125eb22eecea9d1d9189 method=GET route="GET /api/v1/products/{sku}" status=200 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=bd83821f058fda7b98dfdbae method=GET route="GET /api/v1/products/{sku}" status=404 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=7ec8bf066b118c97302a4aff method=GET route="GET /api/v1/products" status=400 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=7425bca2f6def349bcbfa6da method=POST route="POST /api/v1/orders" status=400 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=dac584d820522ecbd66bbcdb method=POST route="POST /api/v1/orders" status=409 duration_ms=0
+2026/12/23 12:24:17 INFO http_request request_id=36e1730cb9cfae027bd42b9f method=POST route="POST /api/v1/orders" status=503 duration_ms=0
+--- PASS: TestHTTPContract (0.00s)
+PASS
+ok  	github.com/samsitconcepts/edge-grpc/internal/gateway	1.050s
+=== RUN   TestValidation
+--- PASS: TestValidation (0.00s)
+=== RUN   TestTokenAndCorrelation
+--- PASS: TestTokenAndCorrelation (0.00s)
+PASS
+ok  	github.com/samsitconcepts/edge-grpc/internal/platform	1.033s
+=== RUN   TestDistributedOrders
+2026/12/23 12:24:17 INFO grpc_request request_id=ca4e5e78d50be0707b04c4bf method=/retail.v1.ProductService/GetProduct code=Unauthenticated duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=3922c98f71e4f0313565c636 method=/retail.v1.ProductService/GetProduct code=OK duration_ms=18
+2026/12/23 12:24:18 INFO grpc_request request_id=a38f1efd85289117e533b12f method=/retail.v1.InventoryService/GetStock code=OK duration_ms=9
+2026/12/23 12:24:18 INFO grpc_request request_id=2bc570e1fac708384d9ab39f method=/retail.v1.ProductService/GetProduct code=OK duration_ms=1
+2026/12/23 12:24:18 INFO grpc_request request_id=09335b4522fb7724ccfe6ca0 method=/retail.v1.ProductService/GetProduct code=OK duration_ms=1
+2026/12/23 12:24:18 INFO grpc_request request_id=5f7577a162a4bb9bd9ce0650 method=/retail.v1.ProductService/GetProduct code=OK duration_ms=3
+2026/12/23 12:24:18 INFO grpc_request request_id=6485a198b3b9a01543217cbe method=/retail.v1.ProductService/GetProduct code=OK duration_ms=11
+2026/12/23 12:24:18 INFO grpc_request request_id=8430d5e9789e1783d1d09370 method=/retail.v1.ProductService/GetProduct code=OK duration_ms=10
+2026/12/23 12:24:18 INFO grpc_request request_id=2e8850412087a2a4b272bb1a method=/retail.v1.ProductService/GetProduct code=OK duration_ms=13
+2026/12/23 12:24:18 INFO grpc_request request_id=4096353a19a0e5f6bb43f1fd method=/retail.v1.ProductService/GetProduct code=OK duration_ms=19
+2026/12/23 12:24:18 INFO grpc_request request_id=0afad49f2b75c93adb32fec9 method=/retail.v1.ProductService/GetProduct code=OK duration_ms=15
+2026/12/23 12:24:18 INFO grpc_request request_id=2bc570e1fac708384d9ab39f method=/retail.v1.InventoryService/Reserve code=OK duration_ms=12
+2026/12/23 12:24:18 INFO grpc_request request_id=2bc570e1fac708384d9ab39f method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=51
+2026/12/23 12:24:18 INFO grpc_request request_id=4096353a19a0e5f6bb43f1fd method=/retail.v1.InventoryService/Reserve code=OK duration_ms=5
+2026/12/23 12:24:18 INFO grpc_request request_id=09335b4522fb7724ccfe6ca0 method=/retail.v1.InventoryService/Reserve code=OK duration_ms=26
+2026/12/23 12:24:18 INFO grpc_request request_id=4096353a19a0e5f6bb43f1fd method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=57
+2026/12/23 12:24:18 INFO grpc_request request_id=5f7577a162a4bb9bd9ce0650 method=/retail.v1.InventoryService/Reserve code=OK duration_ms=24
+2026/12/23 12:24:18 INFO grpc_request request_id=09335b4522fb7724ccfe6ca0 method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=61
+2026/12/23 12:24:18 INFO grpc_request request_id=5f7577a162a4bb9bd9ce0650 method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=61
+2026/12/23 12:24:18 INFO grpc_request request_id=8430d5e9789e1783d1d09370 method=/retail.v1.InventoryService/Reserve code=OK duration_ms=26
+2026/12/23 12:24:18 INFO grpc_request request_id=6485a198b3b9a01543217cbe method=/retail.v1.InventoryService/Reserve code=OK duration_ms=16
+2026/12/23 12:24:18 INFO grpc_request request_id=8430d5e9789e1783d1d09370 method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=67
+2026/12/23 12:24:18 INFO grpc_request request_id=0afad49f2b75c93adb32fec9 method=/retail.v1.InventoryService/Reserve code=OK duration_ms=19
+2026/12/23 12:24:18 INFO grpc_request request_id=2e8850412087a2a4b272bb1a method=/retail.v1.InventoryService/Reserve code=OK duration_ms=16
+2026/12/23 12:24:18 INFO grpc_request request_id=6485a198b3b9a01543217cbe method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=69
+2026/12/23 12:24:18 INFO grpc_request request_id=2e8850412087a2a4b272bb1a method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=70
+2026/12/23 12:24:18 INFO grpc_request request_id=0afad49f2b75c93adb32fec9 method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=71
+2026/12/23 12:24:18 INFO grpc_request request_id=c6b0287eb142e0508c08e3d1 method=/retail.v1.InventoryService/GetStock code=OK duration_ms=1
+    integration_test.go:143: eight concurrent RPC orders: completed=5 rejected=3 remaining=0
+2026/12/23 12:24:18 INFO grpc_request request_id=09d72032593f17f905b2dd8f method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=1
+2026/12/23 12:24:18 INFO grpc_request request_id=427e6ede0cfc98af52669174 method=/retail.v1.OrderService/CreateOrder code=AlreadyExists duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=9ac4341e3fff25dc6eee7633 method=/retail.v1.ProductService/GetProduct code=NotFound duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=9ac4341e3fff25dc6eee7633 method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=9
+2026/12/23 12:24:18 INFO grpc_request request_id=3a8ee63f91f414257d31796f method=/retail.v1.ProductService/GetProduct code=OK duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=3a8ee63f91f414257d31796f method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=4
+2026/12/23 12:24:18 INFO grpc_request request_id=35bb47b43c191c86e432bdbb method=/retail.v1.ProductService/GetProduct code=OK duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=35bb47b43c191c86e432bdbb method=/retail.v1.InventoryService/Reserve code=OK duration_ms=4
+2026/12/23 12:24:18 INFO grpc_request request_id=35bb47b43c191c86e432bdbb method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=11
+2026/12/23 12:24:18 INFO grpc_request request_id=05a20b9912637c0712963ccd method=/retail.v1.InventoryService/GetStock code=OK duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=0aed48b8f3063c09d2c68c36 method=/retail.v1.ProductService/GetProduct code=OK duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=0aed48b8f3063c09d2c68c36 method=/retail.v1.InventoryService/Reserve code=OK duration_ms=2
+2026/12/23 12:24:18 INFO grpc_request request_id=0aed48b8f3063c09d2c68c36 method=/retail.v1.OrderService/CreateOrder code=Unavailable duration_ms=13
+2026/12/23 12:24:18 INFO grpc_request request_id=09e328851d34c9a49db3c7ee method=/retail.v1.OrderService/GetOrder code=OK duration_ms=0
+2026/12/23 12:24:18 INFO grpc_request request_id=2ca49bc65131517609eb5f41 method=/retail.v1.InventoryService/Reserve code=OK duration_ms=2
+2026/12/23 12:24:18 INFO grpc_request request_id=2ca49bc65131517609eb5f41 method=/retail.v1.OrderService/CreateOrder code=OK duration_ms=6
+2026/12/23 12:24:18 INFO grpc_request request_id=c11f41131eac1e669d9b8c70 method=/retail.v1.InventoryService/GetStock code=OK duration_ms=2
+    integration_test.go:183: lost-response recovery: pending -> completed, stock delta=2, reservation rows=1
+--- PASS: TestDistributedOrders (0.24s)
+PASS
+ok  	github.com/samsitconcepts/edge-grpc/internal/services	1.286s

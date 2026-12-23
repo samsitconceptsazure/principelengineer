@@ -1,0 +1,11 @@
+flowchart TD
+    P["catalog.products / PK sku"]
+    I["inventory.stock / PK sku / available >= 0"]
+    R["inventory.reservations / PK order_key"]
+    O["orders.orders / PK order_key / immutable intent"]
+    Q["Quote snapshot / integer minor units"]
+    P -->|SKU reference (logical)| O
+    P -->|SKU reference (logical)| I
+    I -->|atomic transaction| R
+    O -->|stable key (logical)| R
+    O -->|persisted quote| Q
