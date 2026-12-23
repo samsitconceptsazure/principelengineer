@@ -1,0 +1,18 @@
+flowchart TD
+N0["macOS localhost"]
+N1["Web 3005"]
+N2["Gateway 8088"]
+N3["Catalog 8089"]
+N4["Inventory 8090"]
+N5["Pricing 8091"]
+N6["Postgres 54334"]
+N7["pgdata volume"]
+N0 -->|loopback| N1
+N1 -->|API token| N2
+N2 -->|internal token| N3
+N2 -->|internal token| N4
+N2 -->|internal token| N5
+N3 -->|catalog DB| N6
+N4 -->|inventory DB| N6
+N5 -->|pricing DB| N6
+N6 -->|persist| N7

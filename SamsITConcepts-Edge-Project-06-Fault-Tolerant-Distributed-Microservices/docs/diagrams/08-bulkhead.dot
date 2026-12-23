@@ -1,0 +1,16 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Four-slot independent bulkheads"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="16 requests"];
+N1 [label="Inventory four slots"];
+N2 [label="Reject excess"];
+N3 [label="Retries within slot"];
+N4 [label="Catalog own four slots"];
+N5 [label="Pricing own four slots"];
+N0 -> N1 [label="admit up to four"];
+N0 -> N2 [label="no queue"];
+N1 -> N3 [label="bounded"];
+N0 -> N4 [label="independent"];
+N0 -> N5 [label="independent"];
+}

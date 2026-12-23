@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Retail Resilience
+  version: 1.0.0
+servers:
+  - url: http://localhost:8088
+security:
+  - bearer: []
+paths:
+  /healthz:
+    get:
+      security: []
+      responses:
+        '200': {description: Gateway running}
+  /readyz:
+    get:
+      security: []
+      responses:
+        '200': {description: Gateway ready; not a dependency SLA}
+  /api/v1/catalog:
+    get:
+      responses:
+        '200': {description: Live catalog, optional fields live/stale/unavailable}
+        '503': {description: Catalog unavailable, no items}
+        '401': {description: Unauthorized}
+  /api/v1/quote:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, quantity]
+              properties:
+                sku: {type: string, minLength: 3, maxLength: 32}
+                quantity: {type: integer, minimum: 1, maximum: 1000}
+      responses:
+        '200': {description: Live read-only eligibility or business rejection}
+        '400': {description: Input invalid}
+        '401': {description: Unauthorized}
+        '503': {description: Live dependencies required; no total}
+  /api/v1/resilience:
+    get:
+      responses:
+        '200': {description: Per-domain circuit state and counters}
+        '401': {description: Unauthorized}
+  /metrics:
+    get:
+      responses:
+        '200':
+          description: Prometheus-compatible plaintext
+          content:
+            text/plain:
+              schema: {type: string}
+        '401': {description: Unauthorized}
+  /api/v1/lab/fault/{service}:
+    parameters:
+      - name: service
+        in: path
+        required: true
+        schema: {type: string, enum: [catalog, inventory, pricing]}
+      - name: X-Lab-Token
+        in: header
+        required: true
+        schema: {type: string}
+    get:
+      responses:
+        '200': {description: Fault config}
+        '403': {description: Lab token required}
+        '404': {description: Disabled or unknown service}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode: {type: string, enum: [normal, delay, unavailable, flaky, bad_request, malformed]}
+                delay_ms: {type: integer, minimum: 1, maximum: 5000}
+                failures: {type: integer, minimum: 1, maximum: 20}
+      responses:
+        '200': {description: Applied}
+        '400': {description: Invalid fault}
+        '403': {description: Lab token required}
+        '404': {description: Disabled or unknown service}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}

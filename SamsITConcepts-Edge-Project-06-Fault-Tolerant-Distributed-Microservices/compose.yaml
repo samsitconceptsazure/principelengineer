@@ -1,0 +1,93 @@
+x-domain: &domain
+  image: samsit-edge-p06-backend:local
+  build: ./backend
+  depends_on:
+    db:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "retail", "check"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+  init: true
+x-domain-env: &domain-env
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:?copy .env.example to .env}
+  LAB_ENABLED: ${LAB_ENABLED:-true}
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set local password}
+      POSTGRES_DB: postgres
+    ports: ["127.0.0.1:54334:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/00-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./database:/retail-schema:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d pricing"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  catalog:
+    <<: *domain
+    command: ["catalog"]
+    environment:
+      <<: *domain-env
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/catalog?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8089
+      HEALTH_URL: http://127.0.0.1:8089/readyz
+    ports: ["127.0.0.1:8089:8089"]
+  inventory:
+    <<: *domain
+    command: ["inventory"]
+    environment:
+      <<: *domain-env
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/inventory?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8090
+      HEALTH_URL: http://127.0.0.1:8090/readyz
+    ports: ["127.0.0.1:8090:8090"]
+  pricing:
+    <<: *domain
+    command: ["pricing"]
+    environment:
+      <<: *domain-env
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/pricing?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8091
+      HEALTH_URL: http://127.0.0.1:8091/readyz
+    ports: ["127.0.0.1:8091:8091"]
+  gateway:
+    image: samsit-edge-p06-backend:local
+    build: ./backend
+    command: ["gateway"]
+    init: true
+    environment:
+      API_TOKEN: ${API_TOKEN:?set API token}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set internal token}
+      LAB_TOKEN: ${LAB_TOKEN:?set lab token}
+      LAB_ENABLED: ${LAB_ENABLED:-true}
+      CATALOG_URL: http://catalog:8089
+      INVENTORY_URL: http://inventory:8090
+      PRICING_URL: http://pricing:8091
+      LISTEN_ADDR: 0.0.0.0:8088
+      HEALTH_URL: http://127.0.0.1:8088/readyz
+      BREAKER_OPEN_MS: ${BREAKER_OPEN_MS:-5000}
+      CACHE_MAX_AGE_MS: ${CACHE_MAX_AGE_MS:-60000}
+    ports: ["127.0.0.1:8088:8088"]
+    healthcheck:
+      test: ["CMD", "retail", "check"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      catalog: {condition: service_started}
+      inventory: {condition: service_started}
+      pricing: {condition: service_started}
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:3005:8080"]
+    depends_on:
+      gateway: {condition: service_healthy}
+volumes:
+  pgdata:

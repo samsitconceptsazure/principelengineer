@@ -1,0 +1,14 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Circuit state machine"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Closed"];
+N1 [label="Open"];
+N2 [label="Fast rejection"];
+N3 [label="Half-open"];
+N0 -> N1 [label="3 logical failures"];
+N1 -> N2 [label="cooldown"];
+N1 -> N3 [label="after cooldown"];
+N3 -> N0 [label="successful probe"];
+N3 -> N1 [label="failed probe"];
+}

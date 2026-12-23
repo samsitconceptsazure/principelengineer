@@ -1,0 +1,15 @@
+flowchart TD
+N0["Logical request 1600ms"]
+N1["Attempt 1 400ms"]
+N2["Backoff 70ms + jitter"]
+N3["Attempt 2 400ms"]
+N4["Backoff 140ms + jitter"]
+N5["Attempt 3 400ms"]
+N6["Return result"]
+N0 -->|start| N1
+N1 -->|transient| N2
+N2 -->|budget| N3
+N3 -->|transient| N4
+N4 -->|budget| N5
+N5 -->|final| N6
+N1 -->|success or nonretryable| N6

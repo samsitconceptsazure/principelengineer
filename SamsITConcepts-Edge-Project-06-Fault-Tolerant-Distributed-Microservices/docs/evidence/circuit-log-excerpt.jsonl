@@ -1,0 +1,9 @@
+{"time":"2026-12-23T13:25:38.934659446Z","level":"WARN","msg":"circuit_opened","dependency":"inventory"}
+{"time":"2026-12-23T13:25:41.537587355Z","level":"INFO","msg":"circuit_half_open","dependency":"inventory"}
+{"time":"2026-12-23T13:25:41.541357715Z","level":"INFO","msg":"circuit_closed","dependency":"inventory"}
+{"time":"2026-12-23T13:25:42.361199556Z","level":"WARN","msg":"circuit_opened","dependency":"inventory"}
+{"time":"2026-12-23T13:25:44.897814967Z","level":"INFO","msg":"circuit_half_open","dependency":"inventory"}
+{"time":"2026-12-23T13:25:44.902532803Z","level":"INFO","msg":"circuit_closed","dependency":"inventory"}
+{"time":"2026-12-23T13:25:50.823637886Z","level":"WARN","msg":"circuit_opened","dependency":"inventory"}
+{"time":"2026-12-23T13:25:53.487626187Z","level":"INFO","msg":"circuit_half_open","dependency":"inventory"}
+{"time":"2026-12-23T13:25:53.516232366Z","level":"INFO","msg":"circuit_closed","dependency":"inventory"}

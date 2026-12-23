@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Compose topology and security"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="macOS localhost"];
+N1 [label="Web 3005"];
+N2 [label="Gateway 8088"];
+N3 [label="Catalog 8089"];
+N4 [label="Inventory 8090"];
+N5 [label="Pricing 8091"];
+N6 [label="Postgres 54334"];
+N7 [label="pgdata volume"];
+N0 -> N1 [label="loopback"];
+N1 -> N2 [label="API token"];
+N2 -> N3 [label="internal token"];
+N2 -> N4 [label="internal token"];
+N2 -> N5 [label="internal token"];
+N3 -> N6 [label="catalog DB"];
+N4 -> N6 [label="inventory DB"];
+N5 -> N6 [label="pricing DB"];
+N6 -> N7 [label="persist"];
+}

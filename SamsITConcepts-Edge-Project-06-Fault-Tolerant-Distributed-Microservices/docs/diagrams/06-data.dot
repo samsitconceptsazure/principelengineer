@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Database ownership"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Catalog service"];
+N1 [label="products SKU PK"];
+N2 [label="Inventory service"];
+N3 [label="stock SKU PK"];
+N4 [label="Pricing service"];
+N5 [label="prices SKU PK"];
+N6 [label="Logical SKU join in gateway"];
+N0 -> N1 [label="read"];
+N2 -> N3 [label="read"];
+N4 -> N5 [label="read"];
+N1 -> N6 [label="key"];
+N3 -> N6 [label="key"];
+N5 -> N6 [label="key"];
+}

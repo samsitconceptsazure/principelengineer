@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Retail resilience architecture"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="React + Nginx"];
+N1 [label="Go Gateway"];
+N2 [label="Go Catalog"];
+N3 [label="Go Inventory"];
+N4 [label="Go Pricing"];
+N5 [label="Catalog DB"];
+N6 [label="Inventory DB"];
+N7 [label="Pricing DB"];
+N8 [label="Metrics and cache"];
+N0 -> N1 [label="REST"];
+N1 -> N2 [label="HTTP"];
+N1 -> N3 [label="HTTP"];
+N1 -> N4 [label="HTTP"];
+N2 -> N5 [label="SQL"];
+N3 -> N6 [label="SQL"];
+N4 -> N7 [label="SQL"];
+N1 -> N8 [label="in memory"];
+}

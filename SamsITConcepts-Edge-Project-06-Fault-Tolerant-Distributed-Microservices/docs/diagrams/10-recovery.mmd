@@ -1,0 +1,20 @@
+flowchart TD
+N0["Warm cache"]
+N1["Stop Inventory"]
+N2["Degraded browse / quote 503"]
+N3["Cache expires to null"]
+N4["Start Inventory"]
+N5["Half-open probe"]
+N6["Live quote"]
+N7["Stop Catalog"]
+N8["503 no list"]
+N9["Start Catalog / recover"]
+N0 -->|actual process| N1
+N1 -->|policy| N2
+N2 -->|TTL| N3
+N3 -->|restore| N4
+N4 -->|cooldown| N5
+N5 -->|recovered| N6
+N6 -->|essential| N7
+N7 -->|fail closed| N8
+N8 -->|restore| N9

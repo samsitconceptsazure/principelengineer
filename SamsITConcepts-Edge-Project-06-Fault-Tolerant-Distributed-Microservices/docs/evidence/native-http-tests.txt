@@ -1,0 +1,37 @@
+initialized catalog
+initialized catalog_test
+initialized inventory
+initialized inventory_test
+initialized pricing
+initialized pricing_test
+    policy_test.go:68: 503 twice -> success on attempt 3; HTTP 400 made exactly one attempt, no retry
+--- PASS: TestRetriesAndNonRetry (0.03s)
+    policy_test.go:126: breaker opened after 3 failed logical calls / 9 attempts; open sent zero attempts; one half-open probe closed circuit
+--- PASS: TestBreakerProbe (0.18s)
+    policy_test.go:172: bulkhead capacity 2; third call rejected immediately; unrelated dependency successful
+--- PASS: TestBulkheadIsolation (0.01s)
+    policy_test.go:206: 3 timeout attempts bounded by budget; malformed response counted as breaker failure without retry
+--- PASS: TestTimeoutAndMalformed (0.17s)
+    policy_test.go:245: warm cache stale fallback; quote fails closed; expired cache becomes null, never fabricated stock
+--- PASS: TestCacheAndQuote (0.26s)
+--- PASS: TestAuthAndFaultControl (0.00s)
+    policy_test.go:307: real PostgreSQL + 3 HTTP services: 11 products, eligible quote 200 paise, four business rejection paths
+--- PASS: TestRealDatabaseServices (0.10s)
+PASS
+PASS: 11 real retail products; auth; live quote 200 paise; four business rejections; invalid input; quote has no stock mutation
+PASS: actual inventory returned 503 twice; retry 3 succeeded; 2 retries
+PASS: actual HTTP 400 not retried; breaker stayed closed; stale price marked
+PASS: 1300ms dependency delay -> 3 attempt timeouts in 1.479s; other domains live, stale inventory
+PASS: live quote refused stale dependency; no total
+PASS: 16 real concurrent reads; inventory peak=4, bulkhead rejections delta=12; healthy domain reads survived
+PASS: 3 failed logical calls / 9 actual attempts opened breaker; next call sent zero inventory requests
+PASS: real half-open probe recovered and circuit closed
+PASS: malformed dependency response rejected and marked stale, no retry
+PASS: actual Inventory process stopped; gateway 200 degraded with stale stock, quote 503; catalog and pricing live
+PASS: bounded cache expired during real outage, stock null (not zero)
+PASS: actual Inventory restored, live quote recovered
+PASS: actual essential Catalog stopped; HTTP 503, no fabricated catalog; other domains live
+PASS: catalog restored; full live quote recovered
+{"catalog": {"attempts": 62, "bulkhead_rejected": 7, "cache_hits": 0, "calls": 67, "cancelled": 0, "close_transitions": 0, "consecutive_failures": 0, "failures": 1, "half_open_transitions": 0, "in_flight": 0, "last_error": "", "last_latency_ms": 1, "non_retryable": 0, "open_rejected": 0, "open_remaining_ms": 0, "open_transitions": 0, "peak_in_flight": 4, "retries": 2, "state": "closed", "successes": 59, "timeouts": 0}, "inventory": {"attempts": 59, "bulkhead_rejected": 12, "cache_hits": 36, "calls": 67, "cancelled": 0, "close_transitions": 3, "consecutive_failures": 0, "failures": 12, "half_open_transitions": 3, "in_flight": 0, "last_error": "", "last_latency_ms": 1, "non_retryable": 0, "open_rejected": 22, "open_remaining_ms": 0, "open_transitions": 3, "peak_in_flight": 4, "retries": 26, "state": "closed", "successes": 21, "timeouts": 18}, "pricing": {"attempts": 61, "bulkhead_rejected": 6, "cache_hits": 8, "calls": 67, "cancelled": 0, "close_transitions": 0, "consecutive_failures": 0, "failures": 2, "half_open_transitions": 0, "in_flight": 0, "last_error": "", "last_latency_ms": 0, "non_retryable": 1, "open_rejected": 0, "open_remaining_ms": 0, "open_transitions": 0, "peak_in_flight": 4, "retries": 0, "state": "closed", "successes": 59, "timeouts": 0}}
+PASS: authenticated Prometheus-compatible metrics endpoint, recovered inventory circuit state 0
+PASS: Vite served page and proxied actual authenticated Go gateway catalog

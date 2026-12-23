@@ -1,0 +1,16 @@
+flowchart TD
+N0["Browser"]
+N1["Browse"]
+N2["Catalog required"]
+N3["Optional stock and price"]
+N4["Eligibility quote"]
+N5["All domains live"]
+N6["Eligible or business rejection"]
+N7["503 no total"]
+N0 -->|read| N1
+N1 -->|live| N2
+N1 -->|live / stale / unknown| N3
+N0 -->|submit| N4
+N4 -->|check| N5
+N5 -->|live| N6
+N5 -->|unavailable| N7

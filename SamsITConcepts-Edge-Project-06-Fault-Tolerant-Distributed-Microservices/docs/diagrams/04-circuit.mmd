@@ -1,0 +1,10 @@
+flowchart TD
+N0["Closed"]
+N1["Open"]
+N2["Fast rejection"]
+N3["Half-open"]
+N0 -->|3 logical failures| N1
+N1 -->|cooldown| N2
+N1 -->|after cooldown| N3
+N3 -->|successful probe| N0
+N3 -->|failed probe| N1

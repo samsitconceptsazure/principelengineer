@@ -1,0 +1,4 @@
+BEGIN;
+CREATE TABLE stock(sku varchar(32) PRIMARY KEY,available integer NOT NULL CHECK(available>=0));
+INSERT INTO stock VALUES ('GRC-001',250),('GRC-002',150),('GRC-003',90),('BEV-001',130),('BEV-002',100),('HOM-001',140),('ELE-001',70),('PER-002',20),('QA-LOW',2),('QA-LOAD',1000000);
+COMMIT;

@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Parallel request fan-out"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Incoming request"];
+N1 [label="Catalog pool"];
+N2 [label="Inventory pool"];
+N3 [label="Pricing pool"];
+N4 [label="Join"];
+N5 [label="Response"];
+N0 -> N1 [label="goroutine"];
+N0 -> N2 [label="goroutine"];
+N0 -> N3 [label="goroutine"];
+N1 -> N4 [label="result"];
+N2 -> N4 [label="result"];
+N3 -> N4 [label="result"];
+N4 -> N5 [label="contract"];
+}

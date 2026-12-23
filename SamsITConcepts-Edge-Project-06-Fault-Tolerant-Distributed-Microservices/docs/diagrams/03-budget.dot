@@ -1,0 +1,19 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Timeout and retry budget"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Logical request 1600ms"];
+N1 [label="Attempt 1 400ms"];
+N2 [label="Backoff 70ms + jitter"];
+N3 [label="Attempt 2 400ms"];
+N4 [label="Backoff 140ms + jitter"];
+N5 [label="Attempt 3 400ms"];
+N6 [label="Return result"];
+N0 -> N1 [label="start"];
+N1 -> N2 [label="transient"];
+N2 -> N3 [label="budget"];
+N3 -> N4 [label="transient"];
+N4 -> N5 [label="budget"];
+N5 -> N6 [label="final"];
+N1 -> N6 [label="success or nonretryable"];
+}

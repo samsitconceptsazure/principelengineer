@@ -1,0 +1,14 @@
+flowchart TD
+N0["Incoming request"]
+N1["Catalog pool"]
+N2["Inventory pool"]
+N3["Pricing pool"]
+N4["Join"]
+N5["Response"]
+N0 -->|goroutine| N1
+N0 -->|goroutine| N2
+N0 -->|goroutine| N3
+N1 -->|result| N4
+N2 -->|result| N4
+N3 -->|result| N4
+N4 -->|contract| N5

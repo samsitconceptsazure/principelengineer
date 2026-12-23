@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Real outage timeline"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Warm cache"];
+N1 [label="Stop Inventory"];
+N2 [label="Degraded browse / quote 503"];
+N3 [label="Cache expires to null"];
+N4 [label="Start Inventory"];
+N5 [label="Half-open probe"];
+N6 [label="Live quote"];
+N7 [label="Stop Catalog"];
+N8 [label="503 no list"];
+N9 [label="Start Catalog / recover"];
+N0 -> N1 [label="actual process"];
+N1 -> N2 [label="policy"];
+N2 -> N3 [label="TTL"];
+N3 -> N4 [label="restore"];
+N4 -> N5 [label="cooldown"];
+N5 -> N6 [label="recovered"];
+N6 -> N7 [label="essential"];
+N7 -> N8 [label="fail closed"];
+N8 -> N9 [label="restore"];
+}

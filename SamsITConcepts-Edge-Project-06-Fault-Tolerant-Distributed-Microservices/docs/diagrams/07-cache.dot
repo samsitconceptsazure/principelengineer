@@ -1,0 +1,18 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Bounded optional cache"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Validated live snapshot"];
+N1 [label="In-memory cache"];
+N2 [label="Optional live failure"];
+N3 [label="Cache age check"];
+N4 [label="Stale labeled snapshot"];
+N5 [label="Unknown null"];
+N6 [label="Live quote"];
+N7 [label="503 no total"];
+N0 -> N1 [label="store"];
+N2 -> N3 [label="lookup"];
+N3 -> N4 [label="within TTL"];
+N3 -> N5 [label="expired or absent"];
+N6 -> N7 [label="any dependency not live"];
+}

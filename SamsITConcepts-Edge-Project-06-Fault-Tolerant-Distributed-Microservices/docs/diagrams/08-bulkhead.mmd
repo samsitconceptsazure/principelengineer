@@ -1,0 +1,12 @@
+flowchart TD
+N0["16 requests"]
+N1["Inventory four slots"]
+N2["Reject excess"]
+N3["Retries within slot"]
+N4["Catalog own four slots"]
+N5["Pricing own four slots"]
+N0 -->|admit up to four| N1
+N0 -->|no queue| N2
+N1 -->|bounded| N3
+N0 -->|independent| N4
+N0 -->|independent| N5

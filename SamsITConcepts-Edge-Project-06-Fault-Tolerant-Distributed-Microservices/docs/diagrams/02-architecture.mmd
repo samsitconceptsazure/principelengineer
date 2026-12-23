@@ -1,0 +1,18 @@
+flowchart TD
+N0["React + Nginx"]
+N1["Go Gateway"]
+N2["Go Catalog"]
+N3["Go Inventory"]
+N4["Go Pricing"]
+N5["Catalog DB"]
+N6["Inventory DB"]
+N7["Pricing DB"]
+N8["Metrics and cache"]
+N0 -->|REST| N1
+N1 -->|HTTP| N2
+N1 -->|HTTP| N3
+N1 -->|HTTP| N4
+N2 -->|SQL| N5
+N3 -->|SQL| N6
+N4 -->|SQL| N7
+N1 -->|in memory| N8

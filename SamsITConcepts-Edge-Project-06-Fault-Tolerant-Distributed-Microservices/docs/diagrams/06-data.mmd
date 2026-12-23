@@ -1,0 +1,14 @@
+flowchart TD
+N0["Catalog service"]
+N1["products SKU PK"]
+N2["Inventory service"]
+N3["stock SKU PK"]
+N4["Pricing service"]
+N5["prices SKU PK"]
+N6["Logical SKU join in gateway"]
+N0 -->|read| N1
+N2 -->|read| N3
+N4 -->|read| N5
+N1 -->|key| N6
+N3 -->|key| N6
+N5 -->|key| N6

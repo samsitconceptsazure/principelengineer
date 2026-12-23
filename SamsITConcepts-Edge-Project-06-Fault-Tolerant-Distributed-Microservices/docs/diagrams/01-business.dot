@@ -1,0 +1,20 @@
+digraph G {
+graph [bgcolor="#F0F5FA",pad="0.3",labelloc=t,fontsize=20,label="Retail browsing and quote"];
+node [shape=box,style="rounded,filled",fillcolor="#E2EDF7",fontname="Arial",margin=".2,.12"];
+edge [fontname="Arial",fontsize=10];
+N0 [label="Browser"];
+N1 [label="Browse"];
+N2 [label="Catalog required"];
+N3 [label="Optional stock and price"];
+N4 [label="Eligibility quote"];
+N5 [label="All domains live"];
+N6 [label="Eligible or business rejection"];
+N7 [label="503 no total"];
+N0 -> N1 [label="read"];
+N1 -> N2 [label="live"];
+N1 -> N3 [label="live / stale / unknown"];
+N0 -> N4 [label="submit"];
+N4 -> N5 [label="check"];
+N5 -> N6 [label="live"];
+N5 -> N7 [label="unavailable"];
+}

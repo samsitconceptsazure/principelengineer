@@ -1,0 +1,89 @@
+?   	github.com/samsitconcepts/edge-resilience/cmd/retail	[no test files]
+=== RUN   TestRetriesAndNonRetry
+2026/12/23 13:25:30 INFO dependency_call dependency=test request_id=93bad887aeb295132cc47d5f4fb9cb46 outcome=ok duration_ms=24
+2026/12/23 13:25:30 INFO dependency_call dependency=test request_id=861cc1f81369dfe4ee9566025aaadea4 outcome=http_400 duration_ms=1
+    policy_test.go:68: 503 twice -> success on attempt 3; HTTP 400 made exactly one attempt, no retry
+--- PASS: TestRetriesAndNonRetry (0.03s)
+=== RUN   TestBreakerProbe
+2026/12/23 13:25:30 INFO dependency_call dependency=test request_id=4e27ed89056805a24c935b7658af3775 outcome=http_503 duration_ms=26
+2026/12/23 13:25:30 INFO dependency_call dependency=test request_id=b1e92d91f948b1df6f75b4f7209d3113 outcome=http_503 duration_ms=23
+2026/12/23 13:25:30 WARN circuit_opened dependency=test
+2026/12/23 13:25:30 INFO dependency_call dependency=test request_id=33ba152c1767e1838d88d6189542a703 outcome=http_503 duration_ms=28
+2026/12/23 13:25:30 INFO circuit_half_open dependency=test
+2026/12/23 13:25:30 INFO circuit_closed dependency=test
+2026/12/23 13:25:30 INFO dependency_call dependency=test request_id=a822e1c492be06c4970313aabf1af872 outcome=ok duration_ms=1
+    policy_test.go:126: breaker opened after 3 failed logical calls / 9 attempts; open sent zero attempts; one half-open probe closed circuit
+--- PASS: TestBreakerProbe (0.18s)
+=== RUN   TestBulkheadIsolation
+2026/12/23 13:25:30 INFO dependency_call dependency=healthy request_id=7d9b9703b407b93b0107627b86ea1cd3 outcome=ok duration_ms=1
+2026/12/23 13:25:30 INFO dependency_call dependency=slow request_id=61c0c7062d79d8b1bcfb65440b73cc4e outcome=ok duration_ms=3
+2026/12/23 13:25:30 INFO dependency_call dependency=slow request_id=bbf793c1f33b74fa52c6d8ae62b327dd outcome=ok duration_ms=3
+    policy_test.go:172: bulkhead capacity 2; third call rejected immediately; unrelated dependency successful
+--- PASS: TestBulkheadIsolation (0.01s)
+=== RUN   TestTimeoutAndMalformed
+2026/12/23 13:25:30 INFO dependency_call dependency=slow request_id=76f148571035e33555c747918d3c1362 outcome=attempt_timeout duration_ms=168
+2026/12/23 13:25:30 INFO dependency_call dependency=slow request_id=1bcc1db1498322b10ad11ad52bd2644e outcome=invalid_dependency_response duration_ms=1
+    policy_test.go:206: 3 timeout attempts bounded by budget; malformed response counted as breaker failure without retry
+--- PASS: TestTimeoutAndMalformed (0.17s)
+=== RUN   TestCacheAndQuote
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=62eb280a93760fcb2684d097d4aba065 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=62eb280a93760fcb2684d097d4aba065 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=62eb280a93760fcb2684d097d4aba065 outcome=ok duration_ms=8
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=f04d640f0b5b0b1fbec80dce2dce1e65 outcome=ok duration_ms=0
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=f04d640f0b5b0b1fbec80dce2dce1e65 outcome=ok duration_ms=1
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=f04d640f0b5b0b1fbec80dce2dce1e65 outcome=http_503 duration_ms=21
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=a807c798792f6608615da00bbaa72aee outcome=ok duration_ms=0
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=a807c798792f6608615da00bbaa72aee outcome=ok duration_ms=2
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=a807c798792f6608615da00bbaa72aee outcome=http_503 duration_ms=19
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=eba82c489e9f8f8a915571f7b4c77854 outcome=ok duration_ms=1
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=eba82c489e9f8f8a915571f7b4c77854 outcome=ok duration_ms=3
+2026/12/23 13:25:30 WARN circuit_opened dependency=inventory
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=eba82c489e9f8f8a915571f7b4c77854 outcome=http_503 duration_ms=21
+    policy_test.go:245: warm cache stale fallback; quote fails closed; expired cache becomes null, never fabricated stock
+--- PASS: TestCacheAndQuote (0.26s)
+=== RUN   TestAuthAndFaultControl
+2026/12/23 13:25:30 INFO http_request request_id=cb440004e35616e3c36ffb838f07c65a method=GET route="GET /healthz" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO http_request request_id=810a4607f117d51f1668cd1eec9feca3 method=GET route="" status=401 duration_ms=0
+2026/12/23 13:25:30 INFO http_request request_id=fe97563ef921254154ac6d1b9dbe5f5c method=GET route="GET /api/v1/lab/fault/{service}" status=403 duration_ms=0
+--- PASS: TestAuthAndFaultControl (0.00s)
+=== RUN   TestRealDatabaseServices
+2026/12/23 13:25:30 INFO http_request request_id=65ac8360710470bcd7a9bfb52a76907e method=GET route="GET /internal/data" status=200 duration_ms=18
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=65ac8360710470bcd7a9bfb52a76907e outcome=ok duration_ms=21
+2026/12/23 13:25:30 INFO http_request request_id=65ac8360710470bcd7a9bfb52a76907e method=GET route="GET /internal/data" status=200 duration_ms=19
+2026/12/23 13:25:30 INFO http_request request_id=65ac8360710470bcd7a9bfb52a76907e method=GET route="GET /internal/data" status=200 duration_ms=26
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=65ac8360710470bcd7a9bfb52a76907e outcome=ok duration_ms=28
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=65ac8360710470bcd7a9bfb52a76907e outcome=ok duration_ms=29
+2026/12/23 13:25:30 INFO http_request request_id=be6cf87801d0d67807ee9be4b80d6252 method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO http_request request_id=be6cf87801d0d67807ee9be4b80d6252 method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=be6cf87801d0d67807ee9be4b80d6252 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=be6cf87801d0d67807ee9be4b80d6252 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO http_request request_id=be6cf87801d0d67807ee9be4b80d6252 method=GET route="GET /internal/data" status=200 duration_ms=2
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=be6cf87801d0d67807ee9be4b80d6252 outcome=ok duration_ms=5
+2026/12/23 13:25:30 INFO http_request request_id=ceb79a9ca76be59ca78ad944a235dca7 method=GET route="GET /internal/data" status=200 duration_ms=2
+2026/12/23 13:25:30 INFO http_request request_id=ceb79a9ca76be59ca78ad944a235dca7 method=GET route="GET /internal/data" status=200 duration_ms=2
+2026/12/23 13:25:30 INFO http_request request_id=ceb79a9ca76be59ca78ad944a235dca7 method=GET route="GET /internal/data" status=200 duration_ms=2
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=ceb79a9ca76be59ca78ad944a235dca7 outcome=ok duration_ms=3
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=ceb79a9ca76be59ca78ad944a235dca7 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=ceb79a9ca76be59ca78ad944a235dca7 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO http_request request_id=4dd076717a2d49ae6182ad10a982f548 method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO http_request request_id=4dd076717a2d49ae6182ad10a982f548 method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO http_request request_id=4dd076717a2d49ae6182ad10a982f548 method=GET route="GET /internal/data" status=200 duration_ms=1
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=4dd076717a2d49ae6182ad10a982f548 outcome=ok duration_ms=2
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=4dd076717a2d49ae6182ad10a982f548 outcome=ok duration_ms=2
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=4dd076717a2d49ae6182ad10a982f548 outcome=ok duration_ms=2
+2026/12/23 13:25:30 INFO http_request request_id=f5d6a1b55e0e670332ff01be9f6c25d0 method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=f5d6a1b55e0e670332ff01be9f6c25d0 outcome=ok duration_ms=1
+2026/12/23 13:25:30 INFO http_request request_id=f5d6a1b55e0e670332ff01be9f6c25d0 method=GET route="GET /internal/data" status=200 duration_ms=1
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=f5d6a1b55e0e670332ff01be9f6c25d0 outcome=ok duration_ms=2
+2026/12/23 13:25:30 INFO http_request request_id=f5d6a1b55e0e670332ff01be9f6c25d0 method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=f5d6a1b55e0e670332ff01be9f6c25d0 outcome=ok duration_ms=4
+2026/12/23 13:25:30 INFO http_request request_id=c0bc4d0d8e5bddf47b02e817d52ba93e method=GET route="GET /internal/data" status=200 duration_ms=0
+2026/12/23 13:25:30 INFO dependency_call dependency=catalog request_id=c0bc4d0d8e5bddf47b02e817d52ba93e outcome=ok duration_ms=1
+2026/12/23 13:25:30 INFO http_request request_id=c0bc4d0d8e5bddf47b02e817d52ba93e method=GET route="GET /internal/data" status=200 duration_ms=11
+2026/12/23 13:25:30 INFO dependency_call dependency=pricing request_id=c0bc4d0d8e5bddf47b02e817d52ba93e outcome=ok duration_ms=28
+2026/12/23 13:25:30 INFO http_request request_id=c0bc4d0d8e5bddf47b02e817d52ba93e method=GET route="GET /internal/data" status=200 duration_ms=9
+2026/12/23 13:25:30 INFO dependency_call dependency=inventory request_id=c0bc4d0d8e5bddf47b02e817d52ba93e outcome=ok duration_ms=40
+    policy_test.go:307: real PostgreSQL + 3 HTTP services: 11 products, eligible quote 200 paise, four business rejection paths
+--- PASS: TestRealDatabaseServices (0.10s)
+PASS
+ok  	github.com/samsitconcepts/edge-resilience/internal/resilience	1.783s
