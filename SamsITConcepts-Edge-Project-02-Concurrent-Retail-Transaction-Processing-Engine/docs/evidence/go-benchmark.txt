@@ -1,0 +1,10 @@
+goos: linux
+goarch: amd64
+pkg: github.com/samsitconcepts/edge-transactions/internal/engine
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkValidateBatch-9   	    2790	    121837 ns/op	    6701 B/op	       9 allocs/op
+BenchmarkWorkerPool/1-workers-9         	       6	  66815322 ns/op	   70653 B/op	     947 allocs/op
+BenchmarkWorkerPool/4-workers-9         	      28	  13149350 ns/op	   51228 B/op	     656 allocs/op
+BenchmarkWorkerPool/8-workers-9         	      45	   8100877 ns/op	   47714 B/op	     601 allocs/op
+PASS
+ok  	github.com/samsitconcepts/edge-transactions/internal/engine	1.630s

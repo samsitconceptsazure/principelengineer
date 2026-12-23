@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="Local-only network topology | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+mac [label="Mac/Linux host\nTrusted local operator" fillcolor="#E9F1FD"];
+web [label="127.0.0.1:3001\nweb container :8080" fillcolor="#E5F6F0"];
+api [label="127.0.0.1:8082\napi container :8082" fillcolor="#E5F6F0"];
+db [label="127.0.0.1:54330\ndb container :5432" fillcolor="#FFF2D9"];
+prof [label="Optional native pprof\n127.0.0.1:6062" fillcolor="#EDF1F4"];
+mac -> web [label="Browser"];
+mac -> api [label="curl"];
+mac -> db [label="Lab SQL"];
+web -> api [label="Compose DNS api:8082"];
+api -> db [label="Compose DNS db:5432"];
+mac -> prof [label="Native profiling only"];
+}

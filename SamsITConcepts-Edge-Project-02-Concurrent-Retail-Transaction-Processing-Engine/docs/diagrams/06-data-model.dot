@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="Transactional data model | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+inventory [label="inventory\nPK sku\nprice_minor | stock \u2265 0\nactive" fillcolor="#FFF2D9"];
+tx [label="retail_transactions\nPK id | UNIQUE request_key\nSKU | quantity | store\nstatus | reason | total_minor" fillcolor="#E5F6F0"];
+ledger [label="sales_ledger\nPK/FK transaction_id\nFK sku | quantity\nunit_price_minor | total_minor" fillcolor="#E5F6F0"];
+pending [label="Partial pending index\nid WHERE status=pending" fillcolor="#EDF1F4"];
+tx -> inventory [label="Worker locks SKU (no FK for rejected unknown SKU)"];
+tx -> ledger [label="One completion \u2192 one ledger row"];
+inventory -> ledger [label="SKU reference"];
+pending -> tx [label="Indexed scan"];
+}

@@ -1,0 +1,15 @@
+digraph G { rankdir=TB; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="Security and trust boundaries | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+host [label="Local synthetic clients\nLoopback only" fillcolor="#E9F1FD"];
+http [label="Body cap 64 KiB\nInput validation / request ID" fillcolor="#E5F6F0"];
+engine [label="Non-root API\nRead-only filesystem" fillcolor="#E5F6F0"];
+sql [label="Bound parameters\nRow locks + constraints" fillcolor="#FFF2D9"];
+secret [label="Lab URL-safe .env credential\nIgnored in Git" fillcolor="#EDF1F4"];
+gap [label="Production gates\nAuth, TLS, audit, least privilege, quotas" fillcolor="#FCE8E5"];
+host -> http [label="HTTP"];
+http -> engine [label="Valid request"];
+engine -> sql [label="SQL mutation"];
+secret -> sql [label="Local connection"];
+gap -> host [label="Required for shared deployment"];
+}

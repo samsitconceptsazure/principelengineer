@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="CI and deployment flow | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+src [label="GitHub repository\nGo + React + SQL" fillcolor="#E9F1FD"];
+test [label="CI validation\nGo race + actual PG + Vitest" fillcolor="#E5F6F0"];
+images [label="Multi-stage builds\nGo binary + Nginx static assets" fillcolor="#E5F6F0"];
+compose [label="Compose\nDB \u2192 API \u2192 web" fillcolor="#FFF2D9"];
+smoke [label="HTTP + reconciliation\nLocal acceptance" fillcolor="#E5F6F0"];
+clean [label="Cleanup\nPreserve data by default" fillcolor="#EDF1F4"];
+src -> test [label="Push / PR"];
+test -> images [label="Build"];
+images -> compose [label="Run"];
+compose -> smoke [label="Ready"];
+smoke -> clean [label="Complete lab"];
+}

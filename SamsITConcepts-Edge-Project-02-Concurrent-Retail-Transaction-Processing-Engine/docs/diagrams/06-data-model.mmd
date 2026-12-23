@@ -1,0 +1,13 @@
+flowchart LR
+  inventory["inventory<br/>PK sku<br/>price_minor | stock ≥ 0<br/>active"]
+  style inventory fill:#FFF2D9,stroke:#729495,color:#183C47
+  tx["retail_transactions<br/>PK id | UNIQUE request_key<br/>SKU | quantity | store<br/>status | reason | total_minor"]
+  style tx fill:#E5F6F0,stroke:#729495,color:#183C47
+  ledger["sales_ledger<br/>PK/FK transaction_id<br/>FK sku | quantity<br/>unit_price_minor | total_minor"]
+  style ledger fill:#E5F6F0,stroke:#729495,color:#183C47
+  pending["Partial pending index<br/>id WHERE status=pending"]
+  style pending fill:#EDF1F4,stroke:#729495,color:#183C47
+  tx -->|"Worker locks SKU (no FK for rejected unknown SKU)"| inventory
+  tx -->|"One completion → one ledger row"| ledger
+  inventory -->|"SKU reference"| ledger
+  pending -->|"Indexed scan"| tx

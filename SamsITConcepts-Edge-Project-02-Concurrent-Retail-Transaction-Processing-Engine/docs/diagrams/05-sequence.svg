@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-label="Transaction sequence">
+<rect width="1000" height="660" fill="white"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52727C"/></marker></defs>
+<g font-family="Arial,sans-serif" fill="#17394A">
+<text x="500" y="35" text-anchor="middle" font-size="24" font-weight="700">Durable transaction sequence | SamsITConcepts</text>
+<rect x="38" y="52" width="204" height="38" rx="6" fill="#E5F6F0" stroke="#729495"/>
+<text x="140" y="76" font-size="14" font-weight="700" text-anchor="middle">POS / React</text>
+<line x1="140" y1="90" x2="140" y2="637" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<rect x="278" y="52" width="204" height="38" rx="6" fill="#E5F6F0" stroke="#729495"/>
+<text x="380" y="76" font-size="14" font-weight="700" text-anchor="middle">Go HTTP API</text>
+<line x1="380" y1="90" x2="380" y2="637" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<rect x="518" y="52" width="204" height="38" rx="6" fill="#E5F6F0" stroke="#729495"/>
+<text x="620" y="76" font-size="14" font-weight="700" text-anchor="middle">Dispatcher + worker</text>
+<line x1="620" y1="90" x2="620" y2="637" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<rect x="758" y="52" width="204" height="38" rx="6" fill="#E5F6F0" stroke="#729495"/>
+<text x="860" y="76" font-size="14" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<line x1="860" y1="90" x2="860" y2="637" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<line x1="140" y1="124" x2="380" y2="124" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="260.0" y="117" font-size="12" text-anchor="middle">POST batch, stable keys</text>
+<line x1="380" y1="162" x2="860" y2="162" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="620.0" y="155" font-size="12" text-anchor="middle">Admit + commit pending rows</text>
+<line x1="860" y1="197" x2="380" y2="197" stroke="#52727C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="620.0" y="190" font-size="12" text-anchor="middle">Durable IDs</text>
+<line x1="380" y1="231" x2="140" y2="231" stroke="#52727C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="260.0" y="224" font-size="12" text-anchor="middle">HTTP 202 accepted</text>
+<line x1="380" y1="268" x2="620" y2="268" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="500.0" y="261" font-size="12" text-anchor="middle">Wake hint</text>
+<line x1="620" y1="303" x2="860" y2="303" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="740.0" y="296" font-size="12" text-anchor="middle">Claim row + lock inventory</text>
+<rect x="30" y="322" width="940" height="71" rx="6" fill="#E5F6F0" fill-opacity=".75" stroke="#72A992"/>
+<text x="45" y="341" font-size="13" font-weight="700">Stock sufficient</text>
+<line x1="620" y1="377" x2="860" y2="377" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="740.0" y="370" font-size="12" text-anchor="middle">Deduct + ledger + completed</text>
+<rect x="30" y="407" width="940" height="71" rx="6" fill="#FCE8E5" fill-opacity=".75" stroke="#C77C71"/>
+<text x="45" y="426" font-size="13" font-weight="700">Alternative: unknown, inactive or insufficient</text>
+<line x1="620" y1="462" x2="860" y2="462" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="740.0" y="455" font-size="12" text-anchor="middle">Mark rejected; no deduction</text>
+<line x1="860" y1="510" x2="620" y2="510" stroke="#52727C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="740.0" y="503" font-size="12" text-anchor="middle">Atomic commit</text>
+<line x1="140" y1="546" x2="380" y2="546" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="260.0" y="539" font-size="12" text-anchor="middle">GET by key</text>
+<line x1="380" y1="582" x2="860" y2="582" stroke="#52727C" stroke-width="1.6"  marker-end="url(#arrow)"/>
+<text x="620.0" y="575" font-size="12" text-anchor="middle">Read terminal state</text>
+<line x1="380" y1="622" x2="140" y2="622" stroke="#52727C" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="260.0" y="615" font-size="12" text-anchor="middle">HTTP 200 decision</text>
+</g></svg>

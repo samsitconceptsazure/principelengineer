@@ -1,0 +1,4 @@
+Transactions: 100, completed: 100, rejected: 0, pending: 0
+Observed terminal throughput: 70.25 tx/s over 1.42s (includes submit and status polling)
+Batch admission p50: 194.90 ms | p95: 318.78 ms
+Process-local peak workers: 4 configured: 4 errors: 0

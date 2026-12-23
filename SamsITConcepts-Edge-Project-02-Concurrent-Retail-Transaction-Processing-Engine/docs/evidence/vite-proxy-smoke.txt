@@ -1,0 +1,4 @@
+PASS scarce stock: start 0, completed 0, rejected 8, end 0
+PASS concurrent idempotent replay, conflicting key, and atomic batch rollback
+PASS business validation, invalid requests, and bounded pool metrics
+All real HTTP scenarios passed. Synthetic test journal intentionally retained.

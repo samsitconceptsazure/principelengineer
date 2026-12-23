@@ -1,0 +1,27 @@
+flowchart TB
+  req["POST single or batch (1–100)"]
+  style req fill:#E9F1FD,stroke:#729495,color:#183C47
+  valid["Strict JSON + validation"]
+  style valid fill:#E5F6F0,stroke:#729495,color:#183C47
+  lock["Admission advisory lock<br/>One DB transaction"]
+  style lock fill:#FFF2D9,stroke:#729495,color:#183C47
+  same["Existing key + same payload?"]
+  style same fill:#EDF1F4,stroke:#729495,color:#183C47
+  conflict["409 Key conflict<br/>Rollback whole batch"]
+  style conflict fill:#FCE8E5,stroke:#729495,color:#183C47
+  new["Insert missing rows<br/>Compute pending count"]
+  style new fill:#E5F6F0,stroke:#729495,color:#183C47
+  full["429 Backlog full<br/>Rollback inserts"]
+  style full fill:#FCE8E5,stroke:#729495,color:#183C47
+  commit["Commit rows<br/>202 Accepted"]
+  style commit fill:#E5F6F0,stroke:#729495,color:#183C47
+  invalid["400 / 415 / 413"]
+  style invalid fill:#FCE8E5,stroke:#729495,color:#183C47
+  req -->|"Request"| valid
+  valid -->|"Valid"| lock
+  valid -->|"Invalid"| invalid
+  lock -->|"Lookup key"| same
+  same -->|"Mismatch"| conflict
+  same -->|"Matching or new key"| new
+  new -->|"New rows exceed cap"| full
+  new -->|"Within cap or all replays"| commit

@@ -1,0 +1,14 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="Retail transaction business context | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+pos [label="Synthetic POS terminals\nMultiple store labels" fillcolor="#E9F1FD"];
+api [label="Transaction engine\nAccept batch" fillcolor="#E5F6F0"];
+inv [label="Shared stock pool\nSKU / quantity" fillcolor="#FFF2D9"];
+ledger [label="Sales ledger\nOne row per completion" fillcolor="#E5F6F0"];
+ops [label="Operations dashboard\nPending / completed / rejected" fillcolor="#EDF1F4"];
+pos -> api [label="Submit independent keys"];
+api -> inv [label="Check and deduct"];
+api -> ledger [label="Record successful sale"];
+api -> ops [label="Expose outcome"];
+inv -> ops [label="Stock snapshot"];
+}

@@ -1,0 +1,33 @@
+	github.com/samsitconcepts/edge-transactions/cmd/engine		coverage: 0.0% of statements
+=== RUN   TestValidateBatch
+--- PASS: TestValidateBatch (0.00s)
+=== RUN   TestBoundedWorkersAndRetry
+2026/12/23 11:30:19 WARN engine_operation_failed operation=process error_type=*errors.errorString
+--- PASS: TestBoundedWorkersAndRetry (0.12s)
+=== RUN   TestCancellation
+--- PASS: TestCancellation (0.01s)
+=== RUN   TestHTTPContract
+2026/12/23 11:30:19 INFO http_request request_id=024a3c6b1938706455df3dd1 method=GET route="GET /healthz" status=200 duration_ms=1
+2026/12/23 11:30:19 INFO http_request request_id=a319f4b049ba4c152b0b8f20 method=GET route="GET /readyz" status=503 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=d6d4a692d9482a0c6e4565dc method=POST route="POST /api/v1/transactions" status=202 duration_ms=1
+2026/12/23 11:30:19 INFO http_request request_id=2aa63ff3e43bf64f46f328b8 method=POST route="POST /api/v1/transactions" status=409 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=afd2a5ee2a6a6e420b1a4ab3 method=POST route="POST /api/v1/transactions" status=429 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=cc30ea5a77b991487e1c9bc4 method=POST route="POST /api/v1/transactions" status=415 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=394d73e7b026c2100b2dde9d method=POST route="POST /api/v1/transactions" status=400 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=e6d11649247538ef8ac2caf2 method=POST route="POST /api/v1/transactions" status=400 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=cc0af1b36478154bdcefca43 method=POST route="POST /api/v1/transactions/batch" status=400 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=24803e0f3356716456fc090d method=POST route="POST /api/v1/transactions/batch" status=202 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=c218b719898850d6aef2ca66 method=POST route="POST /api/v1/transactions" status=413 duration_ms=8
+2026/12/23 11:30:19 INFO http_request request_id=9f4a160dba92f5dea6f320f9 method=GET route="GET /api/v1/transactions" status=400 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=e3b1c09baea672b524e50edf method=GET route="GET /api/v1/transactions" status=400 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=9452e5cdf589ebbab34f8dbf method=GET route="GET /api/v1/transactions" status=200 duration_ms=0
+2026/12/23 11:30:19 INFO http_request request_id=574d206da7ef3c74a48b0877 method=GET route="GET /api/v1/transactions/{key}" status=404 duration_ms=0
+2026/12/23 11:30:19 WARN repository_error request_id=ffefc55ab23eebf2ae33dbd2 error_type=*errors.errorString
+2026/12/23 11:30:19 INFO http_request request_id=ffefc55ab23eebf2ae33dbd2 method=GET route="GET /api/v1/transactions/{key}" status=503 duration_ms=0
+--- PASS: TestHTTPContract (0.02s)
+=== RUN   TestPostgresIntegration
+    postgres_test.go:166: verified 20 contenders for five units; 5 completed, 15 oversell rejections, two invalid-SKU rejections, 5 ledger rows; cancellation rollback and concurrent replay passed
+--- PASS: TestPostgresIntegration (0.52s)
+PASS
+coverage: 78.7% of statements
+ok  	github.com/samsitconcepts/edge-transactions/internal/engine	1.751s	coverage: 78.7% of statements

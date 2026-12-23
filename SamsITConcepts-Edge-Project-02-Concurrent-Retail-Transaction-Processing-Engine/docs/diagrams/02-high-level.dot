@@ -1,0 +1,13 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="High-level application architecture | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+user [label="Browser\nlocalhost:3001" fillcolor="#E9F1FD"];
+web [label="React + Nginx\nweb:8080" fillcolor="#E5F6F0"];
+go [label="Go HTTP engine\napi:8082" fillcolor="#E5F6F0"];
+db [label="PostgreSQL 16\ndb:5432" fillcolor="#FFF2D9"];
+disk [label="Named volume\nretail_data" fillcolor="#EDF1F4"];
+user -> web [label="HTTP/UI"];
+web -> go [label="/api /readyz"];
+go -> db [label="pgxpool / SQL"];
+db -> disk [label="Durable data"];
+}

@@ -1,0 +1,588 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Concurrent Retail Transaction API
+  version: 1.0.0
+  description: Loopback-only synthetic training API. No auth or payment data. Monetary
+    values in integer INR paise.
+servers:
+- url: http://localhost:8082
+- url: http://localhost:3001
+  description: Nginx same-origin API and readiness proxy
+paths:
+  /healthz:
+    get:
+      summary: Process liveness (direct API only)
+      servers:
+      - url: http://localhost:8082
+      responses:
+        '200':
+          description: Alive
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+                required:
+                - status
+  /readyz:
+    get:
+      summary: DB, schema and running pool readiness
+      responses:
+        '200':
+          description: Ready
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ready
+                required:
+                - status
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/inventory:
+    get:
+      summary: Inventory snapshot, at most 1000 SKUs
+      responses:
+        '200':
+          description: Inventory
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inventory'
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/summary:
+    get:
+      summary: Durable aggregates and process-local worker metrics
+      responses:
+        '200':
+          description: Summary
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Summary'
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/transactions:
+    post:
+      summary: Accept single transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+      responses:
+        '202':
+          description: Durable acceptance or replay, not a completed sale
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionItems'
+        '400':
+          description: Invalid request or query
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Existing key has different payload; batch rolled back
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Body exceeds 64 KiB (direct API; proxy may return a different
+            envelope)
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          description: Use application/json
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Pending cap exceeded; retry same keys
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: List transactions descending by ID
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - pending
+          - completed
+          - rejected
+          - ''
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 30
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+          default: 0
+      responses:
+        '200':
+          description: Page
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
+        '400':
+          description: Invalid request or query
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/transactions/batch:
+    post:
+      summary: Atomically accept 1–100 independent transaction requests
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Batch'
+      responses:
+        '202':
+          description: Durable acceptance or replay, not a completed sale
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionItems'
+        '400':
+          description: Invalid request or query
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Existing key has different payload; batch rolled back
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Body exceeds 64 KiB (direct API; proxy may return a different
+            envelope)
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          description: Use application/json
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Pending cap exceeded; retry same keys
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/transactions/{key}:
+    parameters:
+    - name: key
+      in: path
+      required: true
+      schema: &id001
+        type: string
+        minLength: 8
+        maxLength: 64
+        pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$
+    get:
+      summary: Get durable transaction by request key
+      responses:
+        '200':
+          description: Status and result
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '400':
+          description: Invalid request or query
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Key not found
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Data or readiness unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Input:
+      type: object
+      properties:
+        key: *id001
+        sku: &id002
+          type: string
+          minLength: 3
+          maxLength: 32
+        quantity: &id003
+          type: integer
+          minimum: 1
+          maximum: 1000
+        store: &id004
+          type: string
+          minLength: 2
+          maxLength: 32
+      required:
+      - key
+      - sku
+      - quantity
+      - store
+      additionalProperties: false
+      example:
+        key: POS-00000001
+        sku: QA-RACE
+        quantity: 1
+        store: STORE-001
+    Batch:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Input'
+          minItems: 1
+          maxItems: 100
+      required:
+      - items
+      additionalProperties: false
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        key: *id001
+        sku: *id002
+        quantity: *id003
+        store: *id004
+        status:
+          type: string
+          enum:
+          - pending
+          - completed
+          - rejected
+        reason:
+          type: string
+          description: Empty unless rejected; unknown_sku, inactive_sku, insufficient_stock
+        total_minor: &id005
+          type: integer
+          format: int64
+          minimum: 0
+        created_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - id
+      - key
+      - sku
+      - quantity
+      - store
+      - status
+      - reason
+      - total_minor
+      - created_at
+      - finished_at
+    TransactionItems:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+      required:
+      - items
+    Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Transaction'
+        limit: *id005
+        offset: *id005
+      required:
+      - items
+      - limit
+      - offset
+    Inventory:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              sku:
+                type: string
+              name:
+                type: string
+              price_minor: *id005
+              stock: *id005
+              active:
+                type: boolean
+            required:
+            - sku
+            - name
+            - price_minor
+            - stock
+            - active
+      required:
+      - items
+    Summary:
+      type: object
+      properties:
+        totals:
+          type: object
+          properties:
+            pending: *id005
+            completed: *id005
+            rejected: *id005
+            revenue_minor: *id005
+          required:
+          - pending
+          - completed
+          - rejected
+          - revenue_minor
+        pool:
+          type: object
+          properties:
+            workers: *id005
+            queue_capacity: *id005
+            queued: *id005
+            scheduled: *id005
+            active: *id005
+            peak_active: *id005
+            attempts: *id005
+            decisions: *id005
+            no_claim: *id005
+            errors: *id005
+            running:
+              type: boolean
+          required:
+          - workers
+          - queue_capacity
+          - queued
+          - scheduled
+          - active
+          - peak_active
+          - attempts
+          - decisions
+          - no_claim
+          - errors
+          - running
+        max_pending: *id005
+      required:
+      - totals
+      - pool
+      - max_pending
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            request_id:
+              type: string
+          required:
+          - code
+          - message
+          - request_id
+      required:
+      - error

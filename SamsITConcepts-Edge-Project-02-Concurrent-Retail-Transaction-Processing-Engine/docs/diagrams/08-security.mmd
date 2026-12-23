@@ -1,0 +1,18 @@
+flowchart TB
+  host["Local synthetic clients<br/>Loopback only"]
+  style host fill:#E9F1FD,stroke:#729495,color:#183C47
+  http["Body cap 64 KiB<br/>Input validation / request ID"]
+  style http fill:#E5F6F0,stroke:#729495,color:#183C47
+  engine["Non-root API<br/>Read-only filesystem"]
+  style engine fill:#E5F6F0,stroke:#729495,color:#183C47
+  sql["Bound parameters<br/>Row locks + constraints"]
+  style sql fill:#FFF2D9,stroke:#729495,color:#183C47
+  secret["Lab URL-safe .env credential<br/>Ignored in Git"]
+  style secret fill:#EDF1F4,stroke:#729495,color:#183C47
+  gap["Production gates<br/>Auth, TLS, audit, least privilege, quotas"]
+  style gap fill:#FCE8E5,stroke:#729495,color:#183C47
+  host -->|"HTTP"| http
+  http -->|"Valid request"| engine
+  engine -->|"SQL mutation"| sql
+  secret -->|"Local connection"| sql
+  gap -->|"Required for shared deployment"| host

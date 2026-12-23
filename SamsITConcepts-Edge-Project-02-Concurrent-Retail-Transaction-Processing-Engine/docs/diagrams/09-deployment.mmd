@@ -1,0 +1,18 @@
+flowchart LR
+  src["GitHub repository<br/>Go + React + SQL"]
+  style src fill:#E9F1FD,stroke:#729495,color:#183C47
+  test["CI validation<br/>Go race + actual PG + Vitest"]
+  style test fill:#E5F6F0,stroke:#729495,color:#183C47
+  images["Multi-stage builds<br/>Go binary + Nginx static assets"]
+  style images fill:#E5F6F0,stroke:#729495,color:#183C47
+  compose["Compose<br/>DB → API → web"]
+  style compose fill:#FFF2D9,stroke:#729495,color:#183C47
+  smoke["HTTP + reconciliation<br/>Local acceptance"]
+  style smoke fill:#E5F6F0,stroke:#729495,color:#183C47
+  clean["Cleanup<br/>Preserve data by default"]
+  style clean fill:#EDF1F4,stroke:#729495,color:#183C47
+  src -->|"Push / PR"| test
+  test -->|"Build"| images
+  images -->|"Run"| compose
+  compose -->|"Ready"| smoke
+  smoke -->|"Complete lab"| clean

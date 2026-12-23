@@ -1,0 +1,6 @@
+PASS DB outage /healthz 200
+PASS DB outage /readyz 503
+PASS DB outage /api/v1/summary 503
+PASS DB restart: readiness 200 using same API process
+PASS durable pending fixture processed after graceful restart
+ledger inconsistencies: 0

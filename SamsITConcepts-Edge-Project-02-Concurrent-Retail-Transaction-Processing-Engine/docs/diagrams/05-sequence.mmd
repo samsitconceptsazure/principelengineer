@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor U as POS / React
+  participant A as Go HTTP API
+  participant W as Dispatcher + worker
+  participant P as PostgreSQL
+  U->>A: POST batch with stable keys
+  A->>P: Admit and commit pending rows
+  P-->>A: Durable transaction IDs
+  A-->>U: HTTP 202 (not completed sale)
+  A->>W: Coalescing wake hint
+  W->>P: Claim pending row and lock inventory
+  alt Stock sufficient
+    W->>P: Deduct stock, insert ledger, mark completed
+  else Missing, inactive or insufficient
+    W->>P: Mark rejected (no ledger or deduction)
+  end
+  P-->>W: Atomic commit
+  U->>A: GET transaction by key
+  A->>P: Read terminal state
+  A-->>U: HTTP 200 completed or rejected

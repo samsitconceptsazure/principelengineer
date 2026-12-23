@@ -1,0 +1,19 @@
+digraph G { rankdir=TB; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="Cancellation, shutdown and durable recovery | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+load [label="Accepted pending rows" fillcolor="#E9F1FD"];
+work [label="Worker claims inside SQL tx" fillcolor="#E5F6F0"];
+cancel [label="Context cancellation / SIGTERM\nDB outage or timeout" fillcolor="#FCE8E5"];
+rb [label="Rollback uncommitted writes\nPending row retained" fillcolor="#FFF2D9"];
+stop [label="Dispatcher stops\nWaitGroup joins workers" fillcolor="#EDF1F4"];
+resume [label="Restart or next poll\nClaim still-pending rows" fillcolor="#E5F6F0"];
+finish [label="Commit terminal decision\nNo double ledger booking" fillcolor="#E5F6F0"];
+load -> work [label="Dispatch"];
+work -> cancel [label="Interrupted"];
+cancel -> rb [label="Abort"];
+cancel -> stop [label="If shutdown"];
+rb -> resume [label="Durable pending"];
+stop -> resume [label="Restart"];
+resume -> finish [label="Process"];
+work -> finish [label="Normal path"];
+}

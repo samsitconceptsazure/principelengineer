@@ -1,0 +1,23 @@
+flowchart TB
+  load["Accepted pending rows"]
+  style load fill:#E9F1FD,stroke:#729495,color:#183C47
+  work["Worker claims inside SQL tx"]
+  style work fill:#E5F6F0,stroke:#729495,color:#183C47
+  cancel["Context cancellation / SIGTERM<br/>DB outage or timeout"]
+  style cancel fill:#FCE8E5,stroke:#729495,color:#183C47
+  rb["Rollback uncommitted writes<br/>Pending row retained"]
+  style rb fill:#FFF2D9,stroke:#729495,color:#183C47
+  stop["Dispatcher stops<br/>WaitGroup joins workers"]
+  style stop fill:#EDF1F4,stroke:#729495,color:#183C47
+  resume["Restart or next poll<br/>Claim still-pending rows"]
+  style resume fill:#E5F6F0,stroke:#729495,color:#183C47
+  finish["Commit terminal decision<br/>No double ledger booking"]
+  style finish fill:#E5F6F0,stroke:#729495,color:#183C47
+  load -->|"Dispatch"| work
+  work -->|"Interrupted"| cancel
+  cancel -->|"Abort"| rb
+  cancel -->|"If shutdown"| stop
+  rb -->|"Durable pending"| resume
+  stop -->|"Restart"| resume
+  resume -->|"Process"| finish
+  work -->|"Normal path"| finish

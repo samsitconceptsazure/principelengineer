@@ -1,0 +1,17 @@
+flowchart LR
+  mac["Mac/Linux host<br/>Trusted local operator"]
+  style mac fill:#E9F1FD,stroke:#729495,color:#183C47
+  web["127.0.0.1:3001<br/>web container :8080"]
+  style web fill:#E5F6F0,stroke:#729495,color:#183C47
+  api["127.0.0.1:8082<br/>api container :8082"]
+  style api fill:#E5F6F0,stroke:#729495,color:#183C47
+  db["127.0.0.1:54330<br/>db container :5432"]
+  style db fill:#FFF2D9,stroke:#729495,color:#183C47
+  prof["Optional native pprof<br/>127.0.0.1:6062"]
+  style prof fill:#EDF1F4,stroke:#729495,color:#183C47
+  mac -->|"Browser"| web
+  mac -->|"curl"| api
+  mac -->|"Lab SQL"| db
+  web -->|"Compose DNS api:8082"| api
+  api -->|"Compose DNS db:5432"| db
+  mac -->|"Native profiling only"| prof

@@ -1,0 +1,21 @@
+digraph G { rankdir=TB; bgcolor="white"; pad="0.3"; nodesep=".45"; ranksep=".6"; labelloc="t"; label="Durable admission and backpressure | SamsITConcepts"; fontsize=22; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".19,.14" color="#729495" penwidth=1.25 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+req [label="POST single or batch (1\u2013100)" fillcolor="#E9F1FD"];
+valid [label="Strict JSON + validation" fillcolor="#E5F6F0"];
+lock [label="Admission advisory lock\nOne DB transaction" fillcolor="#FFF2D9"];
+same [label="Existing key + same payload?" fillcolor="#EDF1F4"];
+conflict [label="409 Key conflict\nRollback whole batch" fillcolor="#FCE8E5"];
+new [label="Insert missing rows\nCompute pending count" fillcolor="#E5F6F0"];
+full [label="429 Backlog full\nRollback inserts" fillcolor="#FCE8E5"];
+commit [label="Commit rows\n202 Accepted" fillcolor="#E5F6F0"];
+invalid [label="400 / 415 / 413" fillcolor="#FCE8E5"];
+req -> valid [label="Request"];
+valid -> lock [label="Valid"];
+valid -> invalid [label="Invalid"];
+lock -> same [label="Lookup key"];
+same -> conflict [label="Mismatch"];
+same -> new [label="Matching or new key"];
+new -> full [label="New rows exceed cap"];
+new -> commit [label="Within cap or all replays"];
+}

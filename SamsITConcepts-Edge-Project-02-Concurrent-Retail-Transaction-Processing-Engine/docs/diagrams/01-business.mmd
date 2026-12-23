@@ -1,0 +1,16 @@
+flowchart LR
+  pos["Synthetic POS terminals<br/>Multiple store labels"]
+  style pos fill:#E9F1FD,stroke:#729495,color:#183C47
+  api["Transaction engine<br/>Accept batch"]
+  style api fill:#E5F6F0,stroke:#729495,color:#183C47
+  inv["Shared stock pool<br/>SKU / quantity"]
+  style inv fill:#FFF2D9,stroke:#729495,color:#183C47
+  ledger["Sales ledger<br/>One row per completion"]
+  style ledger fill:#E5F6F0,stroke:#729495,color:#183C47
+  ops["Operations dashboard<br/>Pending / completed / rejected"]
+  style ops fill:#EDF1F4,stroke:#729495,color:#183C47
+  pos -->|"Submit independent keys"| api
+  api -->|"Check and deduct"| inv
+  api -->|"Record successful sale"| ledger
+  api -->|"Expose outcome"| ops
+  inv -->|"Stock snapshot"| ops

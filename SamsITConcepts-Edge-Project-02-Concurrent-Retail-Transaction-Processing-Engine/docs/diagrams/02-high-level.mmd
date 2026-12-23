@@ -1,0 +1,15 @@
+flowchart LR
+  user["Browser<br/>localhost:3001"]
+  style user fill:#E9F1FD,stroke:#729495,color:#183C47
+  web["React + Nginx<br/>web:8080"]
+  style web fill:#E5F6F0,stroke:#729495,color:#183C47
+  go["Go HTTP engine<br/>api:8082"]
+  style go fill:#E5F6F0,stroke:#729495,color:#183C47
+  db["PostgreSQL 16<br/>db:5432"]
+  style db fill:#FFF2D9,stroke:#729495,color:#183C47
+  disk["Named volume<br/>retail_data"]
+  style disk fill:#EDF1F4,stroke:#729495,color:#183C47
+  user -->|"HTTP/UI"| web
+  web -->|"/api /readyz"| go
+  go -->|"pgxpool / SQL"| db
+  db -->|"Durable data"| disk

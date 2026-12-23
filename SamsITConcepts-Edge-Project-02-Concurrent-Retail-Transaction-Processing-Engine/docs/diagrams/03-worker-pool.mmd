@@ -1,0 +1,38 @@
+flowchart TB
+  req["API accept + commit"]
+  style req fill:#E9F1FD,stroke:#729495,color:#183C47
+  pg["PostgreSQL pending rows<br/>Durable truth"]
+  style pg fill:#FFF2D9,stroke:#729495,color:#183C47
+  disp["Dispatcher<br/>Poll + coalescing wake"]
+  style disp fill:#E5F6F0,stroke:#729495,color:#183C47
+  dedup["Mutex + scheduled map<br/>Skip local duplicates"]
+  style dedup fill:#EDF1F4,stroke:#729495,color:#183C47
+  chan["Bounded jobs channel<br/>Default 16 IDs"]
+  style chan fill:#E5F6F0,stroke:#729495,color:#183C47
+  w1["Worker 1"]
+  style w1 fill:#E5F6F0,stroke:#729495,color:#183C47
+  w2["Worker 2"]
+  style w2 fill:#E5F6F0,stroke:#729495,color:#183C47
+  w3["Worker 3"]
+  style w3 fill:#E5F6F0,stroke:#729495,color:#183C47
+  w4["Worker 4"]
+  style w4 fill:#E5F6F0,stroke:#729495,color:#183C47
+  wait["WaitGroup + cancel<br/>Join at shutdown"]
+  style wait fill:#EDF1F4,stroke:#729495,color:#183C47
+  tx["SQL claim and atomic decision"]
+  style tx fill:#FFF2D9,stroke:#729495,color:#183C47
+  req -->|"Insert"| pg
+  pg -->|"Scan pending IDs"| disp
+  req -->|"Wake hint"| disp
+  disp -->|"Check"| dedup
+  dedup -->|"Non-blocking enqueue"| chan
+  chan -->|"Job"| w1
+  chan -->|"Job"| w2
+  chan -->|"Job"| w3
+  chan -->|"Job"| w4
+  w1 -->|"Process"| tx
+  w2 -->|"Process"| tx
+  w3 -->|"Process"| tx
+  w4 -->|"Process"| tx
+  wait -->|"Cancel"| disp
+  tx -->|"Commit or rollback"| pg
