@@ -1,0 +1,47 @@
+{"time":"2026-12-23T15:52:43.976158928Z","level":"INFO","msg":"started","version":"1.0.0","revision":"native-test","uid":1000,"address":"127.0.0.1:8080"}
+{"time":"2026-12-23T15:52:45.14301206Z","level":"INFO","msg":"request","request_id":"d36240877101b665260b25aed44f29e0","method":"GET","route":"GET /readyz","status":200,"duration_ms":13}
+{"time":"2026-12-23T15:52:45.144885787Z","level":"INFO","msg":"request","request_id":"a64ef8c09d404ffb83f8d003b841217c","method":"GET","route":"GET /healthz","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.145661447Z","level":"INFO","msg":"request","request_id":"7e3f4c5d3ce8a160a782583885901450","method":"GET","route":"","status":401,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.148450191Z","level":"INFO","msg":"request","request_id":"538556f19562c3db3c0ffbd992dfd2e6","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":1}
+{"time":"2026-12-23T15:52:45.149448781Z","level":"INFO","msg":"request","request_id":"bc7e6ea5d1494ff47d56e2509b7acde6","method":"GET","route":"GET /api/v1/build","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.150911516Z","level":"INFO","msg":"request","request_id":"a4fcf57529d2fd6c4ef475b0370b7b2c","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.155516661Z","level":"INFO","msg":"request","request_id":"750fcfcc1f888c8dd07582fbaf1e4289","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":200,"duration_ms":1}
+{"time":"2026-12-23T15:52:45.167865104Z","level":"INFO","msg":"request","request_id":"9eae4074ed99d43b62934563bc5d99ea","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":409,"duration_ms":13}
+{"time":"2026-12-23T15:52:45.170373482Z","level":"INFO","msg":"request","request_id":"963a7d98069402d272aa15beabf8ce08","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":1}
+{"time":"2026-12-23T15:52:45.171531142Z","level":"INFO","msg":"request","request_id":"7ea2633a90d86ab048e58a833e28657a","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":400,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.172971921Z","level":"INFO","msg":"request","request_id":"535d8d9770fbd0c459aa1dcc2c960fc2","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":404,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.17531343Z","level":"INFO","msg":"request","request_id":"84f4e631e908dd40cc575a12aeaa975b","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.176787964Z","level":"INFO","msg":"request","request_id":"863f333869adc0decce8ce0a7d7cb2b0","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.180062668Z","level":"INFO","msg":"request","request_id":"bebbcce5375145d11f2f6b6a6fd4e7ff","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":200,"duration_ms":2}
+{"time":"2026-12-23T15:52:45.342567895Z","level":"INFO","msg":"request","request_id":"4f8ac9ab2d671222a3067b35af73b84f","method":"GET","route":"GET /api/v1/build","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.345426529Z","level":"INFO","msg":"request","request_id":"abce8292cb5b2c72dc9ca004b46d50f9","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.347044037Z","level":"INFO","msg":"request","request_id":"b708c3d8f8177f3cbf0f9c5ddbce075e","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:45.375547343Z","level":"INFO","msg":"graceful_shutdown","version":"1.0.0"}
+{"time":"2026-12-23T15:52:45.384535247Z","level":"INFO","msg":"started","version":"1.1.0","revision":"native-test","uid":1000,"address":"127.0.0.1:8080"}
+{"time":"2026-12-23T15:52:46.488691213Z","level":"INFO","msg":"request","request_id":"dfc5dd74f95a14979c264be94b481afe","method":"GET","route":"GET /api/v1/build","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:46.533006273Z","level":"INFO","msg":"request","request_id":"50a75ac73ae12978bb38f000cdfa840f","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":43}
+{"time":"2026-12-23T15:52:46.550454972Z","level":"INFO","msg":"graceful_shutdown","version":"1.1.0"}
+{"time":"2026-12-23T15:52:46.55848698Z","level":"INFO","msg":"started","version":"1.0.0","revision":"native-test","uid":1000,"address":"127.0.0.1:8080"}
+{"time":"2026-12-23T15:52:47.64259056Z","level":"INFO","msg":"request","request_id":"188ab730ba16799e1d1a39304bfe661c","method":"GET","route":"GET /api/v1/build","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:47.650828169Z","level":"INFO","msg":"request","request_id":"9e0aef228e261c675ddca887c44884d2","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":5}
+{"time":"2026-12-23T15:52:47.782987801Z","level":"INFO","msg":"request","request_id":"a5c70b174e9077d71a65b20f311bb980","method":"GET","route":"GET /healthz","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:47.784163605Z","level":"INFO","msg":"request","request_id":"cb8de19aac5fd735746fc8de9d532b91","method":"GET","route":"GET /readyz","status":503,"duration_ms":0}
+{"time":"2026-12-23T15:52:47.785364516Z","level":"INFO","msg":"request","request_id":"9c155bfa23fa9e63bfaccd865fe2032c","method":"GET","route":"GET /api/v1/catalog","status":503,"duration_ms":0}
+{"time":"2026-12-23T15:52:49.952533832Z","level":"INFO","msg":"request","request_id":"ed2115be25cf2c79fd5481b2ec69086b","method":"GET","route":"GET /readyz","status":200,"duration_ms":12}
+{"time":"2026-12-23T15:52:49.957658916Z","level":"INFO","msg":"request","request_id":"c6873d4516b776b9bd022a144031c090","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":3}
+{"time":"2026-12-23T15:52:49.960708757Z","level":"INFO","msg":"request","request_id":"87e76b8fdfd61650e9834b615a179480","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.19344125Z","level":"INFO","msg":"request","request_id":"a3de1f3470240e1620e87bec497ebf38","method":"GET","route":"GET /readyz","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.20111Z","level":"INFO","msg":"request","request_id":"d9be3ca8ddc6f41a35b6ff412e7cecc4","method":"GET","route":"GET /healthz","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.205237331Z","level":"INFO","msg":"request","request_id":"91ca5b27a8820654306a480d489bbb71","method":"GET","route":"","status":401,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.225311954Z","level":"INFO","msg":"request","request_id":"adf3cfdc261f7d8233049501117f98ca","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.23451318Z","level":"INFO","msg":"request","request_id":"3fe00f3e6a702b7428bc63ee077c6518","method":"GET","route":"GET /api/v1/build","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.237922467Z","level":"INFO","msg":"request","request_id":"99a2db0adb1056147ececb4d2ad0a022","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.257787557Z","level":"INFO","msg":"request","request_id":"a2b11c5cbc549ecf4f0e3f5d1ae249fd","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":200,"duration_ms":5}
+{"time":"2026-12-23T15:52:51.268249028Z","level":"INFO","msg":"request","request_id":"6d02688ded31bd3ec638fcc5e9996650","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":409,"duration_ms":15}
+{"time":"2026-12-23T15:52:51.288582981Z","level":"INFO","msg":"request","request_id":"00780acac32e8543b6897c64a603a00e","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":6}
+{"time":"2026-12-23T15:52:51.294354692Z","level":"INFO","msg":"request","request_id":"c687cbd7f684f42b9bd49fe00c568079","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":400,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.298196571Z","level":"INFO","msg":"request","request_id":"fac74fb3848488d013a5eb449919c3bb","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":404,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.300783388Z","level":"INFO","msg":"request","request_id":"97c46ff3ae7af03188518ce9381cadb7","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.304357533Z","level":"INFO","msg":"request","request_id":"d2c7bb9ace17c9b1061271f9aebf22e6","method":"GET","route":"GET /api/v1/catalog","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.309957387Z","level":"INFO","msg":"request","request_id":"5f21a5c3b3ea66a65c579d42101a8aad","method":"PATCH","route":"PATCH /api/v1/products/{sku}/stock","status":200,"duration_ms":0}
+{"time":"2026-12-23T15:52:51.33201007Z","level":"INFO","msg":"graceful_shutdown","version":"1.0.0"}

@@ -1,0 +1,29 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> samsitconcepts-edge-container-lab@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.4 /workspace/scratch/4a3803d2d9fd/SamsITConcepts-Edge-Project-08-Enterprise-Container-Engineering/frontend
+
+ ✓ src/api.test.ts (5 tests) 40ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:55:58
+   Duration  768ms (transform 75ms, setup 0ms, collect 69ms, tests 40ms, environment 0ms, prepare 150ms)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> samsitconcepts-edge-container-lab@1.0.0 build
+> tsc -b && vite build
+
+vite v6.3.5 building for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.28 kB
+dist/assets/index-DVaTgrCu.css    4.54 kB │ gzip:  1.58 kB
+dist/assets/index-Biri1NOj.js   151.65 kB │ gzip: 49.04 kB
+✓ built in 1.12s

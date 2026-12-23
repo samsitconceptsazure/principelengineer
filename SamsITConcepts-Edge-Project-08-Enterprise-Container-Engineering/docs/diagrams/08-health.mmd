@@ -1,0 +1,18 @@
+flowchart TD
+N0["Healthy stack"]
+N1["Stop DB"]
+N2["API liveness 200"]
+N3["Ready and catalog 503"]
+N4["Start DB"]
+N5["Live rows recovered"]
+N6["Stop API"]
+N7["Graceful drain and exit"]
+N8["Start API"]
+N0 -->|fault| N1
+N1 -->|process UP| N2
+N1 -->|SQL unavailable| N3
+N3 -->|restore| N4
+N4 -->|verify| N5
+N5 -->|SIGTERM| N6
+N6 -->|5s budget| N7
+N7 -->|recover| N8

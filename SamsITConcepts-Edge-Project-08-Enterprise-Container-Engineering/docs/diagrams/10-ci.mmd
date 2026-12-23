@@ -1,0 +1,17 @@
+flowchart TD
+N0["Checkout"]
+N1["Go/React tests"]
+N2["Compose build and startup"]
+N3["Isolated DB integration"]
+N4["Inspect and smoke"]
+N5["Persistence and outage"]
+N6["Version rollback"]
+N7["Cleanup local stack"]
+N0 -->|build| N1
+N1 -->|deploy| N2
+N2 -->|test| N3
+N3 -->|verify| N4
+N4 -->|faults| N5
+N5 -->|release| N6
+N6 -->|always| N7
+N2 -->|on failure| N7

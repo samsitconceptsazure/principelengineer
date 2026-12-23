@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Render Mermaid source + SVG only. Graphviz input is kept in memory."""
+from pathlib import Path
+import subprocess
+root=Path(__file__).resolve().parents[1]/"docs"/"diagrams"
+root.mkdir(exist_ok=True)
+diagrams=[
+("01-business","Retail inventory and release verification",[("Retail operator","React console","connect"),("React console","Browse current stock","GET"),("React console","Edit stock with expected version","PATCH"),("Edit stock with expected version","PostgreSQL atomic update","one winner"),("PostgreSQL atomic update","Stock + new version","200"),("PostgreSQL atomic update","Refresh required","409"),("Retail operator","Recreate or roll back image","deploy"),("Recreate or roll back image","Same persisted stock","verify")]),
+("02-architecture","Enterprise container architecture",[("macOS browser","React / Nginx 127.0.0.1:3007","HTTP"),("React / Nginx 127.0.0.1:3007","Go API internal :8080","frontend network"),("Go API internal :8080","PostgreSQL internal :5432","isolated data network"),("PostgreSQL internal :5432","Named pgdata volume","persist"),("Go API internal :8080","Build metadata / health / logs","observe")]),
+("03-image-pipeline","Multi-stage build and runtime",[("Go module lockfiles","Source stage","download"),("Source stage","Test stage","race"),("Source stage","Build stage","CGO disabled"),("Build stage","Static /retail","copy"),("Static /retail","Scratch runtime","UID 10001"),("Node lockfiles","Node build stage","npm ci"),("Node build stage","React static assets","copy"),("React static assets","Non-root Nginx runtime","serve")]),
+("04-layer-cache","Build cache and artifact reuse",[("Docker build context",".dockerignore","filter"),(".dockerignore","Dependency lockfile COPY","cache input"),("Dependency lockfile COPY","Module/npm download","cached"),("Module/npm download","Source COPY","source change"),("Source COPY","Compile assets / binary","build"),("Compile assets / binary","Final runtime layers","copy")]),
+("05-security","Container hardening and debug boundary",[("API scratch","Non-root UID 10001","user"),("API scratch","Read-only root","immutable"),("API scratch","Drop ALL / no-new-privileges","privilege"),("API scratch","CPU / RAM / PID limit","cgroup"),("API scratch","Binary readiness probe","no shell"),("Web Nginx","UID 101 + bounded tmpfs","writable temp"),("Operator","Inspect / logs / debug profile","no Docker socket in app")]),
+("06-network","Compose segmentation and ports",[("macOS localhost","Web :3007 published","loopback"),("Web :3007 published","Frontend network","member"),("Frontend network","API :8080 internal","member"),("API :8080 internal","Data network internal","member"),("Data network internal","DB :5432 internal","member"),("Debug curl profile","Frontend network","optional"),("PG debug profile","Data network internal","optional")]),
+("07-storage","Named volume survives container replacement",[("Seed SQL","PostgreSQL products","first boot"),("PostgreSQL products","Named pgdata","persist"),("Stock patch","PostgreSQL products","update"),("API replaced","Named pgdata","unchanged via DB"),("DB container replaced","Named pgdata","reattach"),("Compose down","Named pgdata","retained"),("Compose down -v","Volume removed","intentional purge")]),
+("08-health","Health and outage lifecycle",[("Healthy stack","Stop DB","fault"),("Stop DB","API liveness 200","process UP"),("Stop DB","Ready and catalog 503","SQL unavailable"),("Ready and catalog 503","Start DB","restore"),("Start DB","Live rows recovered","verify"),("Live rows recovered","Stop API","SIGTERM"),("Stop API","Graceful drain and exit","5s budget"),("Graceful drain and exit","Start API","recover")]),
+("09-release-rollback","Immutable release verification",[("Build version 1.0.0","API container A","deploy"),("API container A","Stock row version N","baseline"),("Build version 1.1.0","API container B","replace A"),("API container B","Stock row version N","verify unchanged"),("API container B","API container A restored","rollback baseline"),("API container A restored","Stock row version N","verify unchanged")]),
+("10-ci","GitHub Actions end-to-end validation",[("Checkout","Go/React tests","build"),("Go/React tests","Compose build and startup","deploy"),("Compose build and startup","Isolated DB integration","test"),("Isolated DB integration","Inspect and smoke","verify"),("Inspect and smoke","Persistence and outage","faults"),("Persistence and outage","Version rollback","release"),("Version rollback","Cleanup local stack","always"),("Compose build and startup","Cleanup local stack","on failure")])
+]
+def q(s):return '"'+s.replace('"','\\"')+'"'
+for name,title,edges in diagrams:
+    nodes={}
+    for a,b,_ in edges:
+        for n in (a,b):nodes.setdefault(n,"N"+str(len(nodes)))
+    mer=["flowchart TD"]+[f'{v}["{k}"]' for k,v in nodes.items()]+[f'{nodes[a]} -->|{l}| {nodes[b]}' for a,b,l in edges]
+    dot=["digraph G {",'graph [bgcolor="#F0F5FA",pad="0.4",labelloc=t,fontsize=22,fontname="Arial",fontcolor="#173950",label='+q(title)+'];','node [shape=box,style="rounded,filled",fillcolor="#DFEEF6",color="#7C9EB5",fontname="Arial",fontsize=13,margin=".2,.14"];','edge [fontname="Arial",fontsize=11,color="#52758D",fontcolor="#36596E"];']+[f'{v} [label={q(k)}];' for k,v in nodes.items()]+[f'{nodes[a]} -> {nodes[b]} [label={q(l)}];' for a,b,l in edges]+["}"]
+    (root/(name+".mmd")).write_text("\n".join(mer)+"\n")
+    subprocess.run(["dot","-Tsvg","-o",str(root/(name+".svg"))],input="\n".join(dot),text=True,check=True)

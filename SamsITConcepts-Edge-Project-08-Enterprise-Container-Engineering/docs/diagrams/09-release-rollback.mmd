@@ -1,0 +1,13 @@
+flowchart TD
+N0["Build version 1.0.0"]
+N1["API container A"]
+N2["Stock row version N"]
+N3["Build version 1.1.0"]
+N4["API container B"]
+N5["API container A restored"]
+N0 -->|deploy| N1
+N1 -->|baseline| N2
+N3 -->|replace A| N4
+N4 -->|verify unchanged| N2
+N4 -->|rollback baseline| N5
+N5 -->|verify unchanged| N2

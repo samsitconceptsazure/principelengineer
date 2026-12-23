@@ -1,0 +1,18 @@
+flowchart TD
+N0["API scratch"]
+N1["Non-root UID 10001"]
+N2["Read-only root"]
+N3["Drop ALL / no-new-privileges"]
+N4["CPU / RAM / PID limit"]
+N5["Binary readiness probe"]
+N6["Web Nginx"]
+N7["UID 101 + bounded tmpfs"]
+N8["Operator"]
+N9["Inspect / logs / debug profile"]
+N0 -->|user| N1
+N0 -->|immutable| N2
+N0 -->|privilege| N3
+N0 -->|cgroup| N4
+N0 -->|no shell| N5
+N6 -->|writable temp| N7
+N8 -->|no Docker socket in app| N9

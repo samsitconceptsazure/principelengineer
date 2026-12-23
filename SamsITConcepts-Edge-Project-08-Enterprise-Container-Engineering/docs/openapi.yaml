@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Enterprise Container Retail API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3007
+security:
+  - bearer: []
+paths:
+  /healthz:
+    get:
+      security: []
+      responses:
+        '200': {description: Process UP}
+  /readyz:
+    get:
+      security: []
+      responses:
+        '200': {description: Database/schema reachable}
+        '503': {description: Database unavailable}
+  /api/v1/build:
+    get:
+      responses:
+        '200': {description: Embedded release/revision and actual runtime metadata}
+        '401': {description: Unauthorized}
+  /api/v1/catalog:
+    get:
+      responses:
+        '200':
+          description: Current PostgreSQL products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '401': {description: Unauthorized}
+        '503': {description: Database unavailable}
+  /api/v1/products/{sku}/stock:
+    patch:
+      parameters:
+        - name: sku
+          in: path
+          required: true
+          schema: {type: string, minLength: 3, maxLength: 32}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [stock, expected_version]
+              properties:
+                stock: {type: integer, minimum: 0, maximum: 1000000}
+                expected_version: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Stock updated, version incremented
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400': {description: Invalid SKU/body}
+        '401': {description: Unauthorized}
+        '404': {description: SKU not found}
+        '409': {description: Version conflict; refresh}
+        '503': {description: Write failed or outcome unknown; refresh}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+  schemas:
+    Product:
+      type: object
+      required: [sku, name, category, price_minor, stock, version, updated_at]
+      properties:
+        sku: {type: string}
+        name: {type: string}
+        category: {type: string}
+        price_minor: {type: integer, minimum: 1}
+        stock: {type: integer, minimum: 0, maximum: 1000000}
+        version: {type: integer, minimum: 1}
+        updated_at: {type: string, format: date-time}

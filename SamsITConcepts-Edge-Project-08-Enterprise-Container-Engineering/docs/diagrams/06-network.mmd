@@ -1,0 +1,16 @@
+flowchart TD
+N0["macOS localhost"]
+N1["Web :3007 published"]
+N2["Frontend network"]
+N3["API :8080 internal"]
+N4["Data network internal"]
+N5["DB :5432 internal"]
+N6["Debug curl profile"]
+N7["PG debug profile"]
+N0 -->|loopback| N1
+N1 -->|member| N2
+N2 -->|member| N3
+N3 -->|member| N4
+N4 -->|member| N5
+N6 -->|optional| N2
+N7 -->|optional| N4

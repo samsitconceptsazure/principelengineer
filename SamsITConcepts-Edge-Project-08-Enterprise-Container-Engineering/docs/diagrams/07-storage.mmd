@@ -1,0 +1,17 @@
+flowchart TD
+N0["Seed SQL"]
+N1["PostgreSQL products"]
+N2["Named pgdata"]
+N3["Stock patch"]
+N4["API replaced"]
+N5["DB container replaced"]
+N6["Compose down"]
+N7["Compose down -v"]
+N8["Volume removed"]
+N0 -->|first boot| N1
+N1 -->|persist| N2
+N3 -->|update| N1
+N4 -->|unchanged via DB| N2
+N5 -->|reattach| N2
+N6 -->|retained| N2
+N7 -->|intentional purge| N8

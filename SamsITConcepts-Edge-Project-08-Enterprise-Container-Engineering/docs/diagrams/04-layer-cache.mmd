@@ -1,0 +1,14 @@
+flowchart TD
+N0["Docker build context"]
+N1[".dockerignore"]
+N2["Dependency lockfile COPY"]
+N3["Module/npm download"]
+N4["Source COPY"]
+N5["Compile assets / binary"]
+N6["Final runtime layers"]
+N0 -->|filter| N1
+N1 -->|cache input| N2
+N2 -->|cached| N3
+N3 -->|source change| N4
+N4 -->|build| N5
+N5 -->|copy| N6

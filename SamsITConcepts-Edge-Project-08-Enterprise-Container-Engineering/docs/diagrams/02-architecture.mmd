@@ -1,0 +1,12 @@
+flowchart TD
+N0["macOS browser"]
+N1["React / Nginx 127.0.0.1:3007"]
+N2["Go API internal :8080"]
+N3["PostgreSQL internal :5432"]
+N4["Named pgdata volume"]
+N5["Build metadata / health / logs"]
+N0 -->|HTTP| N1
+N1 -->|frontend network| N2
+N2 -->|isolated data network| N3
+N3 -->|persist| N4
+N2 -->|observe| N5

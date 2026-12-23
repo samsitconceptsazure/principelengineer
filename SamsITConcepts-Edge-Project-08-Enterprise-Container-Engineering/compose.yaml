@@ -1,0 +1,100 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: retail_lab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks: [data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d retail_lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  api:
+    image: samsit-edge-p08-api:${API_VERSION:-1.0.0}
+    build:
+      context: ./backend
+      target: runtime
+      args:
+        VERSION: ${API_VERSION:-1.0.0}
+        REVISION: ${BUILD_REVISION:-local}
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      API_TOKEN: ${API_TOKEN:?set API token}
+      DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD}@db:5432/retail_lab?sslmode=disable
+      LISTEN_ADDR: 0.0.0.0:8080
+      HEALTH_URL: http://127.0.0.1:8080/readyz
+    networks: [frontend, data]
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 100
+    stop_grace_period: 10s
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "/retail", "check"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  web:
+    image: samsit-edge-p08-web:1.0.0
+    build:
+      context: ./frontend
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    networks: [frontend]
+    ports: ["127.0.0.1:3007:8080"]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+  integration:
+    profiles: [test]
+    build:
+      context: ./backend
+      target: test
+    networks: [data]
+    environment:
+      GOTOOLCHAIN: local
+      GOPROXY: "off"
+  debug-front:
+    profiles: [debug]
+    image: curlimages/curl:8.12.1
+    networks: [frontend]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  debug-data:
+    profiles: [debug]
+    image: postgres:16-alpine
+    networks: [data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    user: "70:70"
+    entrypoint: ["pg_isready"]
+networks:
+  frontend: {}
+  data:
+    internal: true
+volumes:
+  pgdata:

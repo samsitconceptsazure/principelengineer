@@ -1,0 +1,19 @@
+flowchart TD
+N0["Go module lockfiles"]
+N1["Source stage"]
+N2["Test stage"]
+N3["Build stage"]
+N4["Static /retail"]
+N5["Scratch runtime"]
+N6["Node lockfiles"]
+N7["Node build stage"]
+N8["React static assets"]
+N9["Non-root Nginx runtime"]
+N0 -->|download| N1
+N1 -->|race| N2
+N1 -->|CGO disabled| N3
+N3 -->|copy| N4
+N4 -->|UID 10001| N5
+N6 -->|npm ci| N7
+N7 -->|copy| N8
+N8 -->|serve| N9

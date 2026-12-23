@@ -1,0 +1,1 @@
+PASS: YAML, Python AST, bash syntax, ten Mermaid and ten valid XML SVG files, no DOT files, required source/documentation checked.

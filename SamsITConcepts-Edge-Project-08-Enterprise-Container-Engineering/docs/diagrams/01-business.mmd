@@ -1,0 +1,18 @@
+flowchart TD
+N0["Retail operator"]
+N1["React console"]
+N2["Browse current stock"]
+N3["Edit stock with expected version"]
+N4["PostgreSQL atomic update"]
+N5["Stock + new version"]
+N6["Refresh required"]
+N7["Recreate or roll back image"]
+N8["Same persisted stock"]
+N0 -->|connect| N1
+N1 -->|GET| N2
+N1 -->|PATCH| N3
+N3 -->|one winner| N4
+N4 -->|200| N5
+N4 -->|409| N6
+N0 -->|deploy| N7
+N7 -->|verify| N8
