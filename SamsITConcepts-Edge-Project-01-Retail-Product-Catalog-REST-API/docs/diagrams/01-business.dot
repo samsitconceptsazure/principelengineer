@@ -1,0 +1,13 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Business context  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+staff [label="Catalog administrator" fillcolor="#E9F1FC"];
+ui [label="Retail catalog UI" fillcolor="#E7F5F0"];
+service [label="Product master API" fillcolor="#E7F5F0"];
+data [label="Catalog records\nSynthetic data" fillcolor="#FFF2D7"];
+future [label="Future POS / inventory\nNot implemented" fillcolor="#F0F3F5"];
+staff -> ui [label="Maintain product master"];
+ui -> service [label="Browse / create / update / delete"];
+service -> data [label="Persist"];
+future -> service [label="Future consumer"];
+}

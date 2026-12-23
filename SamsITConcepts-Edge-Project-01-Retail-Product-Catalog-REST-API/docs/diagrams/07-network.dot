@@ -1,0 +1,13 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Local runtime networking  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+client [label="Mac / Linux host\nTrusted local user" fillcolor="#E9F1FC"];
+web [label="127.0.0.1:3000\nweb container :8080" fillcolor="#E7F5F0"];
+api [label="127.0.0.1:8080\napi container :8080" fillcolor="#E7F5F0"];
+db [label="127.0.0.1:54329\ndb container :5432" fillcolor="#FFF2D7"];
+client -> web [label="UI HTTP"];
+client -> api [label="Direct curl / testing"];
+client -> db [label="Local psql / testing"];
+web -> api [label="Compose DNS api:8080"];
+api -> db [label="Compose DNS db:5432"];
+}

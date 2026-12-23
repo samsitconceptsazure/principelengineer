@@ -1,0 +1,14 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Product data and constraints  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+form [label="React input\nINR decimal + stock" fillcolor="#E9F1FC"];
+dto [label="Go DTO\nInteger paise + required fields" fillcolor="#E7F5F0"];
+product [label="products\nPK id | UNIQUE sku\nname | description | category\nprice_minor | stock | active\nversion | created_at | updated_at" fillcolor="#FFF2D7"];
+page [label="Paged product JSON\nVersion + timestamps" fillcolor="#E7F5F0"];
+sql [label="Schema + seed SQL\n15 synthetic SKUs" fillcolor="#F0F3F5"];
+form -> dto [label="JSON"];
+dto -> product [label="Parameterized mutations"];
+sql -> product [label="Initialize"];
+product -> page [label="Read snapshot"];
+page -> form [label="Display / edit version"];
+}

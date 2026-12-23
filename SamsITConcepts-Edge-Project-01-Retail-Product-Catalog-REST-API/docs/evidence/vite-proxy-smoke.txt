@@ -1,0 +1,6 @@
+PASS readiness and bounded pagination
+PASS create, retrieve, search and filter
+PASS duplicate, validation, malformed JSON, media type, query guards
+PASS update and stale write/delete rejection
+PASS delete and missing product
+All smoke scenarios passed.

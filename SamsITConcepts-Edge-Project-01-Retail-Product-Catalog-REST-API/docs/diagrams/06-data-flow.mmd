@@ -1,0 +1,16 @@
+flowchart LR
+  form["React input<br/>INR decimal + stock"]
+  style form fill:#E9F1FC,stroke:#729495,color:#183C47
+  dto["Go DTO<br/>Integer paise + required fields"]
+  style dto fill:#E7F5F0,stroke:#729495,color:#183C47
+  product["products<br/>PK id | UNIQUE sku<br/>name | description | category<br/>price_minor | stock | active<br/>version | created_at | updated_at"]
+  style product fill:#FFF2D7,stroke:#729495,color:#183C47
+  page["Paged product JSON<br/>Version + timestamps"]
+  style page fill:#E7F5F0,stroke:#729495,color:#183C47
+  sql["Schema + seed SQL<br/>15 synthetic SKUs"]
+  style sql fill:#F0F3F5,stroke:#729495,color:#183C47
+  form -->|"JSON"| dto
+  dto -->|"Parameterized mutations"| product
+  sql -->|"Initialize"| product
+  product -->|"Read snapshot"| page
+  page -->|"Display / edit version"| form

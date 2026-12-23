@@ -1,0 +1,2 @@
+	github.com/samsitconcepts/edge-catalog/cmd/catalog		coverage: 0.0% of statements
+ok  	github.com/samsitconcepts/edge-catalog/internal/catalog	1.112s	coverage: 84.8% of statements

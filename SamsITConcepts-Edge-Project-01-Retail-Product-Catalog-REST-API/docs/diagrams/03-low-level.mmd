@@ -1,0 +1,21 @@
+flowchart TB
+  main["cmd/catalog/main.go<br/>Pool + graceful shutdown"]
+  style main fill:#E9F1FC,stroke:#729495,color:#183C47
+  router["Router + middleware<br/>Request ID, logging, recovery"]
+  style router fill:#E7F5F0,stroke:#729495,color:#183C47
+  handler["API handler<br/>HTTP / strict JSON"]
+  style handler fill:#E7F5F0,stroke:#729495,color:#183C47
+  model["Product / Input<br/>Normalize + validate"]
+  style model fill:#F0F3F5,stroke:#729495,color:#183C47
+  repo["Repository interface<br/>Context-bound methods"]
+  style repo fill:#E7F5F0,stroke:#729495,color:#183C47
+  pg["Postgres implementation<br/>pgxpool / constraints"]
+  style pg fill:#FFF2D7,stroke:#729495,color:#183C47
+  fake["Test repository fake<br/>Handler unit tests"]
+  style fake fill:#F0F3F5,stroke:#729495,color:#183C47
+  main -->|"Wire dependency"| router
+  router -->|"Route"| handler
+  handler -->|"Validate / parse"| model
+  handler -->|"Call"| repo
+  repo -->|"Runtime"| pg
+  repo -->|"Unit tests"| fake

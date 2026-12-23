@@ -1,0 +1,2 @@
+Requests: 100 | successful: 100 | errors: 0 | total RPS: 717.32
+Latency successful requests: p50=5.44 ms, p95=14.22 ms

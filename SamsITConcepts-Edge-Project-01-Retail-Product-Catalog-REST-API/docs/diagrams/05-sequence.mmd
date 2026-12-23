@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor U as Retail administrator
+  participant W as React / Nginx
+  participant A as Go / Gin API
+  participant P as PostgreSQL
+  U->>W: Edit product at version 1
+  W->>A: PUT /products/id + version 1
+  A->>A: Validate JSON and ID
+  A->>P: UPDATE WHERE id AND version=1
+  alt Row updated
+    P-->>A: Product version 2
+    A-->>W: HTTP 200, JSON
+    W-->>U: Updated catalog
+  else Stale version
+    P-->>A: No rows; existence checked
+    A-->>W: HTTP 409
+    W-->>U: Reload latest product
+  end

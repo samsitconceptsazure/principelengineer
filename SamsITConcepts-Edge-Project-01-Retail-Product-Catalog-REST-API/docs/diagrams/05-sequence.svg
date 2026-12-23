@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-label="Optimistic update sequence">
+<rect width="1000" height="630" fill="white"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52727C"/></marker></defs>
+<g font-family="Arial,sans-serif" fill="#17394A">
+<text x="500" y="36" text-anchor="middle" font-size="24" font-weight="700">Optimistic version update | SamsITConcepts</text>
+<rect x="30" y="55" width="200" height="42" rx="8" fill="#E7F5F0" stroke="#729495"/>
+<text x="130" y="81" font-size="15" font-weight="700" text-anchor="middle">Retail administrator</text>
+<line x1="130" y1="97" x2="130" y2="600" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<rect x="275" y="55" width="200" height="42" rx="8" fill="#E7F5F0" stroke="#729495"/>
+<text x="375" y="81" font-size="15" font-weight="700" text-anchor="middle">React / Nginx</text>
+<line x1="375" y1="97" x2="375" y2="600" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<rect x="520" y="55" width="200" height="42" rx="8" fill="#E7F5F0" stroke="#729495"/>
+<text x="620" y="81" font-size="15" font-weight="700" text-anchor="middle">Go / Gin API</text>
+<line x1="620" y1="97" x2="620" y2="600" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<rect x="765" y="55" width="200" height="42" rx="8" fill="#E7F5F0" stroke="#729495"/>
+<text x="865" y="81" font-size="15" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<line x1="865" y1="97" x2="865" y2="600" stroke="#9BAEAD" stroke-dasharray="5 5"/>
+<line x1="130" y1="132" x2="375" y2="132" stroke="#52727C" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<text x="252.5" y="124" font-size="13" text-anchor="middle">Edit product, version 1</text>
+<line x1="375" y1="178" x2="620" y2="178" stroke="#52727C" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<text x="497.5" y="170" font-size="13" text-anchor="middle">PUT + version 1</text>
+<rect x="645" y="190" width="190" height="26" rx="5" fill="#F0F3F5"/>
+<text x="740" y="207" font-size="12" text-anchor="middle">Validate JSON and ID</text>
+<line x1="620" y1="249" x2="865" y2="249" stroke="#52727C" stroke-width="1.7"  marker-end="url(#arrow)"/>
+<text x="742.5" y="241" font-size="13" text-anchor="middle">UPDATE WHERE id AND version=1</text>
+<rect x="20" y="273" width="960" height="139" rx="6" fill="#E7F5F0" fill-opacity=".75" stroke="#72A992"/>
+<text x="32" y="292" font-size="13" font-weight="700">Row updated</text>
+<line x1="865" y1="322" x2="620" y2="322" stroke="#52727C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="742.5" y="314" font-size="13" text-anchor="middle">Product version 2</text>
+<line x1="620" y1="362" x2="375" y2="362" stroke="#52727C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="497.5" y="354" font-size="13" text-anchor="middle">HTTP 200, JSON</text>
+<line x1="375" y1="402" x2="130" y2="402" stroke="#52727C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="252.5" y="394" font-size="13" text-anchor="middle">Updated catalog</text>
+<rect x="20" y="429" width="960" height="150" rx="6" fill="#FEE7E5" fill-opacity=".75" stroke="#C77C71"/>
+<text x="32" y="449" font-size="13" font-weight="700">Alternative: stale version</text>
+<line x1="865" y1="479" x2="620" y2="479" stroke="#52727C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="742.5" y="471" font-size="13" text-anchor="middle">No rows; existence checked</text>
+<line x1="620" y1="520" x2="375" y2="520" stroke="#52727C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="497.5" y="512" font-size="13" text-anchor="middle">HTTP 409</text>
+<line x1="375" y1="560" x2="130" y2="560" stroke="#52727C" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="252.5" y="552" font-size="13" text-anchor="middle">Reload latest product</text>
+</g></svg>

@@ -1,0 +1,19 @@
+flowchart TB
+  local["Local browser / CLI only<br/>Loopback bindings"]
+  style local fill:#E9F1FC,stroke:#729495,color:#183C47
+  proxy["Nginx body limit<br/>Same origin"]
+  style proxy fill:#E7F5F0,stroke:#729495,color:#183C47
+  api["Gin strict decode + size limit<br/>Validation / request ID"]
+  style api fill:#E7F5F0,stroke:#729495,color:#183C47
+  repo["Parameterized SQL<br/>Non-root read-only API"]
+  style repo fill:#E7F5F0,stroke:#729495,color:#183C47
+  database["Database uniqueness, CHECK<br/>Volume + lab credentials"]
+  style database fill:#FFF2D7,stroke:#729495,color:#183C47
+  gap["Production gaps<br/>Auth/RBAC, TLS, secrets rotation, audit"]
+  style gap fill:#FEE7E5,stroke:#729495,color:#183C47
+  local -->|"UI access"| proxy
+  proxy -->|"Forward"| api
+  local -->|"Direct localhost API"| api
+  api -->|"Bounded call"| repo
+  repo -->|"SQL"| database
+  gap -->|"Required before public deployment"| api

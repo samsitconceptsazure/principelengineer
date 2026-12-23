@@ -1,0 +1,21 @@
+flowchart TB
+  request["Catalog request"]
+  style request fill:#E9F1FC,stroke:#729495,color:#183C47
+  live["API process alive<br/>/healthz = 200"]
+  style live fill:#E7F5F0,stroke:#729495,color:#183C47
+  outage["DB stopped<br/>Intentional local outage"]
+  style outage fill:#FEE7E5,stroke:#729495,color:#183C47
+  ready["/readyz = 503<br/>Data operation = 503"]
+  style ready fill:#FEE7E5,stroke:#729495,color:#183C47
+  fix["Start DB<br/>Check schema / pool"]
+  style fix fill:#FFF2D7,stroke:#729495,color:#183C47
+  restored["/readyz = 200<br/>Catalog GET = 200"]
+  style restored fill:#E7F5F0,stroke:#729495,color:#183C47
+  rca["Capture request IDs<br/>Record RCA / preventive action"]
+  style rca fill:#F0F3F5,stroke:#729495,color:#183C47
+  request -->|"Liveness"| live
+  request -->|"Dependency fails"| outage
+  outage -->|"Bounded error"| ready
+  ready -->|"Restore dependency"| fix
+  fix -->|"Verify"| restored
+  restored -->|"Evidence"| rca

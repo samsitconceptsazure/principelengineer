@@ -1,0 +1,15 @@
+flowchart LR
+  staff["Catalog administrator"]
+  style staff fill:#E9F1FC,stroke:#729495,color:#183C47
+  ui["Retail catalog UI"]
+  style ui fill:#E7F5F0,stroke:#729495,color:#183C47
+  service["Product master API"]
+  style service fill:#E7F5F0,stroke:#729495,color:#183C47
+  data["Catalog records<br/>Synthetic data"]
+  style data fill:#FFF2D7,stroke:#729495,color:#183C47
+  future["Future POS / inventory<br/>Not implemented"]
+  style future fill:#F0F3F5,stroke:#729495,color:#183C47
+  staff -->|"Maintain product master"| ui
+  ui -->|"Browse / create / update / delete"| service
+  service -->|"Persist"| data
+  future -->|"Future consumer"| service

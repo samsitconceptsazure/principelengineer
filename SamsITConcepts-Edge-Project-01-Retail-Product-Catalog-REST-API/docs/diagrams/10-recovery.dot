@@ -1,0 +1,17 @@
+digraph G { rankdir=TB; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Database failure and recovery  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+request [label="Catalog request" fillcolor="#E9F1FC"];
+live [label="API process alive\n/healthz = 200" fillcolor="#E7F5F0"];
+outage [label="DB stopped\nIntentional local outage" fillcolor="#FEE7E5"];
+ready [label="/readyz = 503\nData operation = 503" fillcolor="#FEE7E5"];
+fix [label="Start DB\nCheck schema / pool" fillcolor="#FFF2D7"];
+restored [label="/readyz = 200\nCatalog GET = 200" fillcolor="#E7F5F0"];
+rca [label="Capture request IDs\nRecord RCA / preventive action" fillcolor="#F0F3F5"];
+request -> live [label="Liveness"];
+request -> outage [label="Dependency fails"];
+outage -> ready [label="Bounded error"];
+ready -> fix [label="Restore dependency"];
+fix -> restored [label="Verify"];
+restored -> rca [label="Evidence"];
+}

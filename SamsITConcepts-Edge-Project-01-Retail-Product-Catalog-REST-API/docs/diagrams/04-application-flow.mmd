@@ -1,0 +1,25 @@
+flowchart TB
+  browser["Browser / API client"]
+  style browser fill:#E9F1FC,stroke:#729495,color:#183C47
+  proxy["Nginx proxy or native API"]
+  style proxy fill:#E7F5F0,stroke:#729495,color:#183C47
+  check["Gin routing and validation"]
+  style check fill:#E7F5F0,stroke:#729495,color:#183C47
+  valid["Valid request?"]
+  style valid fill:#FFF2D7,stroke:#729495,color:#183C47
+  db["Repository / PostgreSQL"]
+  style db fill:#E7F5F0,stroke:#729495,color:#183C47
+  ok["2xx response<br/>Product or page"]
+  style ok fill:#E7F5F0,stroke:#729495,color:#183C47
+  error["4xx response<br/>Structured error + ID"]
+  style error fill:#FEE7E5,stroke:#729495,color:#183C47
+  unavail["503<br/>Database unavailable"]
+  style unavail fill:#FEE7E5,stroke:#729495,color:#183C47
+  browser -->|"Request"| proxy
+  proxy -->|"Forward"| check
+  check -->|"Parse"| valid
+  valid -->|"Yes"| db
+  valid -->|"No"| error
+  db -->|"Success"| ok
+  db -->|"404 or 409"| error
+  db -->|"Unexpected DB error"| unavail

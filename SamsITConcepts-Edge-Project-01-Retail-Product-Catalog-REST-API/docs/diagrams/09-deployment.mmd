@@ -1,0 +1,18 @@
+flowchart LR
+  git["Git repo<br/>Go + React + SQL"]
+  style git fill:#E9F1FC,stroke:#729495,color:#183C47
+  ci["GitHub Actions<br/>Go race / real DB + UI tests"]
+  style ci fill:#E7F5F0,stroke:#729495,color:#183C47
+  build["Docker multi-stage builds<br/>Go API + Nginx static site"]
+  style build fill:#E7F5F0,stroke:#729495,color:#183C47
+  compose["Docker Compose<br/>Start db → api → web"]
+  style compose fill:#FFF2D7,stroke:#729495,color:#183C47
+  test["HTTP acceptance<br/>Smoke and health"]
+  style test fill:#E7F5F0,stroke:#729495,color:#183C47
+  clean["Local cleanup<br/>Preserve DB by default"]
+  style clean fill:#F0F3F5,stroke:#729495,color:#183C47
+  git -->|"Push / PR"| ci
+  ci -->|"Test job"| build
+  build -->|"Images"| compose
+  compose -->|"Ready"| test
+  test -->|"Lab complete"| clean

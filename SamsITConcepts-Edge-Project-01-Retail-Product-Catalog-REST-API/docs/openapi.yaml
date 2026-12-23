@@ -1,0 +1,563 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Retail Catalog API
+  version: 1.0.0
+  description: Local synthetic-data lab only. No authentication; never expose publicly.
+servers:
+- url: http://localhost:8080
+- url: http://localhost:3000
+  description: Same-origin Nginx proxy (API and readiness only)
+paths:
+  /healthz:
+    get:
+      summary: Process liveness
+      responses:
+        '200':
+          description: Healthy
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+                required:
+                - status
+      servers:
+      - url: http://localhost:8080
+  /readyz:
+    get:
+      summary: Database and schema readiness
+      responses:
+        '200':
+          description: Healthy
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ready
+                required:
+                - status
+        '503':
+          description: Database or schema unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/products:
+    get:
+      summary: List products
+      parameters:
+      - name: q
+        in: query
+        schema:
+          type: string
+          maxLength: 120
+        required: false
+      - name: category
+        in: query
+        schema:
+          type: string
+          maxLength: 60
+        required: false
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+        required: false
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+          default: 0
+        required: false
+      responses:
+        '200':
+          description: Product page
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Page'
+        '400':
+          description: Invalid input
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Database or schema unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '201':
+          description: Created
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+            Location:
+              schema:
+                type: string
+              description: New product relative path
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: Invalid input
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicate SKU or version conflict
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Body too large
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          description: Unsupported media type
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Database or schema unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/products/{id}:
+    parameters:
+    - name: id
+      in: path
+      schema: &id009
+        type: integer
+        format: int64
+        minimum: 1
+      required: true
+    get:
+      summary: Retrieve product
+      responses:
+        '200':
+          description: Product
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: Invalid input
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Product not found
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Database or schema unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Replace product at expected version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUpdate'
+      responses:
+        '200':
+          description: Updated
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: Invalid input
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Product not found
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicate SKU or version conflict
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Body too large
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          description: Unsupported media type
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Database or schema unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete product at expected version
+      parameters:
+      - name: version
+        in: query
+        schema: &id008
+          type: integer
+          format: int64
+          minimum: 1
+        required: true
+      responses:
+        '204':
+          description: Deleted
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+        '400':
+          description: Invalid input
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Product not found
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Duplicate SKU or version conflict
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Database or schema unavailable
+          headers:
+            X-Request-ID:
+              schema:
+                type: string
+              description: Server-generated request correlation ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    ProductInput:
+      type: object
+      properties:
+        sku: &id001
+          type: string
+          minLength: 3
+          maxLength: 32
+          pattern: ^[A-Z0-9][A-Z0-9_-]{2,31}$
+          description: Trimmed and uppercased before validation
+        name: &id002
+          type: string
+          minLength: 2
+          maxLength: 120
+        description: &id003
+          type: string
+          maxLength: 500
+        category: &id004
+          type: string
+          minLength: 2
+          maxLength: 60
+        price_minor: &id005
+          type: integer
+          format: int64
+          minimum: 0
+          maximum: 100000000
+          description: INR paise; 100 paise = INR 1
+        stock: &id006
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        active: &id007
+          type: boolean
+      required:
+      - sku
+      - name
+      - category
+      - price_minor
+      - stock
+      - active
+      additionalProperties: false
+      example:
+        sku: GRC-NEW
+        name: Lab rice 1 kg
+        description: Synthetic example
+        category: Grocery
+        price_minor: 12550
+        stock: 12
+        active: true
+    ProductUpdate:
+      type: object
+      properties:
+        sku: *id001
+        name: *id002
+        description: *id003
+        category: *id004
+        price_minor: *id005
+        stock: *id006
+        active: *id007
+        version: *id008
+      required:
+      - sku
+      - name
+      - category
+      - price_minor
+      - stock
+      - active
+      - version
+      additionalProperties: false
+      example:
+        sku: GRC-NEW
+        name: Lab rice 1 kg
+        description: Synthetic example
+        category: Grocery
+        price_minor: 12550
+        stock: 12
+        active: true
+        version: 1
+    Product:
+      type: object
+      properties:
+        id: *id009
+        sku: *id001
+        name: *id002
+        description: *id003
+        category: *id004
+        price_minor: *id005
+        stock: *id006
+        active: *id007
+        version: *id008
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - sku
+      - name
+      - description
+      - category
+      - price_minor
+      - stock
+      - active
+      - version
+      - created_at
+      - updated_at
+    Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        total:
+          type: integer
+          format: int64
+          minimum: 0
+        limit:
+          type: integer
+        offset:
+          type: integer
+      required:
+      - items
+      - total
+      - limit
+      - offset
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            request_id:
+              type: string
+          required:
+          - code
+          - message
+          - request_id
+      required:
+      - error

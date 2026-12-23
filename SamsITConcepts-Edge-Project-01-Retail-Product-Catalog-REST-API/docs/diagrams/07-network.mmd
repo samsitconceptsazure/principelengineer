@@ -1,0 +1,14 @@
+flowchart LR
+  client["Mac / Linux host<br/>Trusted local user"]
+  style client fill:#E9F1FC,stroke:#729495,color:#183C47
+  web["127.0.0.1:3000<br/>web container :8080"]
+  style web fill:#E7F5F0,stroke:#729495,color:#183C47
+  api["127.0.0.1:8080<br/>api container :8080"]
+  style api fill:#E7F5F0,stroke:#729495,color:#183C47
+  db["127.0.0.1:54329<br/>db container :5432"]
+  style db fill:#FFF2D7,stroke:#729495,color:#183C47
+  client -->|"UI HTTP"| web
+  client -->|"Direct curl / testing"| api
+  client -->|"Local psql / testing"| db
+  web -->|"Compose DNS api:8080"| api
+  api -->|"Compose DNS db:5432"| db

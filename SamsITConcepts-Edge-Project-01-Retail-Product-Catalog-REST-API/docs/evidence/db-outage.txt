@@ -1,0 +1,3 @@
+PASS DB outage /healthz 200
+PASS DB outage /readyz 503
+PASS DB outage /api/v1/products 503

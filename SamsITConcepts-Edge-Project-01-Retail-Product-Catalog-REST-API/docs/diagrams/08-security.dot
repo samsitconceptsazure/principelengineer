@@ -1,0 +1,16 @@
+digraph G { rankdir=TB; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Security controls and trust boundaries  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+local [label="Local browser / CLI only\nLoopback bindings" fillcolor="#E9F1FC"];
+proxy [label="Nginx body limit\nSame origin" fillcolor="#E7F5F0"];
+api [label="Gin strict decode + size limit\nValidation / request ID" fillcolor="#E7F5F0"];
+repo [label="Parameterized SQL\nNon-root read-only API" fillcolor="#E7F5F0"];
+database [label="Database uniqueness, CHECK\nVolume + lab credentials" fillcolor="#FFF2D7"];
+gap [label="Production gaps\nAuth/RBAC, TLS, secrets rotation, audit" fillcolor="#FEE7E5"];
+local -> proxy [label="UI access"];
+proxy -> api [label="Forward"];
+local -> api [label="Direct localhost API"];
+api -> repo [label="Bounded call"];
+repo -> database [label="SQL"];
+gap -> api [label="Required before public deployment"];
+}

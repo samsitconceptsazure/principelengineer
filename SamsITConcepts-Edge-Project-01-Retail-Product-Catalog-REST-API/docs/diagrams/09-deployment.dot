@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Build and deployment workflow  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+git [label="Git repo\nGo + React + SQL" fillcolor="#E9F1FC"];
+ci [label="GitHub Actions\nGo race / real DB + UI tests" fillcolor="#E7F5F0"];
+build [label="Docker multi-stage builds\nGo API + Nginx static site" fillcolor="#E7F5F0"];
+compose [label="Docker Compose\nStart db \u2192 api \u2192 web" fillcolor="#FFF2D7"];
+test [label="HTTP acceptance\nSmoke and health" fillcolor="#E7F5F0"];
+clean [label="Local cleanup\nPreserve DB by default" fillcolor="#F0F3F5"];
+git -> ci [label="Push / PR"];
+ci -> build [label="Test job"];
+build -> compose [label="Images"];
+compose -> test [label="Ready"];
+test -> clean [label="Lab complete"];
+}

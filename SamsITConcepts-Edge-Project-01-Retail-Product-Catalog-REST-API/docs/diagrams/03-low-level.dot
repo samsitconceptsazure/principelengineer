@@ -1,0 +1,17 @@
+digraph G { rankdir=TB; bgcolor="white"; pad="0.3"; nodesep=".5"; ranksep=".65"; labelloc="t"; label="Backend component design  |  SamsITConcepts"; fontsize=21; fontname="Arial Bold"; fontcolor="#17394A";
+node [shape=box style="rounded,filled" fontname="Arial" fontsize=13 margin=".2,.15" color="#729495" penwidth=1.3 fontcolor="#183C47"];
+edge [fontname="Arial" fontsize=10 color="#52727C" fontcolor="#294A50" arrowsize=.75];
+main [label="cmd/catalog/main.go\nPool + graceful shutdown" fillcolor="#E9F1FC"];
+router [label="Router + middleware\nRequest ID, logging, recovery" fillcolor="#E7F5F0"];
+handler [label="API handler\nHTTP / strict JSON" fillcolor="#E7F5F0"];
+model [label="Product / Input\nNormalize + validate" fillcolor="#F0F3F5"];
+repo [label="Repository interface\nContext-bound methods" fillcolor="#E7F5F0"];
+pg [label="Postgres implementation\npgxpool / constraints" fillcolor="#FFF2D7"];
+fake [label="Test repository fake\nHandler unit tests" fillcolor="#F0F3F5"];
+main -> router [label="Wire dependency"];
+router -> handler [label="Route"];
+handler -> model [label="Validate / parse"];
+handler -> repo [label="Call"];
+repo -> pg [label="Runtime"];
+repo -> fake [label="Unit tests"];
+}
