@@ -1,0 +1,22 @@
+flowchart TD
+    H["Mac localhost"]
+    WEB["web :8080"]
+    API["api :8084"]
+    DB["db :5432"]
+    N["nats :4222 / monitor 8222"]
+    P["publisher"]
+    W["worker"]
+    PV["pgdata volume"]
+    NV["natsdata volume"]
+    H -->|:3003| WEB
+    H -->|:8084| API
+    H -->|:54332| DB
+    H -->|:4222 / :8222| N
+    WEB -->|proxy| API
+    API -->|SQL| DB
+    P -->|poll| DB
+    P -->|pub| N
+    W -->|pull| N
+    W -->|SQL| DB
+    DB -->|persist| PV
+    N -->|persist| NV

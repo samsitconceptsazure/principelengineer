@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Retail order journey", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+A [label="Retail POS / browser",fillcolor="#FFFFFF"];
+B [label="Submit stable key",fillcolor="#FFFFFF"];
+C [label="Accepted / queued",fillcolor="#FFFFFF"];
+D [label="Async order worker",fillcolor="#FFFFFF"];
+E [label="Completed / stock deducted",fillcolor="#D9EDE9"];
+F [label="Rejected / no deduction",fillcolor="#FFFFFF"];
+G [label="Failed / DLQ",fillcolor="#FFFFFF"];
+H [label="Correct root cause + replay",fillcolor="#FFFFFF"];
+A -> B [label=""];
+B -> C [label="HTTP 202"];
+C -> D [label="durable message"];
+D -> E [label="valid stock"];
+D -> F [label="business rejection"];
+D -> G [label="retry exhausted"];
+G -> H [label="operator"];
+H -> C [label="new generation"];
+}

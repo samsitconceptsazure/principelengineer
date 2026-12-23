@@ -1,0 +1,26 @@
+initialized retail
+initialized retail_test
+--- PASS: TestHTTPValidation (0.00s)
+--- PASS: TestIntent (0.00s)
+--- PASS: TestEnvelope (0.00s)
+--- PASS: TestAuth (0.00s)
+    store_test.go:101: 8 concurrent consumers: map[completed:5 rejected:3]; remaining stock=0
+    store_test.go:128: same event processed concurrently: one effect and one duplicate
+    store_test.go:162: failed event DLQ -> replay generation 2 -> completed; previous event duplicate
+    store_test.go:189: malformed/mismatched messages quarantined without preventing legitimate event
+--- PASS: TestStoreIntegration (0.16s)
+PASS
+PASS: readiness, auth, 12 products, queued -> completed, integer money, stable key, conflict, stock delta, business rejections, input validation
+PASS: transient fault recovered; permanent fault -> failed, durable DLQ, no stock decrement, deliveries 3
+PASS: publisher drained event outbox
+PASS: eight real async HTTP orders, five completed, three rejected, zero remaining stock
+{"stream":"RETAIL_EVENTS","seq":28}
+{"stream":"RETAIL_EVENTS","seq":29}
+PASS: forced duplicate native NATS message had no additional stock effect; invalid version quarantined
+PASS: actual NATS process stopped; API accepted queued order and outbox stayed pending
+PASS: NATS restarted with same JetStream storage; queued order completed and outbox drained
+PASS: worker stopped; published event remained queued for durable consumer
+PASS: worker restart drained durable backlog; repaired DLQ replay completed generation 2, one stock decrement
+{"ack_pending":0,"consumer_pending":0,"delivered":{"consumer_seq":22,"stream_seq":35,"last_active":"2026-12-23T12:54:22.255743114Z"},"redelivered":0,"stream_messages":36}
+PASS: Vite served frontend HTML and proxied authenticated actual Go API catalog
+PASS: forced duplicate consumed and acknowledged by real worker

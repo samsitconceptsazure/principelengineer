@@ -1,0 +1,21 @@
+flowchart TD
+    B["Browser / token in memory"]
+    A["HTTP API / bearer auth"]
+    D["Postgres / local owner"]
+    P["Publisher"]
+    N["Plaintext NATS local bridge"]
+    W["Worker / validate event & DB intent"]
+    X["Invalid HTTP auth"]
+    Q["Invalid message"]
+    R["401 / reject"]
+    L["Quarantine / DLQ"]
+    B -->|same origin| A
+    A -->|parameterized SQL| D
+    P -->|outbox| D
+    P -->|local publish| N
+    N -->|local pull| W
+    W -->|transaction| D
+    X --> A
+    A -->|401| R
+    Q --> W
+    W -->|quarantine| L

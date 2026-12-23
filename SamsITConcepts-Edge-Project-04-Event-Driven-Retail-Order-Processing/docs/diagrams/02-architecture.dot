@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Event-driven retail platform", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+W [label="React / Nginx :3003",fillcolor="#FFFFFF"];
+A [label="Go REST API :8084",fillcolor="#FFFFFF"];
+D [label="PostgreSQL / orders + outbox + inbox + stock",fillcolor="#D9EDE9"];
+P [label="Go outbox publisher",fillcolor="#FFFFFF"];
+N [label="NATS JetStream / RETAIL_EVENTS",fillcolor="#D9EDE9"];
+C [label="Go durable order worker",fillcolor="#FFFFFF"];
+L [label="Dead letters + terminal event outbox",fillcolor="#FFFFFF"];
+W -> A [label="REST JSON"];
+A -> D [label="atomic intent + outbox"];
+P -> D [label="claim / mark published"];
+P -> N [label="publish + broker ACK"];
+N -> C [label="pull / explicit ACK"];
+C -> D [label="atomic stock + order + inbox"];
+C -> L [label="failure or result"];
+L -> D [label="durable records"];
+}

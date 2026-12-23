@@ -1,0 +1,20 @@
+flowchart TD
+    N["Durable created event"]
+    V["Validate envelope and match intent"]
+    I["Check inbox"]
+    T["Atomic processing"]
+    A["Commit then ACK"]
+    R["NAK delayed / retry"]
+    F["Retry budget exhausted / failed + DLQ"]
+    Q["Quarantine invalid envelope"]
+    N -->|pull| V
+    V -->|invalid| Q
+    V -->|valid| I
+    I -->|duplicate| A
+    I -->|new| T
+    T -->|terminal success/rejection| A
+    T -->|temporary failure| R
+    R -->|redeliver| N
+    R -->|application budget exhausted| F
+    F -->|durable DLQ commit| A
+    Q -->|durable quarantine commit| A

@@ -1,0 +1,14 @@
+flowchart TD
+    P["products / PK sku / available >= 0"]
+    O["orders / PK order_key / unique current_event_id"]
+    B["outbox / PK event_id / published_at"]
+    I["inbox / PK event_id / outcome"]
+    D["dead_letters / PK dead_id"]
+    T["Consumer transaction"]
+    O -->|intent + result events| B
+    O -->|FK order_key| I
+    T -->|lock / decrement| P
+    T -->|lock / terminal| O
+    T -->|unique dedup| I
+    T -->|output| B
+    T -->|exhausted retry| D

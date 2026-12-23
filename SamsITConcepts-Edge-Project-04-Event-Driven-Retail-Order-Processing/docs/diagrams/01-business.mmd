@@ -1,0 +1,17 @@
+flowchart TD
+    A["Retail POS / browser"]
+    B["Submit stable key"]
+    C["Accepted / queued"]
+    D["Async order worker"]
+    E["Completed / stock deducted"]
+    F["Rejected / no deduction"]
+    G["Failed / DLQ"]
+    H["Correct root cause + replay"]
+    A --> B
+    B -->|HTTP 202| C
+    C -->|durable message| D
+    D -->|valid stock| E
+    D -->|business rejection| F
+    D -->|retry exhausted| G
+    G -->|operator| H
+    H -->|new generation| C

@@ -1,0 +1,16 @@
+flowchart TD
+    P["Outbox publisher"]
+    S["RETAIL_EVENTS / file stream / 7 days"]
+    C["retail.order.created"]
+    R["retail.order.completed"]
+    J["retail.order.rejected"]
+    F["retail.order.failed"]
+    D["retail.order.dlq"]
+    W["RETAIL_ORDER_WORKER / durable pull"]
+    P -->|Nats-Msg-Id| S
+    S -->|subject| C
+    S -->|subject| R
+    S -->|subject| J
+    S -->|subject| F
+    S -->|subject| D
+    C -->|filtered created only| W

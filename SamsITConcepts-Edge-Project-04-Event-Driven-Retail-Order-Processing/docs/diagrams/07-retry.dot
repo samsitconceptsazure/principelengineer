@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Delivery, acknowledgement and retry", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+N [label="Durable created event",fillcolor="#FFFFFF"];
+V [label="Validate envelope and match intent",fillcolor="#FFFFFF"];
+I [label="Check inbox",fillcolor="#FFFFFF"];
+T [label="Atomic processing",fillcolor="#FFFFFF"];
+A [label="Commit then ACK",fillcolor="#D9EDE9"];
+R [label="NAK delayed / retry",fillcolor="#FFFFFF"];
+F [label="Retry budget exhausted / failed + DLQ",fillcolor="#FFFFFF"];
+Q [label="Quarantine invalid envelope",fillcolor="#FFFFFF"];
+N -> V [label="pull"];
+V -> Q [label="invalid"];
+V -> I [label="valid"];
+I -> A [label="duplicate"];
+I -> T [label="new"];
+T -> A [label="terminal success/rejection"];
+T -> R [label="temporary failure"];
+R -> N [label="redeliver"];
+R -> F [label="application budget exhausted"];
+F -> A [label="durable DLQ commit"];
+Q -> A [label="durable quarantine commit"];
+}

@@ -1,0 +1,17 @@
+flowchart TD
+    A["POST intent"]
+    T["SQL transaction"]
+    O["orders / queued"]
+    B["outbox / pending"]
+    P["Publisher claims row"]
+    N["JetStream pub ACK"]
+    M["Mark published_at + commit"]
+    R["Rollback / retry stable event ID"]
+    A --> T
+    T -->|insert| O
+    T -->|insert same commit| B
+    B -->|FOR UPDATE SKIP LOCKED| P
+    P -->|bounded publish| N
+    N -->|acknowledged| M
+    N -->|failure / ACK gap| R
+    R -->|same event ID| P

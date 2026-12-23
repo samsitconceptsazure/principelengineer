@@ -1,0 +1,574 @@
+openapi: 3.0.3
+info:
+  title: SamsITConcepts Edge Project 04
+  version: 1.0.0
+  description: Local event-driven retail API. HTTP 202 is durable queued intent, not
+    completed processing.
+servers:
+- url: http://127.0.0.1:8084
+security:
+- BearerAuth: []
+paths:
+  /api/v1/products:
+    get:
+      summary: List synthetic products
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/orders:
+    get:
+      summary: List latest 100 orders
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - queued
+          - completed
+          - rejected
+          - failed
+    post:
+      summary: Create or safely repeat order
+      responses:
+        '202':
+          description: Accepted; queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '200':
+          description: Identical order already terminal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Intent'
+            example:
+              order_key: sample-order-01
+              sku: QA-LOAD
+              quantity: 2
+  /api/v1/orders/{key}:
+    get:
+      summary: Read durable order state
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters: &id001
+      - name: key
+        in: path
+        required: true
+        schema: &id002
+          type: string
+          pattern: ^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$
+  /api/v1/orders/{key}/replay:
+    post:
+      summary: Replay failed order after repair, creating new generation
+      responses:
+        '202':
+          description: Accepted; queued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters: *id001
+  /api/v1/events:
+    get:
+      summary: List latest 100 durable outbox rows
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EventRow'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/dead-letters:
+    get:
+      summary: List latest 100 dead letters
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeadLetter'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/overview:
+    get:
+      summary: Database status counts; not native broker lag
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+        '400':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Request or processing error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /healthz:
+    get:
+      summary: Process liveness
+      security: []
+      responses:
+        '200':
+          description: Up
+  /readyz:
+    get:
+      summary: DB acceptance readiness (broker deliberately independent)
+      security: []
+      responses:
+        '200':
+          description: Database ready
+        '503':
+          description: Database down
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Intent:
+      type: object
+      properties:
+        order_key: *id002
+        sku: &id003
+          type: string
+          pattern: ^[A-Z0-9][A-Z0-9_-]{2,31}$
+        quantity: &id004
+          type: integer
+          minimum: 1
+          maximum: 1000
+      required:
+      - order_key
+      - sku
+      - quantity
+      additionalProperties: false
+    Product:
+      type: object
+      properties:
+        sku: *id003
+        name:
+          type: string
+        category:
+          type: string
+        price_minor: &id005
+          type: integer
+          format: int64
+          minimum: 0
+          description: Integer INR minor units (paise)
+        available:
+          type: integer
+          minimum: 0
+        active:
+          type: boolean
+      required:
+      - sku
+      - name
+      - category
+      - price_minor
+      - available
+      - active
+    Order:
+      type: object
+      properties:
+        order_key: *id002
+        sku: *id003
+        quantity: *id004
+        status:
+          type: string
+          enum:
+          - queued
+          - completed
+          - rejected
+          - failed
+        reason:
+          type: string
+        unit_price_minor: *id005
+        total_minor: *id005
+        current_event_id: &id006
+          type: string
+          pattern: ^[a-f0-9]{32}$
+        generation:
+          type: integer
+          minimum: 1
+        request_id: *id006
+        created_at: &id007
+          type: string
+          format: date-time
+        updated_at: *id007
+      required:
+      - order_key
+      - sku
+      - quantity
+      - status
+      - reason
+      - unit_price_minor
+      - total_minor
+      - current_event_id
+      - generation
+      - request_id
+      - created_at
+      - updated_at
+    EventRow:
+      type: object
+      properties:
+        event_id: *id006
+        event_type:
+          type: string
+        order_key:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true
+        created_at: *id007
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - event_id
+      - event_type
+      - order_key
+      - payload
+      - created_at
+      - published_at
+    DeadLetter:
+      type: object
+      properties:
+        dead_id:
+          type: string
+        event_id:
+          type: string
+        order_key:
+          type: string
+        reason:
+          type: string
+        deliveries:
+          type: integer
+          format: int64
+          minimum: 1
+        created_at: *id007
+      required:
+      - dead_id
+      - event_id
+      - order_key
+      - reason
+      - deliveries
+      - created_at
+    Overview:
+      type: object
+      properties:
+        queued:
+          type: integer
+          format: int64
+          minimum: 0
+        completed:
+          type: integer
+          format: int64
+          minimum: 0
+        rejected:
+          type: integer
+          format: int64
+          minimum: 0
+        failed:
+          type: integer
+          format: int64
+          minimum: 0
+        outbox_pending:
+          type: integer
+          format: int64
+          minimum: 0
+        outbox_published:
+          type: integer
+          format: int64
+          minimum: 0
+        inbox_processed:
+          type: integer
+          format: int64
+          minimum: 0
+        dead_letters:
+          type: integer
+          format: int64
+          minimum: 0
+      required:
+      - queued
+      - completed
+      - rejected
+      - failed
+      - outbox_pending
+      - outbox_published
+      - inbox_processed
+      - dead_letters
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+      - error

@@ -1,0 +1,22 @@
+flowchart TD
+    A["Order queued / outbox pending"]
+    B["Broker unavailable"]
+    C["Broker restored"]
+    D["Created event published"]
+    E["Worker unavailable"]
+    F["Worker restored / drains"]
+    G["Completed"]
+    H["Failed / DLQ"]
+    I["Repair fault + POST replay"]
+    J["New generation + event ID"]
+    A -->|publish fails| B
+    B -->|restart same storage| C
+    C -->|retry same ID| D
+    D -->|consumer stopped| E
+    E -->|restart durable| F
+    D -->|normal| F
+    F -->|success| G
+    F -->|retry exhausted| H
+    H -->|operator| I
+    I -->|atomic| J
+    J -->|new event| A

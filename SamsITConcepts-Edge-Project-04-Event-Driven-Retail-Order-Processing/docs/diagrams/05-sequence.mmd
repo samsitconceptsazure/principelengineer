@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant B as Browser
+    participant A as API
+    participant D as PostgreSQL
+    participant P as Publisher
+    participant N as JetStream
+    participant W as Worker
+    B->>A: POST stable order key
+    A->>D: Commit queued order and outbox
+    D-->>A: Durable order
+    A-->>B: HTTP 202 queued
+    P->>D: Claim pending outbox
+    P->>N: Publish created event
+    N-->>P: Broker pub ACK
+    P->>D: Mark published and commit
+    W->>N: Pull durable message
+    N-->>W: Deliver event
+    W->>D: Commit inbox, inventory, order, output
+    W-->>N: ACK after commit
+    B->>A: GET order by stable key
+    A->>D: Read state
+    D-->>A: Completed or rejected or failed
+    A-->>B: HTTP 200 order state

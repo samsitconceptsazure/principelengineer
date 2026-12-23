@@ -1,0 +1,16 @@
+flowchart TD
+    W["React / Nginx :3003"]
+    A["Go REST API :8084"]
+    D["PostgreSQL / orders + outbox + inbox + stock"]
+    P["Go outbox publisher"]
+    N["NATS JetStream / RETAIL_EVENTS"]
+    C["Go durable order worker"]
+    L["Dead letters + terminal event outbox"]
+    W -->|REST JSON| A
+    A -->|atomic intent + outbox| D
+    P -->|claim / mark published| D
+    P -->|publish + broker ACK| N
+    N -->|pull / explicit ACK| C
+    C -->|atomic stock + order + inbox| D
+    C -->|failure or result| L
+    L -->|durable records| D

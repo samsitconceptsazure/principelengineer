@@ -1,0 +1,1 @@
+{"sku": "QA-LOAD", "status": "queued", "version": 1, "event_id": "29ba85a88c00a9e34606bf5865351d52", "quantity": 2, "order_key": "smoke-73fdbbec5ef54f18839b28a4c60c340c", "event_type": "retail.order.created", "generation": 1, "request_id": "568e678746ca30ce63f67affddcf8caa", "occurred_at": "2026-12-23T12:54:05.174730392Z"}

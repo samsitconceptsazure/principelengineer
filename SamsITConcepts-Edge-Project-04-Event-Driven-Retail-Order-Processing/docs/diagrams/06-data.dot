@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Database invariants", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+P [label="products / PK sku / available >= 0",fillcolor="#FFFFFF"];
+O [label="orders / PK order_key / unique current_event_id",fillcolor="#FFFFFF"];
+B [label="outbox / PK event_id / published_at",fillcolor="#FFFFFF"];
+I [label="inbox / PK event_id / outcome",fillcolor="#FFFFFF"];
+D [label="dead_letters / PK dead_id",fillcolor="#FFFFFF"];
+T [label="Consumer transaction",fillcolor="#FFFFFF"];
+O -> B [label="intent + result events"];
+O -> I [label="FK order_key"];
+T -> P [label="lock / decrement"];
+T -> O [label="lock / terminal"];
+T -> I [label="unique dedup"];
+T -> B [label="output"];
+T -> D [label="exhausted retry"];
+}

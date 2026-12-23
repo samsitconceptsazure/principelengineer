@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Docker Compose processes and persistence", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+H [label="Mac localhost",fillcolor="#FFFFFF"];
+WEB [label="web :8080",fillcolor="#FFFFFF"];
+API [label="api :8084",fillcolor="#FFFFFF"];
+DB [label="db :5432",fillcolor="#FFFFFF"];
+N [label="nats :4222 / monitor 8222",fillcolor="#FFFFFF"];
+P [label="publisher",fillcolor="#FFFFFF"];
+W [label="worker",fillcolor="#FFFFFF"];
+PV [label="pgdata volume",fillcolor="#D9EDE9"];
+NV [label="natsdata volume",fillcolor="#D9EDE9"];
+H -> WEB [label=":3003"];
+H -> API [label=":8084"];
+H -> DB [label=":54332"];
+H -> N [label=":4222 / :8222"];
+WEB -> API [label="proxy"];
+API -> DB [label="SQL"];
+P -> DB [label="poll"];
+P -> N [label="pub"];
+W -> N [label="pull"];
+W -> DB [label="SQL"];
+DB -> PV [label="persist"];
+N -> NV [label="persist"];
+}

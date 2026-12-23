@@ -1,0 +1,86 @@
+x-go-service: &go-service
+  image: samsit-edge-p04:local
+  build: ./backend
+  restart: unless-stopped
+  stop_grace_period: 15s
+  environment: &database-env
+    DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD:?copy .env.example to .env}@db:5432/retail?sslmode=disable
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      POSTGRES_DB: retail
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports: ["127.0.0.1:${DB_PORT:-54332}:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d retail"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  nats:
+    image: nats:2.10.26-alpine
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    volumes:
+      - natsdata:/data
+    ports:
+      - "127.0.0.1:${NATS_PORT:-4222}:4222"
+      - "127.0.0.1:${NATS_MONITOR_PORT:-8222}:8222"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8222/healthz"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *go-service
+    command: ["api"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *database-env
+      LISTEN_ADDR: 0.0.0.0:8084
+      API_TOKEN: ${API_TOKEN:?copy .env.example to .env}
+    ports: ["127.0.0.1:${API_PORT:-8084}:8084"]
+    healthcheck:
+      test: ["CMD", "retail", "check"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+  publisher:
+    <<: *go-service
+    command: ["publisher"]
+    depends_on:
+      db: {condition: service_healthy}
+      nats: {condition: service_healthy}
+    environment:
+      <<: *database-env
+      NATS_URL: nats://nats:4222
+  worker:
+    <<: *go-service
+    command: ["worker"]
+    depends_on:
+      db: {condition: service_healthy}
+      nats: {condition: service_healthy}
+    environment:
+      <<: *database-env
+      NATS_URL: nats://nats:4222
+      LAB_TRANSIENT_SKU: ${LAB_TRANSIENT_SKU-QA-RETRY}
+      LAB_TRANSIENT_ATTEMPTS: ${LAB_TRANSIENT_ATTEMPTS:-2}
+      LAB_PERMANENT_SKU: ${LAB_PERMANENT_SKU-QA-DLQ}
+      LAB_MAX_ATTEMPTS: ${LAB_MAX_ATTEMPTS:-3}
+  web:
+    build: ./frontend
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:${WEB_PORT:-3003}:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:
+  natsdata:

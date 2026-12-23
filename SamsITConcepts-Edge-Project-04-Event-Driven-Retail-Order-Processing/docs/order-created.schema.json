@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Retail Order Created v1",
+  "description": "Additive unknown fields allowed; normalized ASCII SKU/key. Invalid version quarantined.",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "event_type": {
+      "type": "string",
+      "const": "retail.order.created"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "order_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$"
+    },
+    "sku": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{2,31}$"
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "status": {
+      "type": "string",
+      "const": "queued"
+    },
+    "reason": {
+      "type": "string",
+      "const": ""
+    },
+    "total_minor": {
+      "type": "integer",
+      "const": 0
+    },
+    "source_event_id": {
+      "type": "string",
+      "const": ""
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "version",
+    "occurred_at",
+    "order_key",
+    "sku",
+    "quantity",
+    "generation",
+    "request_id",
+    "status"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Transactional outbox and publish boundary", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+A [label="POST intent",fillcolor="#FFFFFF"];
+T [label="SQL transaction",fillcolor="#FFFFFF"];
+O [label="orders / queued",fillcolor="#FFFFFF"];
+B [label="outbox / pending",fillcolor="#FFFFFF"];
+P [label="Publisher claims row",fillcolor="#FFFFFF"];
+N [label="JetStream pub ACK",fillcolor="#D9EDE9"];
+M [label="Mark published_at + commit",fillcolor="#FFFFFF"];
+R [label="Rollback / retry stable event ID",fillcolor="#D9EDE9"];
+A -> T [label=""];
+T -> O [label="insert"];
+T -> B [label="insert same commit"];
+B -> P [label="FOR UPDATE SKIP LOCKED"];
+P -> N [label="bounded publish"];
+N -> M [label="acknowledged"];
+N -> R [label="failure / ACK gap"];
+R -> P [label="same event ID"];
+}

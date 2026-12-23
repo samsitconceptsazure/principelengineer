@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Outage recovery and corrected replay", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+A [label="Order queued / outbox pending",fillcolor="#FFFFFF"];
+B [label="Broker unavailable",fillcolor="#FFFFFF"];
+C [label="Broker restored",fillcolor="#FFFFFF"];
+D [label="Created event published",fillcolor="#FFFFFF"];
+E [label="Worker unavailable",fillcolor="#FFFFFF"];
+F [label="Worker restored / drains",fillcolor="#FFFFFF"];
+G [label="Completed",fillcolor="#D9EDE9"];
+H [label="Failed / DLQ",fillcolor="#FFFFFF"];
+I [label="Repair fault + POST replay",fillcolor="#FFFFFF"];
+J [label="New generation + event ID",fillcolor="#FFFFFF"];
+A -> B [label="publish fails"];
+B -> C [label="restart same storage"];
+C -> D [label="retry same ID"];
+D -> E [label="consumer stopped"];
+E -> F [label="restart durable"];
+D -> F [label="normal"];
+F -> G [label="success"];
+F -> H [label="retry exhausted"];
+H -> I [label="operator"];
+I -> J [label="atomic"];
+J -> A [label="new event"];
+}

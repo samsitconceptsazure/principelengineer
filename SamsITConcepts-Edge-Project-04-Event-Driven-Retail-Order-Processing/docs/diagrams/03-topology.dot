@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#F1F5F8", pad="0.35", nodesep="0.43", ranksep="0.62", labelloc=t, label="Subjects and durable consumer", fontname="Arial", fontsize=22, fontcolor="#16354D"];
+node [shape=box, style="rounded,filled", color="#8CA9B7", fillcolor="#FFFFFF", fontname="Arial", fontsize=13, fontcolor="#16354D", margin="0.21,0.14"];
+edge [color="#267B83",fontname="Arial",fontsize=10,fontcolor="#345B70",arrowsize=0.7];
+P [label="Outbox publisher",fillcolor="#FFFFFF"];
+S [label="RETAIL_EVENTS / file stream / 7 days",fillcolor="#FFFFFF"];
+C [label="retail.order.created",fillcolor="#FFFFFF"];
+R [label="retail.order.completed",fillcolor="#D9EDE9"];
+J [label="retail.order.rejected",fillcolor="#FFFFFF"];
+F [label="retail.order.failed",fillcolor="#FFFFFF"];
+D [label="retail.order.dlq",fillcolor="#FFFFFF"];
+W [label="RETAIL_ORDER_WORKER / durable pull",fillcolor="#FFFFFF"];
+P -> S [label="Nats-Msg-Id"];
+S -> C [label="subject"];
+S -> R [label="subject"];
+S -> J [label="subject"];
+S -> F [label="subject"];
+S -> D [label="subject"];
+C -> W [label="filtered created only"];
+}
