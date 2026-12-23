@@ -1,0 +1,20 @@
+flowchart TD
+N0["Web"]
+N1["Frontend network"]
+N2["Gateway"]
+N3["Services network internal"]
+N4["Catalog A"]
+N5["Catalog B"]
+N6["Data network internal"]
+N7["DB"]
+N8["Debug toolbox"]
+N9["One chosen network"]
+N0 -->|only member path| N1
+N1 -->|dual-homed| N2
+N2 -->|member| N3
+N3 -->|member| N4
+N3 -->|member| N5
+N4 -->|member| N6
+N5 -->|member| N6
+N6 -->|only data| N7
+N8 -->|scoped| N9

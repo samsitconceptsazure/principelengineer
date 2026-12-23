@@ -1,0 +1,21 @@
+flowchart TD
+N0["Local CA key"]
+N1["Catalog A leaf cert"]
+N2["Catalog B leaf cert"]
+N3["Web leaf cert"]
+N4["CA public certificate"]
+N5["Gateway trust pool"]
+N6["TLS catalog-a"]
+N7["TLS catalog-b"]
+N8["Wrong hostname"]
+N9["Verification rejected"]
+N10["Catalog leaf certs"]
+N11["TLS server identity"]
+N0 -->|sign| N1
+N0 -->|sign| N2
+N0 -->|sign| N3
+N4 -->|mount| N5
+N5 -->|verify chain + SAN| N6
+N5 -->|verify chain + SAN| N7
+N8 -->|no insecure fallback| N9
+N10 -->|read-only mount| N11

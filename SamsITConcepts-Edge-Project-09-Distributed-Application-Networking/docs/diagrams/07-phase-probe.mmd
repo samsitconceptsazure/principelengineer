@@ -1,0 +1,20 @@
+flowchart TD
+N0["Fixed replica target"]
+N1["DNS lookup"]
+N2["TCP connect"]
+N3["TLS validate"]
+N4["HTTP readiness"]
+N5["Ready"]
+N6["Dependency failure"]
+N7["DNS failure"]
+N8["TCP failure"]
+N9["TLS error"]
+N0 -->|400ms cap| N1
+N1 -->|400ms cap| N2
+N2 -->|450ms cap| N3
+N3 -->|900ms cap| N4
+N4 -->|HTTP 200| N5
+N4 -->|HTTP 503| N6
+N1 -->|stop| N7
+N2 -->|stop| N8
+N3 -->|stop| N9

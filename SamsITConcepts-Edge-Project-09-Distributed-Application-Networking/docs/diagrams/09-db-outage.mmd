@@ -1,0 +1,18 @@
+flowchart TD
+N0["Both catalogs ready"]
+N1["Stop PostgreSQL"]
+N2["DNS and TCP still pass"]
+N3["TLS verified"]
+N4["HTTP readiness 503"]
+N5["Gateway 503"]
+N6["Gateway liveness 200"]
+N7["Start PostgreSQL"]
+N8["Both ready / same 15 products"]
+N0 -->|fault| N1
+N1 -->|service alive| N2
+N2 -->|transport good| N3
+N3 -->|SQL dependency down| N4
+N4 -->|no catalog available| N5
+N4 -->|process alive| N6
+N5 -->|restore| N7
+N7 -->|verify| N8

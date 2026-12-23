@@ -1,0 +1,14 @@
+flowchart TD
+N0["Gateway namespace"]
+N1["Docker embedded DNS"]
+N2["Dynamic container IP"]
+N3["TCP :8443"]
+N4["TLS handshake"]
+N5["DNS failure"]
+N6["Refused / timeout"]
+N0 -->|lookup catalog-a| N1
+N1 -->|answer| N2
+N2 -->|connect| N3
+N3 -->|listener reached| N4
+N1 -->|missing name| N5
+N3 -->|unreachable| N6

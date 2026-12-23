@@ -1,0 +1,18 @@
+flowchart TD
+N0["Checkout"]
+N1["Go and React tests"]
+N2["Generate local certificates"]
+N3["Compose up"]
+N4["Isolated DB integration"]
+N5["HTTP, DNS, TCP, TLS smoke"]
+N6["Network partition"]
+N7["Replica and DB stop/start"]
+N8["Cleanup project"]
+N0 -->|unit| N1
+N1 -->|no secrets stored| N2
+N2 -->|real deploy| N3
+N3 -->|race| N4
+N4 -->|verify| N5
+N5 -->|recreate| N6
+N6 -->|recovery| N7
+N7 -->|always| N8

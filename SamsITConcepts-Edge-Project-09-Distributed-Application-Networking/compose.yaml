@@ -1,0 +1,147 @@
+x-catalog: &catalog
+  image: samsit-edge-p09-go:1.0.0
+  build: {context: ./backend, target: runtime}
+  command: ["catalog"]
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [services, data]
+  mem_limit: 192m
+  cpus: 0.5
+  pids_limit: 100
+  depends_on:
+    db: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "/retail", "check"]
+    interval: 3s
+    timeout: 4s
+    retries: 20
+  stop_grace_period: 10s
+x-catalog-env: &catalog-env
+  DATABASE_URL: postgres://retail:${POSTGRES_PASSWORD:?copy .env.example}@db:5432/retail_lab?sslmode=disable
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set internal token}
+  LISTEN_ADDR: 0.0.0.0:8443
+  TLS_CERT: /run/tls.crt
+  TLS_KEY: /run/tls.key
+  CA_FILE: /run/ca.crt
+  HEALTH_URL: https://localhost:8443/readyz
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: retail
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example}
+      POSTGRES_DB: retail_lab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks: [data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U retail -d retail_lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  catalog-a:
+    <<: *catalog
+    environment:
+      <<: *catalog-env
+      INSTANCE: catalog-a
+    volumes:
+      - ./certs/catalog-a.crt:/run/tls.crt:ro
+      - ./certs/catalog-a.key:/run/tls.key:ro
+      - ./certs/ca.crt:/run/ca.crt:ro
+  catalog-b:
+    <<: *catalog
+    environment:
+      <<: *catalog-env
+      INSTANCE: catalog-b
+    volumes:
+      - ./certs/catalog-b.crt:/run/tls.crt:ro
+      - ./certs/catalog-b.key:/run/tls.key:ro
+      - ./certs/ca.crt:/run/ca.crt:ro
+  gateway:
+    image: samsit-edge-p09-go:1.0.0
+    build: {context: ./backend, target: runtime}
+    command: ["gateway"]
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      API_TOKEN: ${API_TOKEN:?set API token}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set internal token}
+      CATALOG_A_URL: https://catalog-a:8443
+      CATALOG_B_URL: https://catalog-b:8443
+      CA_FILE: /run/ca.crt
+      LISTEN_ADDR: 0.0.0.0:8080
+      HEALTH_URL: http://127.0.0.1:8080/readyz
+    volumes:
+      - ./certs/ca.crt:/run/ca.crt:ro
+    networks: [frontend, services]
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 100
+    depends_on:
+      catalog-a: {condition: service_started}
+      catalog-b: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "/retail", "check"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  web:
+    build: ./frontend
+    user: "101:101"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:3008:8080"
+      - "127.0.0.1:3449:8443"
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+    volumes:
+      - ./certs/web.crt:/run/tls.crt:ro
+      - ./certs/web.key:/run/tls.key:ro
+    networks: [frontend]
+    depends_on:
+      gateway: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  integration:
+    profiles: [test]
+    build: {context: ./backend, target: test}
+    networks: [data]
+    environment:
+      GOTOOLCHAIN: local
+      GOPROXY: "off"
+  debug-front:
+    profiles: [debug]
+    build: ./toolbox
+    networks: [frontend]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  debug-services:
+    profiles: [debug]
+    build: ./toolbox
+    networks: [services]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./certs/ca.crt:/run/ca.crt:ro
+  debug-data:
+    profiles: [debug]
+    build: ./toolbox
+    networks: [data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+networks:
+  frontend: {}
+  services: {internal: true}
+  data: {internal: true}
+volumes:
+  pgdata:

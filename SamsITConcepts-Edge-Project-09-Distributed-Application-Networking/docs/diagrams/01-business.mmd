@@ -1,0 +1,18 @@
+flowchart TD
+N0["Retail operator"]
+N1["React network console"]
+N2["Go gateway"]
+N3["Catalog A"]
+N4["Catalog B"]
+N5["15 synthetic products"]
+N6["Operator results"]
+N7["Both replicas fail"]
+N8["503 empty items"]
+N0 -->|GET catalog| N1
+N1 -->|auth| N2
+N2 -->|verified TLS| N3
+N2 -->|verified TLS| N4
+N3 -->|SQL| N5
+N4 -->|SQL| N5
+N5 -->|served_by| N6
+N7 -->|no fabricated data| N8

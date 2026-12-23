@@ -1,0 +1,30 @@
+{"time":"2026-12-23T17:53:43.687784527Z","level":"INFO","msg":"graceful_shutdown","address":"127.0.0.1:8444"}
+{"time":"2026-12-23T17:55:24.034673993Z","level":"INFO","msg":"started","address":"127.0.0.1:8444","tls":true}
+{"time":"2026-12-23T17:55:25.257630495Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"be1a4203e897d5c890109676e9bb59c8","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":8}
+{"time":"2026-12-23T17:55:25.277878502Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"5e9bbb284dfee8138a87131f4c5985bb","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:25.29399067Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"1b47d6a7b97f82e7be69e9251c2f6b80","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:25.31269389Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"720a6d737956cc86db44171667c602a8","route":"GET /readyz","method":"GET","status":200,"elapsed_ms":3}
+{"time":"2026-12-23T17:55:25.593223293Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"1eaa196b2286d5650bb64ec31dd906c5","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:25.602660316Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"2d7a5a86758f840e2e7cc7c793dd2884","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:25.612147303Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"83e208fc50c29915b746f186519cc71a","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:25.618198986Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"5f06a442d8ceeda9398ab2d180af6a5e","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:25.631787697Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"71346a663944e137dccb7646eb503a9a","route":"GET /readyz","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:25.646522407Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"dbe03b96b83e79d158ede26aea419c92","route":"GET /readyz","method":"GET","status":200,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:25.669618451Z","level":"INFO","msg":"graceful_shutdown","address":"127.0.0.1:8444"}
+{"time":"2026-12-23T17:55:25.923449218Z","level":"INFO","msg":"started","address":"127.0.0.1:8444","tls":true}
+{"time":"2026-12-23T17:55:27.185925595Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"a0c5819aec54faae1fb6c1ddb34385da","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":11}
+{"time":"2026-12-23T17:55:27.210301063Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"a1a70abce3d62bc4b67ecc7eaa32d6bf","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:27.226203118Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"ffb0c8d79dff842de671573529b40069","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:27.247351606Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"d5947f86a074aa43a8a00bd4a28ff574","route":"GET /readyz","method":"GET","status":200,"elapsed_ms":2}
+{"time":"2026-12-23T17:55:27.404156409Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"ed8172cf223b7da47b3ebf72f84f7d91","route":"GET /readyz","method":"GET","status":503,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:27.414118137Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"dd02f7c048179286d9f47844fed82c5a","route":"GET /internal/catalog","method":"GET","status":503,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:27.435105189Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"4bb131606ad242511bd5ba9c0145fdce","route":"GET /readyz","method":"GET","status":503,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:29.655356914Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"c3a35fcfdf986319b0ce3925639c0d69","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":11}
+{"time":"2026-12-23T17:55:29.666732153Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"c25e3461215138c2a82c395ea90ca183","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":1}
+{"time":"2026-12-23T17:55:29.672925865Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"8122b9a3d5349c0794eaab108f9d56a4","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:29.688597384Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"ff695faec0af92690ee964bba126ab30","route":"GET /readyz","method":"GET","status":200,"elapsed_ms":2}
+{"time":"2026-12-23T17:55:31.477310913Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"7b8a529684c122926288298162a23c9b","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":6}
+{"time":"2026-12-23T17:55:31.530173912Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"86c3a6066ac498c44483577f06f8cf10","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":3}
+{"time":"2026-12-23T17:55:31.563198483Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"d5a97f5649f783f109035ef11b8f1775","route":"GET /internal/catalog","method":"GET","status":200,"elapsed_ms":2}
+{"time":"2026-12-23T17:55:31.58989057Z","level":"INFO","msg":"http_request","role":"catalog-b","request_id":"3f6b524adf169a61505b15322956f261","route":"GET /readyz","method":"GET","status":200,"elapsed_ms":0}
+{"time":"2026-12-23T17:55:31.632986266Z","level":"INFO","msg":"graceful_shutdown","address":"127.0.0.1:8444"}

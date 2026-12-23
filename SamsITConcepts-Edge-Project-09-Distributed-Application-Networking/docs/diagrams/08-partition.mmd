@@ -1,0 +1,14 @@
+flowchart TD
+N0["Healthy both"]
+N1["Disconnect A from services network"]
+N2["Gateway cannot reach A"]
+N3["Try B"]
+N4["15 real products"]
+N5["Recreate A"]
+N6["Both probes ready"]
+N0 -->|fault| N1
+N1 -->|DNS / TCP| N2
+N2 -->|bounded fallback| N3
+N3 -->|still available| N4
+N1 -->|restore aliases| N5
+N5 -->|verify| N6

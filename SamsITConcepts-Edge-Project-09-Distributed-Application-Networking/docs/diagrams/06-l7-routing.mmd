@@ -1,0 +1,20 @@
+flowchart TD
+N0["Request 1"]
+N1["Catalog A"]
+N2["Request 2"]
+N3["Catalog B"]
+N4["HTTP 200 result"]
+N5["Transport or 503"]
+N6["Try Catalog B once"]
+N7["HTTP 503"]
+N8["Upstream 401"]
+N9["HTTP 502 no retry"]
+N0 -->|start A| N1
+N2 -->|start B| N3
+N1 -->|success| N4
+N3 -->|success| N4
+N1 -->|fail| N5
+N5 -->|bounded| N6
+N6 -->|success| N4
+N6 -->|failed both| N7
+N8 -->|noneligible| N9

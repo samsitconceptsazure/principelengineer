@@ -1,0 +1,159 @@
+go version go1.24.11 linux/amd64
+=== RUN   TestRoundRobin
+--- PASS: TestRoundRobin (0.06s)
+=== RUN   TestFailover
+--- PASS: TestFailover (0.04s)
+=== RUN   TestDoubleFailure
+--- PASS: TestDoubleFailure (0.04s)
+=== RUN   TestNoRetryAuth
+--- PASS: TestNoRetryAuth (0.02s)
+=== RUN   TestTLSVerification
+2026/12/23 17:55:22 http: TLS handshake error from 127.0.0.1:43912: remote error: tls: bad certificate
+2026/12/23 17:55:22 http: TLS handshake error from 127.0.0.1:54904: remote error: tls: bad certificate
+--- PASS: TestTLSVerification (0.03s)
+=== RUN   TestAPIAuth
+2026/12/23 17:55:22 INFO http_request role=gateway request_id=8c16d3e7394faf5287b74ec1bc846fac route="" method=GET status=401 elapsed_ms=0
+2026/12/23 17:55:22 INFO http_request role=gateway request_id=6c7268ac7069f5962f9596bcb7e0368c route="" method=GET status=401 elapsed_ms=0
+--- PASS: TestAPIAuth (0.01s)
+=== RUN   TestRealDatabase
+2026/12/23 17:55:22 INFO http_request role=catalog-a request_id=3c8e64b2622b94076ccb908a232c015d route="GET /internal/catalog" method=GET status=200 elapsed_ms=10
+--- PASS: TestRealDatabase (0.01s)
+PASS
+ok  	github.com/samsitconcepts/edge-networking-lab/cmd/retail	1.245s
+PASS: six real alternating catalog responses (3 each), identical 15 products; DNS, TCP, TLS and HTTP readiness; auth
+[
+  {
+    "target": "catalog-a",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 1,
+    "tls_ms": 11,
+    "http_ms": 2,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  },
+  {
+    "target": "catalog-b",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 1,
+    "tls_ms": 11,
+    "http_ms": 4,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  }
+]
+{"instance":"catalog-a","status":"UP"}
+curl: (60) SSL: no alternative certificate subject name matches target ipv4 address '127.0.0.1'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+PASS: actual trusted TLS and wrong SAN rejection
+PASS: actual catalog A process stopped; TCP probe failed; B serves all reads; failover attempts recorded
+PASS: both processes stopped; bounded 503, no fabricated rows; liveness UP
+PASS: six real alternating catalog responses (3 each), identical 15 products; DNS, TCP, TLS and HTTP readiness; auth
+[
+  {
+    "target": "catalog-a",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 1,
+    "tls_ms": 2,
+    "http_ms": 1,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  },
+  {
+    "target": "catalog-b",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 1,
+    "tls_ms": 7,
+    "http_ms": 2,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  }
+]
+PASS: actual DB shutdown; DNS/TCP/TLS succeed; HTTP readiness 503 for both
+PASS: six real alternating catalog responses (3 each), identical 15 products; DNS, TCP, TLS and HTTP readiness; auth
+[
+  {
+    "target": "catalog-a",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 1,
+    "tls_ms": 5,
+    "http_ms": 1,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  },
+  {
+    "target": "catalog-b",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 1,
+    "tls_ms": 10,
+    "http_ms": 2,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  }
+]
+PASS: six real alternating catalog responses (3 each), identical 15 products; DNS, TCP, TLS and HTTP readiness; auth
+[
+  {
+    "target": "catalog-a",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 3,
+    "tls_ms": 15,
+    "http_ms": 4,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  },
+  {
+    "target": "catalog-b",
+    "addresses": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "dns_ms": 0,
+    "tcp_ms": 3,
+    "tls_ms": 14,
+    "http_ms": 2,
+    "tls_version": "TLS 1.3",
+    "http_status": 200,
+    "stage": "ready"
+  }
+]
+PASS: Vite proxied real gateway/TLS replicas/PostgreSQL
+PASS: graceful shutdown of gateway and both catalogs

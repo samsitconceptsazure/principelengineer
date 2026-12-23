@@ -1,0 +1,17 @@
+flowchart TD
+N0["Mac localhost 3008 / 3449"]
+N1["React / Nginx"]
+N2["Go gateway :8080"]
+N3["Catalog A TLS :8443"]
+N4["Catalog B TLS :8443"]
+N5["PostgreSQL :5432"]
+N6["pgdata volume"]
+N7["Probe and request logs"]
+N0 -->|HTTP or TLS| N1
+N1 -->|frontend zone| N2
+N2 -->|services zone| N3
+N2 -->|services zone| N4
+N3 -->|data zone| N5
+N4 -->|data zone| N5
+N5 -->|persist| N6
+N2 -->|observe| N7

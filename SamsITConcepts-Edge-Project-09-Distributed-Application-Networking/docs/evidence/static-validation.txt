@@ -1,0 +1,1 @@
+PASS: YAML parse, Python AST, shell syntax, ten Mermaid + ten valid SVG diagrams, zero DOT, all five labs and required files.
